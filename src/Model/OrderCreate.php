@@ -18,7 +18,8 @@ final class OrderCreate implements ApiModel
     /**
      * @param string $idempotencyKey Caller-chosen key, unique per organization. Repeating a request with the same
      *     key and body returns the original order.
-     * @param list<MarketplaceDomainPurchaseItemCreate|DomainPreRegistrationItemCreate> $items Items to order (one for now)
+     * @param list<MarketplaceDomainPurchaseItemCreate|DomainPreRegistrationItemCreate> $items Items to order, all of one type: up to
+     *     100 `domain_pre_registration` items, each domain once, or one `marketplace_domain_purchase` item
      */
     public function __construct(
         public readonly string $idempotencyKey,

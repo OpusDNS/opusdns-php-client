@@ -13,6 +13,7 @@ use OpusDNS\Client\ApiModel;
 use OpusDNS\Client\Enum\DomainPreRegistrationNeedsAction;
 use OpusDNS\Client\Enum\DomainPreRegistrationPhase;
 use OpusDNS\Client\Enum\DomainPreRegistrationPublicStage;
+use OpusDNS\Client\Enum\DomainPreRegistrationSignedMarkStatus;
 use OpusDNS\Client\Serializer;
 
 /**
@@ -26,14 +27,34 @@ final class DomainPreRegistrationDetail implements ApiModel
      *     must be provided by then
      * @param list<string> $missingConfirmations The keys of the TLD's `legal_requirements` confirmations not yet
      *     given (with `confirmation_required`), e.g. `HTTPS_SUPPORT_CONFIRMATION`
-     * @param list<DomainPreRegistrationNeedsAction|string> $needsAction What the customer must still provide. Treat
-     *     a value you do not know as an open action: codes can be added.
+     * @param list<DomainPreRegistrationNeedsAction|string> $needsAction What keeps the item from being submitted.
+     *     The customer provides `signed_mark_required` and `confirmation_required`, and replaces the SMD file for
+     *     `signed_mark_invalid` (`signed_mark_status` says why); the `matching_domain_*` codes are checked again
+     *     while the item is `requested`, and `matching_domain_recently_transferred` and
+     *     `matching_domain_in_add_period` clear by themselves at `eligible_from`. Treat a value you do not know as
+     *     an open action: codes can be added.
      * @param DomainPreRegistrationPhase|string $phase The launch phase the item is submitted in. Treat a value you
      *     do not know as a phase: phases can be added.
      * @param \DateTimeImmutable $phaseStartsOn When the phase opens
      * @param bool $premium Whether the domain is premium; `price` is then the registry's premium price
      * @param DomainPreRegistrationPublicStage|string $stage Where the pre-registration stands. Treat a value you do
      *     not know as `requested`: stages can be added.
+     * @param \DateTimeImmutable|null $eligibleFrom Priority Access: when the `matching_domain_*` code in
+     *     `needs_action` clears
+     * @param string|null $matchingDomain Priority Access (`limited_registration`): your domain whose registrant may
+     *     pre-register this one, e.g. `acme.com` for `acme.web`
+     * @param string|null $newPrice With `price_changed` in `needs_action`: the price the funds would be held at now.
+     *     Send it as `expected_price` in a change of the item to confirm it.
+     * @param string|null $registrant Priority Access: the contact the domain is registered for, the matching
+     *     domain's registrant, taken once the matching domain qualifies
+     * @param DomainPreRegistrationSignedMarkStatus|string|null $signedMarkStatus The SMD file validated against the
+     *     Trademark Clearinghouse, for a phase with `smd_required`: `valid`, or `not_verified` while it could not be
+     *     validated yet (the item is not held up, and the file is validated again within the hour; on the recheck, a
+     *     file that did not change keeps its last result). Any other value says why the file is refused, with
+     *     `signed_mark_invalid` in `needs_action`: `malformed`, `bad_signature`, `untrusted_issuer`, `cert_revoked`
+     *     (its certificate is revoked), `revoked` (the SMD is revoked), `not_yet_valid` or `expired` (not valid now
+     *     or when the phase opens), `label_mismatch` (does not cover the domain's name). Null without an SMD file or
+     *     when the phase needs none. Values can be added: `needs_action` says whether the file holds the item up.
      */
     public function __construct(
         public readonly string $domain,
@@ -44,6 +65,11 @@ final class DomainPreRegistrationDetail implements ApiModel
         public readonly \DateTimeImmutable $phaseStartsOn,
         public readonly bool $premium,
         public readonly DomainPreRegistrationPublicStage|string $stage,
+        public readonly ?\DateTimeImmutable $eligibleFrom = null,
+        public readonly ?string $matchingDomain = null,
+        public readonly ?string $newPrice = null,
+        public readonly ?string $registrant = null,
+        public readonly DomainPreRegistrationSignedMarkStatus|string|null $signedMarkStatus = null,
     ) {
     }
 
@@ -61,6 +87,11 @@ final class DomainPreRegistrationDetail implements ApiModel
             phaseStartsOn: new \DateTimeImmutable($data['phase_starts_on']),
             premium: $data['premium'],
             stage: DomainPreRegistrationPublicStage::tryFrom($data['stage']) ?? $data['stage'],
+            eligibleFrom: isset($data['eligible_from']) ? new \DateTimeImmutable($data['eligible_from']) : null,
+            matchingDomain: $data['matching_domain'] ?? null,
+            newPrice: $data['new_price'] ?? null,
+            registrant: $data['registrant'] ?? null,
+            signedMarkStatus: isset($data['signed_mark_status']) ? DomainPreRegistrationSignedMarkStatus::tryFrom($data['signed_mark_status']) ?? $data['signed_mark_status'] : null,
         );
     }
 
@@ -78,6 +109,11 @@ final class DomainPreRegistrationDetail implements ApiModel
             'phase_starts_on' => $this->phaseStartsOn,
             'premium' => $this->premium,
             'stage' => $this->stage,
+            'eligible_from' => $this->eligibleFrom,
+            'matching_domain' => $this->matchingDomain,
+            'new_price' => $this->newPrice,
+            'registrant' => $this->registrant,
+            'signed_mark_status' => $this->signedMarkStatus,
         ]);
     }
 
