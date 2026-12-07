@@ -1630,6 +1630,36 @@ components:
             description: HTTP status returned by the underlying API
             title: Httpstatus
           operationId:
+            const: cancel_order_item_v1_orders__order_id__items__item_id__delete
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: cancel_order_item_v1_orders__order_id__items__item_id__delete
+        type: object
+      - properties:
+          data:
+            anyOf:
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
             const: cancel_order_v1_orders__order_id__delete
           status:
             const: ok
@@ -1702,6 +1732,41 @@ components:
         - status
         - operationId
         title: cancel_verification_v1_contacts__contact_id__verification_delete
+        type: object
+      - properties:
+          data:
+            anyOf:
+            - items:
+                $ref: '#/components/schemas/PriorityAccessDomainResponse'
+              title: Response Check Priority Access Eligibility V1 Orders Pre Registrations
+                Priority Access Eligibility Get
+              type: array
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
+            const: check_priority_access_eligibility_v1_orders_pre_registrations_priority_access_eligibility_get
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: check_priority_access_eligibility_v1_orders_pre_registrations_priority_access_eligibility_get
         type: object
       - properties:
           data:
@@ -6487,6 +6552,37 @@ components:
       - properties:
           data:
             anyOf:
+            - $ref: '#/components/schemas/Pagination_PriorityAccessDomainResponse_'
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
+            const: list_priority_access_domains_v1_orders_pre_registrations_priority_access_get
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: list_priority_access_domains_v1_orders_pre_registrations_priority_access_get
+        type: object
+      - properties:
+          data:
+            anyOf:
             - $ref: '#/components/schemas/WaitlistProductListResponse'
             - type: string
           headers:
@@ -7318,6 +7414,68 @@ components:
         - status
         - operationId
         title: put_whitelabel_document_v1_whitelabel_branding_document_put
+        type: object
+      - properties:
+          data:
+            anyOf:
+            - $ref: '#/components/schemas/OrderResponse'
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
+            const: recheck_order_item_v1_orders__order_id__items__item_id__recheck_post
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: recheck_order_item_v1_orders__order_id__items__item_id__recheck_post
+        type: object
+      - properties:
+          data:
+            anyOf:
+            - $ref: '#/components/schemas/OrderResponse'
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
+            const: recheck_order_v1_orders__order_id__recheck_post
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: recheck_order_v1_orders__order_id__recheck_post
         type: object
       - properties:
           data:
@@ -8718,6 +8876,37 @@ components:
         - status
         - operationId
         title: update_ip_restriction_v1_organizations_ip_restrictions__ip_restriction_id__patch
+        type: object
+      - properties:
+          data:
+            anyOf:
+            - $ref: '#/components/schemas/OrderResponse'
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
+            const: update_order_item_v1_orders__order_id__items__item_id__patch
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: update_order_item_v1_orders__order_id__items__item_id__patch
         type: object
       - properties:
           data:
@@ -12967,6 +13156,23 @@ components:
       - 23
       title: DnssecAlgorithm
       type: integer
+      x-enum-varnames:
+      - RSA_MD5
+      - DH
+      - DSA
+      - ECC
+      - RSA_SHA1
+      - DSA_NSEC3_SHA1
+      - RSA_SHA1_NSEC3_SHA1
+      - RSA_SHA256
+      - RSA_SHA512
+      - ECC_GOST
+      - ECDSAP256_SHA256
+      - ECDSAP384_SHA384
+      - ED25519
+      - ED448
+      - SM2SM3
+      - ECC_GOST128
     DnssecDigestType:
       enum:
       - 1
@@ -12977,6 +13183,13 @@ components:
       - 6
       title: DnssecDigestType
       type: integer
+      x-enum-varnames:
+      - SHA1
+      - SHA256
+      - GOST94
+      - SHA384
+      - GOST2012
+      - SM3
     DnssecModeType:
       enum:
       - DS
@@ -13080,9 +13293,6 @@ components:
       - punktum_dk_terms_acceptance
       - punktum_dk_tracking_no
       - internet_ee_registrant_agreement
-      - https_support_confirmation
-      - no_false_affiliation_confirmation
-      - registry_rights_acknowledgement
       - promotion
       - promotion_eligibility
       - domain_contact_attributes
@@ -13475,9 +13685,7 @@ components:
             \ before that rule applied is ignored at renewal.\n- `music_registrant_attestation`:\
             \ `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -13496,12 +13704,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -13616,9 +13822,7 @@ components:
             \ update; a `monthly` stored before that rule applied is ignored at renewal.\n\
             - `music_registrant_attestation`: `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -13637,12 +13841,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           title: Attributes
         auth_code:
           anyOf:
@@ -13739,9 +13941,7 @@ components:
             \ before that rule applied is ignored at renewal.\n- `music_registrant_attestation`:\
             \ `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -13760,12 +13960,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           title: Attributes
         auth_code:
           anyOf:
@@ -13852,9 +14050,7 @@ components:
             \ before that rule applied is ignored at renewal.\n- `music_registrant_attestation`:\
             \ `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -13873,12 +14069,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -15413,30 +15607,72 @@ components:
     DomainPreRegistrationDetail:
       description: The `domain_pre_registration` part of an item.
       properties:
+        contacts:
+          description: 'The contacts the domain is registered with, as on a domain.
+            Priority Access: the matching domain''s, taken once it qualifies and kept
+            in step with it until the item is submitted'
+          items:
+            $ref: '#/components/schemas/DomainContactResponse'
+          title: Contacts
+          type: array
         domain:
           description: Domain name (ASCII form)
           title: Domain
           type: string
+        eligible_from:
+          anyOf:
+          - format: date-time
+            type: string
+          - type: 'null'
+          description: 'Priority Access: when the `matching_domain_*` code in `needs_action`
+            clears'
+          title: Eligible From
         hold_on:
           description: When the funds are held at the then current price; what `needs_action`
             lists must be provided by then
           format: date-time
           title: Hold On
           type: string
+        matching_domain:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: 'Priority Access (`limited_registration`): your domain whose
+            registrant may pre-register this one, e.g. `acme.com` for `acme.web`'
+          title: Matching Domain
         missing_confirmations:
           description: The keys of the TLD's `legal_requirements` confirmations not
-            yet given (with `confirmation_required`), e.g. `HTTPS_SUPPORT_CONFIRMATION`
+            yet given (with `confirmation_required`), e.g. `MUSIC_REGISTRANT_ATTESTATION`
           items:
             type: string
           title: Missing Confirmations
           type: array
+        missing_contacts:
+          description: The contact roles the phase requires that `registration.contacts`
+            lacks (with `contacts_required`), e.g. `registrant`
+          items:
+            $ref: '#/components/schemas/DomainContactType'
+          title: Missing Contacts
+          type: array
         needs_action:
-          description: 'What the customer must still provide. Treat a value you do
-            not know as an open action: codes can be added.'
+          description: 'What keeps the item from being submitted. The customer provides
+            `signed_mark_required`, `confirmation_required` and `contacts_required`,
+            and replaces the SMD file for `signed_mark_invalid` (`signed_mark_status`
+            says why); the `matching_domain_*` codes are checked again while the item
+            is `requested`, and `matching_domain_recently_transferred` and `matching_domain_in_add_period`
+            clear by themselves at `eligible_from`. Treat a value you do not know
+            as an open action: codes can be added.'
           items:
             $ref: '#/components/schemas/DomainPreRegistrationNeedsAction'
           title: Needs Action
           type: array
+        new_price:
+          anyOf:
+          - $ref: '#/components/schemas/StrictMoneyDecimal'
+          - type: 'null'
+          description: 'With `price_changed` in `needs_action`: the price the funds
+            would be held at now. Send it as `expected_price` in a change of the item
+            to confirm it.'
         phase:
           $ref: '#/components/schemas/DomainPreRegistrationPhase'
           description: 'The launch phase the item is submitted in. Treat a value you
@@ -15451,6 +15687,21 @@ components:
             premium price
           title: Premium
           type: boolean
+        signed_mark_status:
+          anyOf:
+          - $ref: '#/components/schemas/DomainPreRegistrationSignedMarkStatus'
+          - type: 'null'
+          description: 'The SMD file validated against the Trademark Clearinghouse,
+            for a phase with `smd_required`: `valid`, or `not_verified` while it could
+            not be validated yet (the item is not held up, and the file is validated
+            again within the hour; on the recheck, a file that did not change keeps
+            its last result). Any other value says why the file is refused, with `signed_mark_invalid`
+            in `needs_action`: `malformed`, `bad_signature`, `untrusted_issuer`, `cert_revoked`
+            (its certificate is revoked), `revoked` (the SMD is revoked), `not_yet_valid`
+            or `expired` (not valid now or when the phase opens), `label_mismatch`
+            (does not cover the domain''s name). Null without an SMD file or when
+            the phase needs none. Values can be added: `needs_action` says whether
+            the file holds the item up.'
         stage:
           $ref: '#/components/schemas/DomainPreRegistrationPublicStage'
           description: 'Where the pre-registration stands. Treat a value you do not
@@ -15464,13 +15715,16 @@ components:
       - stage
       - needs_action
       - missing_confirmations
+      - missing_contacts
+      - contacts
       title: DomainPreRegistrationDetail
       type: object
     DomainPreRegistrationItemCreate:
       description: 'Pre-register a domain in an upcoming TLD launch. Free until the
         funds are held shortly before submission;
 
-        an item without its SMD file is accepted and lists it under `needs_action`.'
+        an item without its SMD file or a contact its phase requires is accepted and
+        lists it under `needs_action`.'
       properties:
         domain:
           description: Domain name to pre-register (Unicode or ASCII form)
@@ -15519,10 +15773,61 @@ components:
       - registration
       title: DomainPreRegistrationItemCreate
       type: object
+    DomainPreRegistrationItemUpdate:
+      additionalProperties: false
+      description: 'Changes to a requested `domain_pre_registration` item; a field
+        left out keeps its value. The changed item is
+
+        checked again as on creation.'
+      properties:
+        expected_price:
+          anyOf:
+          - $ref: '#/components/schemas/StrictMoneyDecimal'
+            gt: 0
+          - type: 'null'
+          description: 'Confirms a new price: the item is priced again and the price
+            must match, as on creation. Left out, the item keeps the price it locked,
+            unless another `phase` or `registration.period` is priced again.'
+        phase:
+          anyOf:
+          - $ref: '#/components/schemas/DomainPreRegistrationPhase'
+          - type: 'null'
+          description: Another launch phase to submit in
+        registration:
+          anyOf:
+          - $ref: '#/components/schemas/DomainPreRegistrationRegistrationUpdate'
+          - type: 'null'
+          description: The registration fields to change; the others keep their value
+        signed_mark:
+          anyOf:
+          - maxLength: 65536
+            type: string
+          - type: 'null'
+          description: The SMD file from the Trademark Clearinghouse; `null` removes
+            the stored one
+          title: Signed Mark
+        type:
+          const: domain_pre_registration
+          description: Item type
+          title: Type
+          type: string
+      required:
+      - type
+      title: DomainPreRegistrationItemUpdate
+      type: object
     DomainPreRegistrationNeedsAction:
       enum:
       - signed_mark_required
+      - signed_mark_invalid
       - confirmation_required
+      - contacts_required
+      - matching_domain_not_found
+      - matching_domain_recently_transferred
+      - matching_domain_too_new
+      - matching_domain_in_add_period
+      - price_changed
+      - insufficient_funds
+      - registration_invalid
       title: DomainPreRegistrationNeedsAction
       type: string
     DomainPreRegistrationPhase:
@@ -15562,14 +15867,16 @@ components:
             type: object
           - type: 'null'
           description: Additional attributes of the domain, as on `POST /v1/domains`.
-            Carries the confirmations the TLD's `legal_requirements` ask for, e.g.
-            `https_support_confirmation` = `true` for `.web`.
+            Carries the confirmations the TLD's `legal_requirements` ask for.
           title: Attributes
         contacts:
           anyOf:
           - $ref: '#/components/schemas/DomainContactHandles'
           - $ref: '#/components/schemas/ContactIdList'
-          description: The contacts of the domain
+          description: The contacts of the domain, within the `min` and `max` of each
+            role the phase supports. A role the phase requires that is missing is
+            listed in `missing_contacts`. Ignored for Priority Access (`limited_registration`),
+            which takes the matching domain's contacts.
           title: Contacts
         create_zone:
           default: false
@@ -15591,11 +15898,82 @@ components:
           $ref: '#/components/schemas/RenewalMode'
           description: The renewal mode of the domain
       required:
-      - contacts
       - period
       - renewal_mode
       title: DomainPreRegistrationRegistration
       type: object
+    DomainPreRegistrationRegistrationUpdate:
+      additionalProperties: false
+      description: 'Changes to the stored registration, as on `PATCH /v1/domains/{domain_reference}`:
+        a field left out or `null`
+
+        keeps its value, and a field sent replaces it as a whole, so `contacts` carries
+        every role to keep and
+
+        `nameservers` every name server.'
+      properties:
+        attributes:
+          anyOf:
+          - additionalProperties:
+              type: string
+            propertyNames:
+              $ref: '#/components/schemas/DomainAttributeKey'
+            type: object
+          - type: 'null'
+          description: Additional attributes of the domain, as on `POST /v1/domains`,
+            replacing the stored ones. Carries the confirmations the TLD's `legal_requirements`
+            ask for.
+          title: Attributes
+        contacts:
+          anyOf:
+          - $ref: '#/components/schemas/DomainContactHandles'
+          - $ref: '#/components/schemas/ContactIdList'
+          - type: 'null'
+          description: The contacts of the domain, replacing the stored ones. Ignored
+            for Priority Access (`limited_registration`), which takes the matching
+            domain's contacts.
+          title: Contacts
+        create_zone:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          description: Create a zone for the domain on OpusDNS nameserver infrastructure
+          title: Create Zone
+        nameservers:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/Nameserver'
+            type: array
+          - type: 'null'
+          description: The name servers for the domain, replacing the stored ones;
+            `[]` removes them
+          title: Nameservers
+        period:
+          anyOf:
+          - $ref: '#/components/schemas/DomainPeriod'
+          - type: 'null'
+          description: The registration period of the domain
+        renewal_mode:
+          anyOf:
+          - $ref: '#/components/schemas/RenewalMode'
+          - type: 'null'
+          description: The renewal mode of the domain
+      title: DomainPreRegistrationRegistrationUpdate
+      type: object
+    DomainPreRegistrationSignedMarkStatus:
+      enum:
+      - valid
+      - not_verified
+      - malformed
+      - bad_signature
+      - untrusted_issuer
+      - cert_revoked
+      - not_yet_valid
+      - expired
+      - revoked
+      - label_mismatch
+      title: DomainPreRegistrationSignedMarkStatus
+      type: string
     DomainRecommendationsContext:
       properties:
         context_id:
@@ -16838,9 +17216,7 @@ components:
             \ update; a `monthly` stored before that rule applied is ignored at renewal.\n\
             - `music_registrant_attestation`: `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -16859,12 +17235,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           title: Attributes
         auth_code:
           anyOf:
@@ -16964,9 +17338,7 @@ components:
             \ before that rule applied is ignored at renewal.\n- `music_registrant_attestation`:\
             \ `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -16985,12 +17357,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           title: Attributes
         contacts:
           $ref: '#/components/schemas/DomainContactHandles'
@@ -17071,9 +17441,7 @@ components:
             \ before that rule applied is ignored at renewal.\n- `music_registrant_attestation`:\
             \ `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -17092,12 +17460,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -17183,9 +17549,7 @@ components:
             \ before that rule applied is ignored at renewal.\n- `music_registrant_attestation`:\
             \ `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -17204,12 +17568,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -17340,9 +17702,7 @@ components:
             \ before that rule applied is ignored at renewal.\n- `music_registrant_attestation`:\
             \ `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -17361,12 +17721,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -17468,9 +17826,7 @@ components:
             \ update; a `monthly` stored before that rule applied is ignored at renewal.\n\
             - `music_registrant_attestation`: `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -17489,12 +17845,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           title: Attributes
         auth_code:
           anyOf:
@@ -17592,9 +17946,7 @@ components:
             \ before that rule applied is ignored at renewal.\n- `music_registrant_attestation`:\
             \ `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -17613,12 +17965,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           title: Attributes
         contacts:
           anyOf:
@@ -17703,9 +18053,7 @@ components:
             \ before that rule applied is ignored at renewal.\n- `music_registrant_attestation`:\
             \ `true`. `.music` registration.\n- `nic_it_compliance_confirmation`:\
             \ `true`. `.it` registration and transfer.\n- `travel_industry_acknowledgement`:\
-            \ `true`. `.travel` registration.\n- `https_support_confirmation`, `no_false_affiliation_confirmation`,\
-            \ `registry_rights_acknowledgement`: `true`.\n  Registration on TLDs whose\
-            \ specification requires them, e.g. `.web`.\n- `internet_ee_registrant_agreement`:\
+            \ `true`. `.travel` registration.\n- `internet_ee_registrant_agreement`:\
             \ `true`. `.ee` registration and registrant change.\n- `punktum_dk_terms_acceptance`:\
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
@@ -17724,12 +18072,10 @@ components:
             \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
             \ a registrant change. An update cannot change what the registrant accepted\
             \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`,\
-            \ `https_support_confirmation`, `no_false_affiliation_confirmation`,\n\
-            `registry_rights_acknowledgement` and the three `nor_id_applicant_*` keys.\
-            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
-            \ stay settable for a registrant change but cannot be removed with an\
-            \ empty value.\n"
+            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
+            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
+            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
+            \ change but cannot be removed with an empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -17885,6 +18231,7 @@ components:
       - DOMAIN_DELETED
       - TRANSFERRED_OUT
       - TRANSFER_ABORTED
+      - POLICY_WITHDRAWN
       title: DomainVerificationCloseReason
       type: string
     DomainVerificationDetails:
@@ -19168,6 +19515,521 @@ components:
       - password
       title: EnomCredentials
       type: object
+    ErrorCode:
+      description: Machine-readable error codes sent as `code` on a problem response.
+      enum:
+      - ERROR_ACCOUNT_NOT_FOUND
+      - ERROR_ACCOUNT_NOT_IMPORT_TARGET
+      - ERROR_AI_CONCIERGE
+      - ERROR_AI_CONCIERGE_TOKEN_EXPIRES_SOON
+      - ERROR_API_KEY_SUSPENSION_DISABLED
+      - ERROR_AUTHENTICATION
+      - ERROR_AUTHENTICATION_CONTEXT
+      - ERROR_AUTH_CODE
+      - ERROR_AUTO_TOPUP_ALREADY_EXISTS
+      - ERROR_AUTO_TOPUP_NOT_FOUND
+      - ERROR_AUTO_TOPUP_VALIDATION
+      - ERROR_AVAILABILITY
+      - ERROR_AVAILABILITY_PROVIDER
+      - ERROR_BATCH
+      - ERROR_BATCH_EMPTY
+      - ERROR_BATCH_JOB_CREATION_FAILED
+      - ERROR_BATCH_NOT_FOUND
+      - ERROR_BATCH_STATUS_FETCH_FAILED
+      - ERROR_BILLING
+      - ERROR_BILLING_CURRENCY_REQUIRED
+      - ERROR_BILLING_CUSTOMER_NOT_FOUND
+      - ERROR_BILLING_DAILY_LIMIT_REACHED
+      - ERROR_BILLING_INSUFFICIENT_FUNDS
+      - ERROR_BILLING_PREMIUM_CURRENCY_UNRESOLVED
+      - ERROR_BILLING_PREMIUM_PRICING_UNAVAILABLE
+      - ERROR_BILLING_TRANSACTION_NOT_FOUND
+      - ERROR_BILLING_UNAVAILABLE
+      - ERROR_BILLING_UNKNOWN_TLD
+      - ERROR_BUILT_IN_ROLE_IMMUTABLE
+      - ERROR_CANNOT_DEACTIVATE_OWNER
+      - ERROR_CANNOT_DELETE_OWNER
+      - ERROR_CANNOT_MODIFY_OWNER_ROLE
+      - ERROR_CLAIMS_NOTICE_HASH_MISMATCH
+      - ERROR_CLAIMS_NOTICE_NOT_FOUND
+      - ERROR_CLAIMS_SERVICE_ERROR
+      - ERROR_CONFIRMATION_EXPIRED
+      - ERROR_CONTACT
+      - ERROR_CONTACT_ATTRIBUTE_LINK_ALREADY_EXISTS
+      - ERROR_CONTACT_ATTRIBUTE_NOT_ALLOWED
+      - ERROR_CONTACT_ATTRIBUTE_SET_INVALID_KEYS
+      - ERROR_CONTACT_ATTRIBUTE_SET_IN_USE
+      - ERROR_CONTACT_ATTRIBUTE_SET_LABEL_ALREADY_EXISTS
+      - ERROR_CONTACT_ATTRIBUTE_SET_NOT_FOUND
+      - ERROR_CONTACT_CLONE_SAME_ORGANIZATION
+      - ERROR_CONTACT_CREATE
+      - ERROR_CONTACT_DOMAIN_NOT_MOVED
+      - ERROR_CONTACT_INCOMPLETE
+      - ERROR_CONTACT_IN_USE
+      - ERROR_CONTACT_NOT_FOUND
+      - ERROR_CONTACT_NOT_REFERENCED_BY_DOMAIN
+      - ERROR_CONTACT_OWNER_MISMATCH
+      - ERROR_CONTACT_USED_BY_OTHER_ORGANIZATIONS
+      - ERROR_CONTACT_VERIFICATION_ATTESTATION_VALIDATION
+      - ERROR_CONTACT_VERIFICATION_INVALID_TYPE
+      - ERROR_CONTACT_VERIFICATION_MISSING_PERMISSIONS
+      - ERROR_CONTACT_VERIFICATION_NOT_FOUND
+      - ERROR_CONTACT_VERIFICATION_TOKEN_CANCELED
+      - ERROR_CONTACT_VERIFICATION_TOKEN_EXPIRED
+      - ERROR_CONTACT_VERIFICATION_TOKEN_INVALID
+      - ERROR_CONTACT_VERIFICATION_UPSTREAM_ERROR
+      - ERROR_CONTACT_VERIFICATION_UPSTREAM_NOT_FOUND
+      - ERROR_CONTACT_VERIFICATION_VALIDATION
+      - ERROR_CONTACT_VERIFIED
+      - ERROR_CREDENTIALS_UNPROCESSABLE
+      - ERROR_CREDENTIAL_ACCESS
+      - ERROR_CREDENTIAL_ACCOUNT_ALREADY_CONNECTED
+      - ERROR_CREDENTIAL_ALREADY_EXISTS
+      - ERROR_CREDENTIAL_AUTH
+      - ERROR_CREDENTIAL_NOT_FOUND
+      - ERROR_CREDENTIAL_PARSE
+      - ERROR_CREDENTIAL_REGISTRAR_MISMATCH
+      - ERROR_CREDENTIAL_SYNC
+      - ERROR_CURRENCY_MISMATCH
+      - ERROR_CUSTOM_FIELDS_UNAVAILABLE
+      - ERROR_CUSTOM_FIELD_CONFIG_INVALID
+      - ERROR_CUSTOM_FIELD_INHERITED
+      - ERROR_CUSTOM_FIELD_KEY_ALREADY_EXISTS
+      - ERROR_CUSTOM_FIELD_KEY_AMBIGUOUS
+      - ERROR_CUSTOM_FIELD_NAMED_TWICE
+      - ERROR_CUSTOM_FIELD_NOT_FILTERABLE
+      - ERROR_CUSTOM_FIELD_NOT_FOUND
+      - ERROR_CUSTOM_FIELD_OBJECT_NOT_FOUND
+      - ERROR_CUSTOM_FIELD_PRUNE_FAILED
+      - ERROR_CUSTOM_FIELD_REQUIRED
+      - ERROR_CUSTOM_FIELD_REQUIRED_MISSING
+      - ERROR_CUSTOM_FIELD_STORED_CONFIG_INVALID
+      - ERROR_CUSTOM_FIELD_UNKNOWN
+      - ERROR_CUSTOM_FIELD_VALUE_INVALID
+      - ERROR_DATABASE_CONSISTENCY
+      - ERROR_DNS
+      - ERROR_DNS_PROVIDER_CONNECTION
+      - ERROR_DNS_RECORD
+      - ERROR_DNS_RECORD_INVALID
+      - ERROR_DNS_RECORD_NOT_FOUND
+      - ERROR_DNS_RECORD_PROTECTED
+      - ERROR_DNS_RRSET_NOT_FOUND
+      - ERROR_DNS_RRSET_PROTECTED
+      - ERROR_DNS_RRSET_RDATA_MISMATCH
+      - ERROR_DNS_ZONE
+      - ERROR_DOMAIN
+      - ERROR_DOMAIN_ATTRIBUTE_NOT_FOUND
+      - ERROR_DOMAIN_AUTH_CODE_NOT_SUPPORTED
+      - ERROR_DOMAIN_CLEANUP_NOT_ALLOWED
+      - ERROR_DOMAIN_CONTACT_NOT_FOUND
+      - ERROR_DOMAIN_CONTACT_ROLE_NOT_SUPPORTED
+      - ERROR_DOMAIN_CREATE
+      - ERROR_DOMAIN_CREATE_HOLD_PRICE_CHANGED
+      - ERROR_DOMAIN_CREATE_HOLD_UNUSABLE
+      - ERROR_DOMAIN_DELETE
+      - ERROR_DOMAIN_DELETE_PROHIBITED
+      - ERROR_DOMAIN_DELETE_RECOVERY_NOT_SUPPORTED
+      - ERROR_DOMAIN_DISPUTE_LOCK
+      - ERROR_DOMAIN_DNSSEC_CONFIGURATION
+      - ERROR_DOMAIN_DNSSEC_DIGEST_POLICY
+      - ERROR_DOMAIN_DNSSEC_ENABLE_SUPERSEDED
+      - ERROR_DOMAIN_DNSSEC_NOT_SUPPORTED
+      - ERROR_DOMAIN_DNSSEC_ZONE_RECORDS_UNAVAILABLE
+      - ERROR_DOMAIN_EMPTY
+      - ERROR_DOMAIN_EXISTS
+      - ERROR_DOMAIN_FORWARD
+      - ERROR_DOMAIN_FORWARD_ALREADY_EXISTS
+      - ERROR_DOMAIN_FORWARD_CNAME_CONFLICT
+      - ERROR_DOMAIN_FORWARD_DATABASE
+      - ERROR_DOMAIN_FORWARD_DUPLICATE_REDIRECT
+      - ERROR_DOMAIN_FORWARD_INVALID_HOSTNAME
+      - ERROR_DOMAIN_FORWARD_NOT_EXISTS
+      - ERROR_DOMAIN_FORWARD_OWNER_CONFLICT
+      - ERROR_DOMAIN_FORWARD_PARKING_LINKED
+      - ERROR_DOMAIN_FORWARD_REDIRECT_PROTECTED
+      - ERROR_DOMAIN_FORWARD_STATISTICS_INVALID_QUERY
+      - ERROR_DOMAIN_FORWARD_STATISTICS_NOT_AVAILABLE
+      - ERROR_DOMAIN_FORWARD_STATISTICS_QUERY
+      - ERROR_DOMAIN_FORWARD_STATISTICS_UNAVAILABLE
+      - ERROR_DOMAIN_FORWARD_ZONE_OWNERSHIP_CONFLICT
+      - ERROR_DOMAIN_IMPORT
+      - ERROR_DOMAIN_INITIAL_SYNC
+      - ERROR_DOMAIN_INITIAL_SYNC_NOT_RUN
+      - ERROR_DOMAIN_INPUT_TOO_LONG
+      - ERROR_DOMAIN_MODIFICATION_SUPERSEDED_BY_TRANSFER
+      - ERROR_DOMAIN_NAME_INVALID
+      - ERROR_DOMAIN_NOT_DELETED_AT_REGISTRY
+      - ERROR_DOMAIN_NOT_FOUND
+      - ERROR_DOMAIN_NOT_MANAGED_BY_REGISTRAR
+      - ERROR_DOMAIN_NOT_REGISTRABLE
+      - ERROR_DOMAIN_NOT_UNIQUE
+      - ERROR_DOMAIN_OWNER_MISMATCH
+      - ERROR_DOMAIN_READ_ONLY
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_AUTH_CODE
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_DETAILS_MISMATCH
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_ENDPOINT_REQUIRED
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_EXPIRED
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_FIELD_INVALID
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_NOT_FOUND
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_NOT_INITIATED
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_NOT_SUPPORTED
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_PENDING
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_REJECTED
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_STATE
+      - ERROR_DOMAIN_REGISTRANT_CHANGE_UNAVAILABLE
+      - ERROR_DOMAIN_REGISTRAR_UNAVAILABLE
+      - ERROR_DOMAIN_REGISTRAR_UPDATE_FAILED
+      - ERROR_DOMAIN_REGISTRATION_PENDING
+      - ERROR_DOMAIN_REGISTRY_ACCOUNT_MISMATCH
+      - ERROR_DOMAIN_RENEWAL_NOT_ALLOWED
+      - ERROR_DOMAIN_RENEWAL_PRICE_UNAVAILABLE
+      - ERROR_DOMAIN_RESTORE_NOT_ALLOWED
+      - ERROR_DOMAIN_SEARCH
+      - ERROR_DOMAIN_SEARCH_NOT_FOUND
+      - ERROR_DOMAIN_SEARCH_PROVIDER
+      - ERROR_DOMAIN_STATISTICS_INVALID_QUERY
+      - ERROR_DOMAIN_SUBSCRIPTION_PENDING
+      - ERROR_DOMAIN_SYNC_NOT_ALLOWED
+      - ERROR_DOMAIN_SYNC_RATE_LIMITED
+      - ERROR_DOMAIN_TRANSFER
+      - ERROR_DOMAIN_TRANSFER_ALREADY_OWNED
+      - ERROR_DOMAIN_TRANSFER_AUTHINFO_MALFORMED
+      - ERROR_DOMAIN_TRANSFER_CANCELLATION_NOT_ALLOWED
+      - ERROR_DOMAIN_TRANSFER_CONTACT_INVALID
+      - ERROR_DOMAIN_TRANSFER_INTERNAL_NOT_SUPPORTED
+      - ERROR_DOMAIN_TRANSFER_INVALID_AUTH_CODE
+      - ERROR_DOMAIN_TRANSFER_LOCK_ACTIVE
+      - ERROR_DOMAIN_TRANSFER_NOT_ALLOWED
+      - ERROR_DOMAIN_TRANSFER_NOT_SUPPORTED
+      - ERROR_DOMAIN_TRANSFER_ON_RENEW_PENDING
+      - ERROR_DOMAIN_UPDATE
+      - ERROR_DOMAIN_UPDATE_NOT_ALLOWED
+      - ERROR_DOMAIN_UPDATE_NOT_SUPPORTED_BY_REGISTRAR
+      - ERROR_DOMAIN_UPDATE_PENDING
+      - ERROR_DOMAIN_VERIFICATION
+      - ERROR_DOMAIN_VERIFICATION_BUSY
+      - ERROR_DOMAIN_VERIFICATION_CONFLICTING
+      - ERROR_DOMAIN_VERIFICATION_DUPLICATE_BLOCK
+      - ERROR_DOMAIN_VERIFICATION_DUPLICATE_CLAIM
+      - ERROR_DOMAIN_VERIFICATION_INCONSISTENT_METHOD_PROOF
+      - ERROR_DOMAIN_VERIFICATION_INVALID_COMBINATION
+      - ERROR_DOMAIN_VERIFICATION_INVALID_REQUEST
+      - ERROR_DOMAIN_VERIFICATION_MISSING_REFERENCE
+      - ERROR_DOMAIN_VERIFICATION_NOT_FOUND
+      - ERROR_DOMAIN_VERIFICATION_NOT_RESENDABLE
+      - ERROR_DOMAIN_VERIFICATION_REGISTRY_REJECTED
+      - ERROR_DOMAIN_VERIFICATION_RESEND_TOO_SOON
+      - ERROR_DOMAIN_VERIFICATION_TOO_MANY_BLOCKS
+      - ERROR_DOMAIN_VERIFICATION_TRANSITION_NOT_ALLOWED
+      - ERROR_DOMAIN_VERIFICATION_UNPARSEABLE_BLOCKS
+      - ERROR_DOMAIN_WORKFLOW_IN_PROGRESS
+      - ERROR_DUPLICATE_API_KEY_NAME
+      - ERROR_DUPLICATE_ROLE_NAME
+      - ERROR_EMAIL_FORWARD
+      - ERROR_EMAIL_FORWARD_ALIASES_NOT_FOUND
+      - ERROR_EMAIL_FORWARD_ALIAS_ALREADY_EXISTS
+      - ERROR_EMAIL_FORWARD_ALIAS_NOT_FOUND
+      - ERROR_EMAIL_FORWARD_ALREADY_EXISTS
+      - ERROR_EMAIL_FORWARD_CAPACITY
+      - ERROR_EMAIL_FORWARD_CONFIGURATION
+      - ERROR_EMAIL_FORWARD_DOMAIN_ALREADY_ENABLED
+      - ERROR_EMAIL_FORWARD_DOMAIN_NOT_FOUND
+      - ERROR_EMAIL_FORWARD_LIMIT_EXCEEDED
+      - ERROR_EMAIL_FORWARD_LOG
+      - ERROR_EMAIL_FORWARD_NOT_FOUND
+      - ERROR_EMAIL_FORWARD_VALIDATION
+      - ERROR_EMAIL_FORWARD_ZONE_OWNERSHIP_CONFLICT
+      - ERROR_EMAIL_VERIFICATION_ALREADY_EXISTS
+      - ERROR_EMAIL_VERIFICATION_NOT_FOUND
+      - ERROR_EVENT
+      - ERROR_EVENT_NOT_FOUND
+      - ERROR_EXTERNAL_SERVICE_FAILED
+      - ERROR_HOST
+      - ERROR_HOST_ALREADY_EXISTS
+      - ERROR_HOST_IN_USE
+      - ERROR_HOST_MISSING_REGISTRY_ACCOUNT
+      - ERROR_HOST_NOT_FOUND
+      - ERROR_HOST_OBJECTS_NOT_SUPPORTED
+      - ERROR_HOST_VERIFIED
+      - ERROR_ILLEGAL_OBJECT_TYPE_FOR_TAG
+      - ERROR_INDEPENDENT_BILLING_ATTRIBUTES_INVALID
+      - ERROR_INDEPENDENT_BILLING_CONTACT_NOT_FOUND
+      - ERROR_INDEPENDENT_BILLING_NOT_ALLOWED
+      - ERROR_INDEPENDENT_BILLING_NOT_APPROVED
+      - ERROR_INDEPENDENT_BILLING_PLAN_NOT_INHERITABLE
+      - ERROR_INTERNAL
+      - ERROR_INVALID_AMOUNT
+      - ERROR_INVALID_API_KEY
+      - ERROR_INVALID_CREDENTIALS
+      - ERROR_INVALID_ORGANIZATION_CONTEXT
+      - ERROR_INVALID_ORGANIZATION_CREDENTIALS
+      - ERROR_INVALID_TOKEN
+      - ERROR_INVALID_USER_CREDENTIALS
+      - ERROR_INVALID_VERIFICATION_TOKEN
+      - ERROR_IP_NOT_ALLOWED
+      - ERROR_JOB_NOT_FOUND
+      - ERROR_JOB_SERVICE_UNAVAILABLE
+      - ERROR_JOB_STATUS_CONFLICT
+      - ERROR_LOGIN_DOMAIN_FORBIDDEN
+      - ERROR_NORID_DECLARATION_EXPIRED
+      - ERROR_NORID_DECLARATION_NAME_MISMATCH
+      - ERROR_NORID_DECLARATION_NOT_FOUND
+      - ERROR_NORID_DECLARATION_STATE
+      - ERROR_NOT_FOUND
+      - ERROR_OBJECT_LOG
+      - ERROR_OBJECT_LOG_QUERY
+      - ERROR_OBJECT_NOT_FOUND
+      - ERROR_ONLY_OWNER_CAN_MANAGE_ADMIN_ROLE
+      - ERROR_ORDERS_FEATURE_DISABLED
+      - ERROR_ORDER_CONFIRMATIONS_REQUIRED
+      - ERROR_ORDER_CURRENCY_NOT_SUPPORTED
+      - ERROR_ORDER_DELIVERY_NOT_AVAILABLE
+      - ERROR_ORDER_DELIVERY_UNREADABLE
+      - ERROR_ORDER_IDEMPOTENCY_KEY_REUSED
+      - ERROR_ORDER_ITEMS_REFUSED
+      - ERROR_ORDER_ITEM_BUSY
+      - ERROR_ORDER_ITEM_NOT_DELIVERABLE
+      - ERROR_ORDER_ITEM_NOT_EDITABLE
+      - ERROR_ORDER_ITEM_NOT_FOUND
+      - ERROR_ORDER_ITEM_UNAVAILABLE
+      - ERROR_ORDER_MATCHING_DOMAIN_TOO_NEW
+      - ERROR_ORDER_NOT_CANCELABLE
+      - ERROR_ORDER_NOT_FOUND
+      - ERROR_ORDER_NOT_RECHECKABLE
+      - ERROR_ORDER_OPEN_LIMIT_REACHED
+      - ERROR_ORDER_PHASE_NOT_OFFERED
+      - ERROR_ORDER_PHASE_NOT_ORDERABLE_YET
+      - ERROR_ORDER_PHASE_TOO_LATE
+      - ERROR_ORDER_PREMIUM_PERIOD_NOT_SUPPORTED
+      - ERROR_ORDER_PREMIUM_PRICE_REQUIRED
+      - ERROR_ORDER_PRICE_CHANGED
+      - ERROR_ORDER_PRICE_UNAVAILABLE
+      - ERROR_ORDER_SERVICE_UNAVAILABLE
+      - ERROR_ORDER_SUBJECT_IN_PROGRESS
+      - ERROR_ORDER_TLD_NOT_AVAILABLE
+      - ERROR_ORDER_TOO_MANY_CONTACTS
+      - ERROR_ORDER_UNREADABLE
+      - ERROR_ORGANIZATION
+      - ERROR_ORGANIZATION_ATTRIBUTE_VALUE_INVALID
+      - ERROR_ORGANIZATION_CONTEXT_REQUIRED
+      - ERROR_ORGANIZATION_CREDENTIAL_CONFLICT
+      - ERROR_ORGANIZATION_CREDENTIAL_NOT_FOUND
+      - ERROR_ORGANIZATION_CREDENTIAL_NOT_SUSPENDED
+      - ERROR_ORGANIZATION_CREDENTIAL_REVOKED
+      - ERROR_ORGANIZATION_CREDENTIAL_SUSPENDED
+      - ERROR_ORGANIZATION_CREDENTIAL_SUSPENSION_NOT_ALLOWED
+      - ERROR_ORGANIZATION_CREDENTIAL_SUSPENSION_TEXT_INVALID
+      - ERROR_ORGANIZATION_NOT_ACTIVE
+      - ERROR_ORGANIZATION_NOT_EMPTY
+      - ERROR_ORGANIZATION_NOT_FOUND
+      - ERROR_ORGANIZATION_NOT_INDEPENDENT
+      - ERROR_ORGANIZATION_NOT_SUSPENDED
+      - ERROR_ORGANIZATION_SUSPENDED
+      - ERROR_ORGANIZATION_SUSPEND_ROOT
+      - ERROR_ORGANIZATION_SUSPENSION_DISABLED
+      - ERROR_ORGANIZATION_TOO_OLD_TO_SUSPEND
+      - ERROR_ORGANIZATION_UPDATE_PROHIBITED
+      - ERROR_ORG_CHILD_RELATIONSHIPS
+      - ERROR_OWNERSHIP_TRANSFER
+      - ERROR_OWNERSHIP_TRANSFER_CONFLICT
+      - ERROR_OWNERSHIP_TRANSFER_NOT_ELIGIBLE
+      - ERROR_PARENT_DOMAIN_NOT_FOUND
+      - ERROR_PARENT_ORG_NOT_FOUND
+      - ERROR_PARKING_AGREEMENT_NOT_ACCEPTED
+      - ERROR_PARKING_ALREADY_EXISTS
+      - ERROR_PARKING_NOT_FOUND
+      - ERROR_PARKING_PROVIDER
+      - ERROR_PARKING_TLD_NOT_AVAILABLE
+      - ERROR_PARKING_UPDATE_FAILED
+      - ERROR_PARKING_VALIDATION
+      - ERROR_PASSWORD_POLICY
+      - ERROR_PAYMENT_METHOD_NOT_FOUND
+      - ERROR_PAYMENT_METHOD_OWNERSHIP
+      - ERROR_PREMIUM_PERIOD_NOT_SUPPORTED
+      - ERROR_PREMIUM_PRICE_MISMATCH
+      - ERROR_PREMIUM_PRICE_NOT_APPLICABLE
+      - ERROR_PREMIUM_PRICE_REQUIRED
+      - ERROR_PREMIUM_PRICING_DATA_INCOMPLETE
+      - ERROR_PREMIUM_QUOTE_CURRENCY_UNSUPPORTED
+      - ERROR_PRE_REGISTRATIONS_FEATURE_DISABLED
+      - ERROR_PROCESSING_CREDENTIALS
+      - ERROR_PRODUCT_NOT_FOUND
+      - ERROR_QUOTES_DISABLED
+      - ERROR_QUOTES_NOT_IMPLEMENTED
+      - ERROR_QUOTE_ALREADY_ACCEPTED
+      - ERROR_QUOTE_DECLINED
+      - ERROR_QUOTE_EXPIRED
+      - ERROR_QUOTE_NOT_FOUND
+      - ERROR_QUOTE_PRICING_MODE_CONFIRMATION_REQUIRED
+      - ERROR_QUOTE_PROVISIONING_FAILED
+      - ERROR_QUOTE_REVISION_MISMATCH
+      - ERROR_REGISTRAR_BLOCKED
+      - ERROR_REGISTRAR_CREDENTIAL_REJECTED
+      - ERROR_REGISTRAR_NOT_ENABLED
+      - ERROR_REGISTRAR_NOT_SUPPORTED_IN_ENVIRONMENT
+      - ERROR_REGISTRAR_REQUEST
+      - ERROR_REGISTRAR_SPECS_UNAVAILABLE
+      - ERROR_REGISTRY_AUTHORIZATION
+      - ERROR_REGISTRY_DISPUTE
+      - ERROR_REGISTRY_HANDLE_NOT_FOUND
+      - ERROR_REGISTRY_NAMESERVER_CHECK
+      - ERROR_REGISTRY_POLICY
+      - ERROR_REGISTRY_PROXY
+      - ERROR_REGISTRY_RATE_LIMITED
+      - ERROR_REGISTRY_REJECTED
+      - ERROR_REGISTRY_REQUEST
+      - ERROR_REGISTRY_TEMPORARY
+      - ERROR_REQUEST_HISTORY
+      - ERROR_RETRIEVING_EVENT_RELATED_INFO
+      - ERROR_ROLE
+      - ERROR_ROLE_CAPABILITY_NOT_ALLOWED
+      - ERROR_ROLE_GRANT_NOT_ALLOWED
+      - ERROR_ROLE_IN_USE
+      - ERROR_ROLE_NOT_FOUND
+      - ERROR_ROOT_ORGANIZATION_REQUIRED
+      - ERROR_RRSET
+      - ERROR_SIGNUP_NOT_ALLOWED
+      - ERROR_SSO
+      - ERROR_SSO_BAD_GATEWAY
+      - ERROR_SSO_CLIENT_SECRET_REQUIRED
+      - ERROR_SSO_DISABLED
+      - ERROR_SSO_DOMAIN_BLOCKED
+      - ERROR_SSO_DOMAIN_CHANGED
+      - ERROR_SSO_DOMAIN_CHECK_TRANSIENT
+      - ERROR_SSO_DOMAIN_CLAIMED
+      - ERROR_SSO_DOMAIN_EXISTS
+      - ERROR_SSO_DOMAIN_INVALID
+      - ERROR_SSO_DOMAIN_NOT_FOUND
+      - ERROR_SSO_DOMAIN_OVERLAP
+      - ERROR_SSO_DOMAIN_OWNERSHIP_UNCONFIRMED
+      - ERROR_SSO_DOMAIN_REVOKED
+      - ERROR_SSO_EMAIL_DOMAIN_ENFORCED
+      - ERROR_SSO_ENFORCEMENT_ACTIVE
+      - ERROR_SSO_ENFORCEMENT_NOT_ALLOWED
+      - ERROR_SSO_FALLBACK_ACCOUNT_NOT_ELIGIBLE
+      - ERROR_SSO_FALLBACK_ACCOUNT_NOT_FOUND
+      - ERROR_SSO_FALLBACK_ACCOUNT_OTP_REQUIRED
+      - ERROR_SSO_FALLBACK_ACCOUNT_PROTECTED
+      - ERROR_SSO_FETCH_FAILED
+      - ERROR_SSO_FETCH_TRANSIENT
+      - ERROR_SSO_FIELD_REQUIRED
+      - ERROR_SSO_IDENTITY_PROVIDER_CONFLICT
+      - ERROR_SSO_IDENTITY_PROVIDER_INVALID
+      - ERROR_SSO_IDENTITY_PROVIDER_NOT_CONNECTED
+      - ERROR_SSO_IDENTITY_PROVIDER_NOT_FOUND
+      - ERROR_SSO_IDENTITY_PROVIDER_NOT_ROUTED
+      - ERROR_SSO_ISSUER_NOT_ALLOWED
+      - ERROR_SSO_KEYCLOAK
+      - ERROR_SSO_KEYCLOAK_TRANSIENT
+      - ERROR_SSO_LIMIT_REACHED
+      - ERROR_SSO_LOGIN_FORBIDDEN
+      - ERROR_SSO_LOGIN_REQUIRED
+      - ERROR_SSO_LOGIN_UNAVAILABLE
+      - ERROR_SSO_METADATA_INVALID
+      - ERROR_SSO_ORGANIZATION_NOT_ELIGIBLE
+      - ERROR_SSO_ORGANIZATION_NOT_LINKED
+      - ERROR_SSO_RATE_LIMITED
+      - ERROR_SSO_REQUEST_INVALID
+      - ERROR_SSO_ROLE_MAPPING_CONFLICT
+      - ERROR_SSO_ROLE_MAPPING_INVALID
+      - ERROR_SSO_ROLE_MAPPING_NOT_FOUND
+      - ERROR_SSO_SCIM_DISABLED
+      - ERROR_SSO_SCIM_GROUP_CONFLICT
+      - ERROR_SSO_SCIM_GROUP_NOT_FOUND
+      - ERROR_SSO_SCIM_IDENTITY_PROVIDER_NOT_ACTIVE
+      - ERROR_SSO_SCIM_INVALID_VALUE
+      - ERROR_SSO_SCIM_ORGANIZATION_SUSPENDED
+      - ERROR_SSO_SCIM_OWNER_PROTECTED
+      - ERROR_SSO_SCIM_TOKEN_NOT_FOUND
+      - ERROR_SSO_SCIM_UNAUTHORIZED
+      - ERROR_SSO_SCIM_USER_CONFLICT
+      - ERROR_SSO_SCIM_USER_NOT_FOUND
+      - ERROR_SSO_SERVICE_UNAVAILABLE
+      - ERROR_SSO_SIGNING_CERTIFICATES_ADDED
+      - ERROR_SSO_TIMEOUT
+      - ERROR_SSO_URL_NOT_ALLOWED
+      - ERROR_STAFF_ACCESS_DISABLED
+      - ERROR_STAFF_KEYS_UNAVAILABLE
+      - ERROR_STAFF_ROLE_REQUIRED
+      - ERROR_SUBSCRIBABLE_NOT_ELIGIBLE
+      - ERROR_SUBSCRIPTION
+      - ERROR_SUBSCRIPTION_ALREADY_EXISTS
+      - ERROR_SUBSCRIPTION_ILLEGAL_STATE
+      - ERROR_SUBSCRIPTION_NOT_FOUND
+      - ERROR_SUBSCRIPTION_ORGANIZATION_MISMATCH
+      - ERROR_SUPPORT_TICKET_ALREADY_SENT
+      - ERROR_SUPPORT_TICKET_NOT_A_DRAFT
+      - ERROR_SUPPORT_TICKET_REJECTED
+      - ERROR_SUPPORT_TICKET_SEND_FAILED
+      - ERROR_SUPPORT_TICKET_SEND_UNCERTAIN
+      - ERROR_SUPPORT_TICKET_SUPERSEDED
+      - ERROR_SUPPORT_TICKET_UNAVAILABLE
+      - ERROR_TAG_LABEL_ALREADY_EXISTS
+      - ERROR_TAG_NOT_FOUND
+      - ERROR_TAG_UNLINK_FAILED
+      - ERROR_TLD_IDN_NOT_SUPPORTED
+      - ERROR_TLD_NOT_AVAILABLE
+      - ERROR_TRANSACTION_FAILED
+      - ERROR_UNHANDLED_BILLING_MODE
+      - ERROR_USER
+      - ERROR_USER_CANNOT_DELETE_SELF
+      - ERROR_USER_DEACTIVATED
+      - ERROR_USER_EXISTS
+      - ERROR_USER_IDENTITY_MANAGED_BY_SSO
+      - ERROR_USER_INACTIVE
+      - ERROR_USER_NOT_FOUND
+      - ERROR_USER_ROLE_MANAGED_BY_SSO
+      - ERROR_VANITY_NS_FEATURE_DISABLED
+      - ERROR_VANITY_NS_OWNER_REPAIR_UNAVAILABLE
+      - ERROR_VANITY_NS_SET_DELETE_BLOCKED
+      - ERROR_VANITY_NS_SET_INVALID_STATE
+      - ERROR_VANITY_NS_SET_NOT_ACTIVATED
+      - ERROR_VANITY_NS_SET_NOT_BRANDABLE
+      - ERROR_VANITY_NS_SET_NOT_FOUND
+      - ERROR_VANITY_NS_SET_NOT_RESTORABLE
+      - ERROR_VANITY_NS_SET_SUSPENDED
+      - ERROR_VANITY_NS_SET_VALIDATION_FAILED
+      - ERROR_VERIFICATION_CHALLENGE_EXPIRED
+      - ERROR_VERIFICATION_CHALLENGE_NOT_FOUND
+      - ERROR_WAITLIST
+      - ERROR_WAITLIST_ALREADY_APPLIED
+      - ERROR_WAITLIST_ALREADY_GRANTED
+      - ERROR_WAITLIST_APPLICANT_GONE
+      - ERROR_WAITLIST_ENTRY_NOT_FOUND
+      - ERROR_WAITLIST_ENTRY_REJECTED
+      - ERROR_WAITLIST_NOT_INVITED
+      - ERROR_WAITLIST_PRODUCT_OPEN
+      - ERROR_WHITELABEL_BRANDING
+      - ERROR_WHITELABEL_BRANDING_ALREADY_EXISTS
+      - ERROR_WHITELABEL_BRANDING_ALREADY_ON_PLUS_TIER
+      - ERROR_WHITELABEL_BRANDING_ALREADY_PROVISIONED
+      - ERROR_WHITELABEL_BRANDING_ASSET_TOO_LARGE
+      - ERROR_WHITELABEL_BRANDING_BASE_TIER_UNAVAILABLE
+      - ERROR_WHITELABEL_BRANDING_DISABLED
+      - ERROR_WHITELABEL_BRANDING_FEATURE_DISABLED
+      - ERROR_WHITELABEL_BRANDING_HOSTNAME_KIND_MISMATCH
+      - ERROR_WHITELABEL_BRANDING_HOSTNAME_TAKEN
+      - ERROR_WHITELABEL_BRANDING_INVALID_HOSTNAME
+      - ERROR_WHITELABEL_BRANDING_LABEL_TAKEN
+      - ERROR_WHITELABEL_BRANDING_NOT_FOUND
+      - ERROR_WHITELABEL_BRANDING_NOT_RESTORABLE
+      - ERROR_WHITELABEL_BRANDING_RECHECK_NOT_SUPPORTED
+      - ERROR_WHITELABEL_BRANDING_REJECTED
+      - ERROR_WHITELABEL_BRANDING_UNAVAILABLE
+      - ERROR_WHITELABEL_CLIENT_PROVISIONING
+      - ERROR_WHITELABEL_ONBOARDING_TRANSIENT
+      - ERROR_ZONE_ALREADY_EXISTS
+      - ERROR_ZONE_NOT_FOUND
+      - ERROR_ZONE_OWNER_MISMATCH
+      - ERROR_ZONE_STATISTICS_NOT_AVAILABLE
+      - ERROR_ZONE_STATISTICS_QUERY
+      - ERROR_ZONE_STATISTICS_UNAVAILABLE
+      - ERROR_ZONE_STATISTICS_WINDOW
+      - ERROR_ZONE_VALIDATION_FAILED
+      - ERROR_ZONE_WORKFLOW_IN_PROGRESS
+      - ERROR_ZONE_WRITE_BUSY
+      title: ErrorCode
+      type: string
     EventData:
       properties:
         details:
@@ -19361,6 +20223,15 @@ components:
           format: date-time
           title: Start Date
           type: string
+        supported_roles:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/ContactConfigBase'
+            type: array
+          - type: 'null'
+          description: Supported contact roles in general availability. When absent,
+            `contacts.supported_roles`
+          title: Supported Roles
       required:
       - start_date
       title: GeneralAvailabilityBase
@@ -20678,6 +21549,14 @@ components:
           description: Whether this phase is supported
           title: Supported
           type: boolean
+        supported_roles:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/ContactConfigBase'
+            type: array
+          - type: 'null'
+          description: Supported contact roles in this phase. When absent, `contacts.supported_roles`
+          title: Supported Roles
         type:
           $ref: '#/components/schemas/LaunchPhaseType'
           description: Type of launch phase
@@ -21879,6 +22758,14 @@ components:
           title: Api Key
           type: string
           writeOnly: true
+        api_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: API URL of your OpenSRS Hosted Registrar Services (HRS) system
+          examples:
+          - https://hrs.example.com:55443
+          title: Api Url
         username:
           description: Reseller user name at OpenSRS
           title: Username
@@ -22002,12 +22889,13 @@ components:
           title: Idempotency Key
           type: string
         items:
-          description: Items to order (one for now)
+          description: 'Items to order, all of one type: up to 100 `domain_pre_registration`
+            items, each domain once, or one `marketplace_domain_purchase` item'
           items:
             oneOf:
             - $ref: '#/components/schemas/MarketplaceDomainPurchaseItemCreate'
             - $ref: '#/components/schemas/DomainPreRegistrationItemCreate'
-          maxItems: 1
+          maxItems: 100
           minItems: 1
           title: Items
           type: array
@@ -22033,12 +22921,21 @@ components:
       - ERROR_ORDER_DELIVERY_UNREADABLE
       - ERROR_ORDER_UNREADABLE
       - ERROR_PRE_REGISTRATIONS_FEATURE_DISABLED
-      - ERROR_ORDER_PHASE_NOT_AVAILABLE
+      - ERROR_ORDER_TLD_NOT_AVAILABLE
+      - ERROR_ORDER_PHASE_NOT_OFFERED
+      - ERROR_ORDER_PHASE_NOT_ORDERABLE_YET
+      - ERROR_ORDER_PHASE_TOO_LATE
       - ERROR_ORDER_PREMIUM_PRICE_REQUIRED
       - ERROR_ORDER_PREMIUM_PERIOD_NOT_SUPPORTED
       - ERROR_ORDER_CONFIRMATIONS_REQUIRED
+      - ERROR_ORDER_TOO_MANY_CONTACTS
+      - ERROR_ORDER_MATCHING_DOMAIN_TOO_NEW
       - ERROR_ORDER_ITEM_BUSY
+      - ERROR_ORDER_ITEM_NOT_EDITABLE
       - ERROR_ORDER_NOT_CANCELABLE
+      - ERROR_ORDER_NOT_RECHECKABLE
+      - ERROR_ORDER_ITEMS_REFUSED
+      - ERROR_ORDER_PRICE_UNAVAILABLE
       title: OrderErrorCodes
       type: string
     OrderItemDeliveryResponse:
@@ -22071,6 +22968,32 @@ components:
       - delayed
       title: OrderItemReason
       type: string
+    OrderItemRefusal:
+      description: 'A requested item the order could not take. Stored with the order:
+        a field added later must be optional.'
+      properties:
+        domain:
+          description: Domain name (ASCII form)
+          title: Domain
+          type: string
+        error:
+          $ref: '#/components/schemas/OrderProblem'
+          description: The error the item gets when ordered alone, with the code's
+            own fields (e.g. `actual_price` for `ERROR_ORDER_PRICE_CHANGED`)
+        index:
+          description: The item's position in the request's `items`, from 0
+          title: Index
+          type: integer
+        type:
+          $ref: '#/components/schemas/OrderItemType'
+          description: Item type
+      required:
+      - index
+      - type
+      - domain
+      - error
+      title: OrderItemRefusal
+      type: object
     OrderItemResponse:
       description: The fields every item type has, plus one optional object named
         after `type`. A new type adds one field.
@@ -22116,7 +23039,10 @@ components:
         status:
           $ref: '#/components/schemas/OrderStatus'
           description: '`pending` and `in_progress` are open, the others are final.
-            Treat a value you do not know as open: statuses can be added.'
+            Treat a value you do not know as open: statuses can be added. An order
+            with several items is open while any item is open; once all are final
+            it is `completed` if any item completed, else `failed` if any failed,
+            else `canceled`: read each item for its outcome.'
         type:
           $ref: '#/components/schemas/OrderItemType'
           description: Item type. More can be added.
@@ -22135,6 +23061,34 @@ components:
       - domain_pre_registration
       title: OrderItemType
       type: string
+    OrderProblem:
+      additionalProperties: true
+      description: An RFC 9457 problem as the API answers it, with the error code's
+        own fields.
+      properties:
+        code:
+          description: The error code, e.g. `ERROR_ORDER_ITEM_UNAVAILABLE`
+          title: Code
+          type: string
+        detail:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Detail
+        status:
+          description: The HTTP status the item got, as if ordered alone, when the
+            order was created
+          title: Status
+          type: integer
+        title:
+          title: Title
+          type: string
+      required:
+      - code
+      - title
+      - status
+      title: OrderProblem
+      type: object
     OrderResponse:
       properties:
         created_on:
@@ -22164,10 +23118,21 @@ components:
           title: Order Id
           type: string
           x-typeid-prefix: order
+        refused:
+          description: The requested items the order could not take, each with the
+            error it gets alone; empty when all were taken. Fix them and order them
+            again.
+          items:
+            $ref: '#/components/schemas/OrderItemRefusal'
+          title: Refused
+          type: array
         status:
           $ref: '#/components/schemas/OrderStatus'
           description: '`pending` and `in_progress` are open, the others are final.
-            Treat a value you do not know as open: statuses can be added.'
+            Treat a value you do not know as open: statuses can be added. An order
+            with several items is open while any item is open; once all are final
+            it is `completed` if any item completed, else `failed` if any failed,
+            else `canceled`: read each item for its outcome.'
         total_price:
           anyOf:
           - $ref: '#/components/schemas/StrictMoneyDecimal'
@@ -22434,6 +23399,25 @@ components:
       - key
       title: OrganizationAttributeCreate
       type: object
+    OrganizationAttributeKey:
+      description: Organization attribute keys defined by the platform.
+      enum:
+      - hubspot_organization_id
+      - dot_be_billing_contact_handle
+      - dot_eu_billing_contact_handle
+      - dot_cz_tech_contact_handle
+      - dot_lv_billing_contact_handle
+      - dot_lv_tech_contact_handle
+      - dot_is_contact_handle
+      - dot_is_card_id
+      - dot_gr_contact_prefix
+      - contact_verification_notification_email
+      - contact_verification_notification_email_enabled
+      - billing_notification_email
+      - pricing_notification_email
+      - abuse_notification_email
+      title: OrganizationAttributeKey
+      type: string
     OrganizationAttributeResponse:
       properties:
         created_on:
@@ -22711,6 +23695,7 @@ components:
     OrganizationCredentialStatus:
       enum:
       - active
+      - suspended
       - expired
       - revoked
       title: OrganizationCredentialStatus
@@ -23434,6 +24419,20 @@ components:
       - results
       - pagination
       title: Pagination[Organization]
+      type: object
+    Pagination_PriorityAccessDomainResponse_:
+      properties:
+        pagination:
+          $ref: '#/components/schemas/PaginationMetadata'
+        results:
+          items:
+            $ref: '#/components/schemas/PriorityAccessDomainResponse'
+          title: Results
+          type: array
+      required:
+      - results
+      - pagination
+      title: Pagination[PriorityAccessDomainResponse]
       type: object
     Pagination_RegistrarCredential_:
       properties:
@@ -24487,8 +25486,91 @@ components:
       - unit
       title: PricingPeriod
       type: object
+    PriorityAccessDomainResponse:
+      description: A name in the TLD, the domain that opens Priority Access to it,
+        and whether it does now.
+      properties:
+        domain:
+          description: The name to pre-register, e.g. `acme.web`
+          examples:
+          - acme.web
+          title: Domain
+          type: string
+        eligible:
+          description: Whether the matching domain qualifies its registrant now
+          title: Eligible
+          type: boolean
+        eligible_from:
+          anyOf:
+          - format: date-time
+            type: string
+          - type: 'null'
+          description: When it can, for `matching_domain_recently_transferred` and
+            `matching_domain_in_add_period`
+          title: Eligible From
+        matching_domain:
+          description: 'The domain that opens Priority Access to it: yours, unless
+            `reason` is `matching_domain_not_found`'
+          examples:
+          - acme.com
+          title: Matching Domain
+          type: string
+        matching_domain_id:
+          anyOf:
+          - examples:
+            - domain_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^domain_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: domain
+          - type: 'null'
+          description: The id of the matching domain; null only for `matching_domain_not_found`,
+            which only the eligibility lookup returns
+          title: Matching Domain Id
+        pre_registration_order_id:
+          anyOf:
+          - examples:
+            - order_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^order_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: order
+          - type: 'null'
+          description: Your open pre-registration of `domain`, if there is one
+          title: Pre Registration Order Id
+        reason:
+          anyOf:
+          - $ref: '#/components/schemas/DomainPreRegistrationNeedsAction'
+          - type: 'null'
+          description: 'Why it does not qualify now: one of the `matching_domain_*`
+            codes, which a pre-registration of `domain` shows in its `needs_action`.
+            Only `matching_domain_too_new` refuses the order.'
+      required:
+      - domain
+      - matching_domain
+      - matching_domain_id
+      - eligible
+      - reason
+      - eligible_from
+      - pre_registration_order_id
+      title: PriorityAccessDomainResponse
+      type: object
+    PriorityAccessTld:
+      description: The TLDs whose limited registration phase is Priority Access for
+        the registrants of a matching domain.
+      enum:
+      - web
+      title: PriorityAccessTld
+      type: string
     Problem:
       properties:
+        code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: Machine-readable error code, when the problem has one. See
+            `ErrorCode`.
+          title: Error code
         detail:
           anyOf:
           - type: string
@@ -24509,6 +25591,575 @@ components:
       - status
       title: Problem
       type: object
+    ProblemType:
+      description: Problem types the API can send as `type` on a problem response.
+        Problems relayed from an upstream service keep that service's own type.
+      enum:
+      - ai-concierge
+      - ai-concierge-chat
+      - ai-concierge-confirmation
+      - ai-concierge-memory
+      - ai-concierge-memory-not-found
+      - ai-concierge-service
+      - ai-concierge-token-expires-soon
+      - api-key-suspension-disabled
+      - authentication
+      - authorization-unavailable
+      - auto-top-up
+      - auto-top-up-already-exists
+      - auto-top-up-not-found
+      - availability
+      - availability-internal
+      - availability-provider
+      - batch
+      - batch-empty
+      - batch-job-creation
+      - batch-not-found
+      - batch-status-fetch
+      - billing
+      - billing-customer-currency-required
+      - billing-customer-not-found
+      - billing-daily-limit-reached
+      - billing-gateway
+      - billing-insufficient-funds
+      - billing-org-required
+      - billing-premium-currency-unresolved
+      - billing-premium-pricing-unavailable
+      - billing-transaction-not-found
+      - billing-unavailable
+      - billing-unknown-tld
+      - built-in-role-immutable
+      - cannot-deactivate-owner
+      - cannot-delete-owner
+      - cannot-modify-owner-role
+      - cannot-suspend-root-organization
+      - claims
+      - claims-notice-hash-mismatch
+      - claims-notice-not-found
+      - claims-service
+      - contact
+      - contact-attribute-link-already-exists
+      - contact-attribute-not-allowed-for-tld
+      - contact-attribute-set
+      - contact-attribute-set-in-use
+      - contact-attribute-set-invalid-keys
+      - contact-attribute-set-label-already-exists
+      - contact-attribute-set-not-found
+      - contact-clone-same-organization
+      - contact-create
+      - contact-domain-not-moved
+      - contact-in-use
+      - contact-incomplete
+      - contact-not-found
+      - contact-not-referenced-by-domain
+      - contact-owner-mismatch
+      - contact-used-by-other-organizations
+      - contact-verification-attestation-validation
+      - contact-verification-not-found
+      - contact-verification-token-canceled
+      - contact-verification-token-expired
+      - contact-verification-token-invalid
+      - contact-verification-type-invalid
+      - contact-verification-type-missing-permissions
+      - contact-verification-upstream
+      - contact-verification-upstream-not-found
+      - contact-verification-validation
+      - contact-verified
+      - credentials-processing
+      - currency-mismatch
+      - custom-field
+      - custom-field-config-invalid
+      - custom-field-inherited
+      - custom-field-key-already-exists
+      - custom-field-key-ambiguous
+      - custom-field-named-twice
+      - custom-field-not-filterable
+      - custom-field-not-found
+      - custom-field-object-not-found
+      - custom-field-required
+      - custom-field-required-missing
+      - custom-field-stored-config-invalid
+      - custom-field-unknown
+      - custom-field-value-invalid
+      - custom-fields-unavailable
+      - database-consistency
+      - dns
+      - dns-provider-connection
+      - dns-provider-rate-limited
+      - dns-record
+      - dns-record-not-found
+      - dns-record-protected
+      - dns-record-validation
+      - dns-rrset
+      - dns-rrset-not-found
+      - dns-rrset-protected
+      - dns-rrset-rdata-mismatch
+      - dns-rrset-validation
+      - dns-zone
+      - dns-zone-already-exists
+      - dns-zone-not-found
+      - dns-zone-owner-mismatch
+      - dns-zone-validation
+      - dns-zone-workflow-in-progress
+      - dns-zone-write-busy
+      - domain
+      - domain-attribute-not-found
+      - domain-auth-code-not-supported
+      - domain-auth-code-unavailable
+      - domain-cleanup-not-allowed
+      - domain-connected-release-refused
+      - domain-contact-not-found
+      - domain-contact-role-not-supported
+      - domain-create
+      - domain-create-hold-price-changed
+      - domain-create-hold-unusable
+      - domain-delete
+      - domain-delete-prohibited
+      - domain-delete-recovery-not-supported
+      - domain-dispute-lock-conflict
+      - domain-dispute-lock-unsupported
+      - domain-dnssec-configuration
+      - domain-dnssec-digest-policy
+      - domain-dnssec-enable-superseded
+      - domain-dnssec-nameserver-move
+      - domain-dnssec-not-supported
+      - domain-dnssec-zone-records-unavailable
+      - domain-exists
+      - domain-forward
+      - domain-forward-already-exists
+      - domain-forward-cname-conflict
+      - domain-forward-database
+      - domain-forward-duplicate-redirect
+      - domain-forward-invalid-hostname
+      - domain-forward-not-found
+      - domain-forward-owner-conflict
+      - domain-forward-parking-linked
+      - domain-forward-redirect-protected
+      - domain-forward-statistics-invalid-query
+      - domain-forward-statistics-not-available
+      - domain-forward-statistics-query-rejected
+      - domain-forward-statistics-unavailable
+      - domain-forward-zone-ownership-conflict
+      - domain-import
+      - domain-initial-sync
+      - domain-initial-sync-not-run
+      - domain-initial-sync-upstream
+      - domain-invalid
+      - domain-nameserver-check
+      - domain-not-deleted-at-registry
+      - domain-not-found
+      - domain-not-managed-by-registrar
+      - domain-not-unique
+      - domain-owner-mismatch
+      - domain-ownership-unconfirmed
+      - domain-proxy-communication
+      - domain-read-only
+      - domain-read-only-external
+      - domain-registrant-change-auth-code
+      - domain-registrant-change-details-mismatch
+      - domain-registrant-change-endpoint-required
+      - domain-registrant-change-expired
+      - domain-registrant-change-field
+      - domain-registrant-change-not-found
+      - domain-registrant-change-not-initiated
+      - domain-registrant-change-not-supported
+      - domain-registrant-change-pending
+      - domain-registrant-change-state
+      - domain-registrant-change-unavailable
+      - domain-registrar-credential-rejected
+      - domain-registrar-unavailable
+      - domain-registrar-update-failed
+      - domain-registration-pending
+      - domain-registry-account-mismatch
+      - domain-registry-dispute
+      - domain-registry-policy
+      - domain-registry-temporary
+      - domain-renewal-not-allowed
+      - domain-renewal-price-unavailable
+      - domain-restore-not-allowed
+      - domain-search
+      - domain-search-provider
+      - domain-sponsor-mismatch
+      - domain-statistics-invalid-query
+      - domain-subscription-pending
+      - domain-sync-not-allowed
+      - domain-sync-prohibited
+      - domain-sync-rate-limited
+      - domain-tld-not-available
+      - domain-transfer
+      - domain-transfer-already-owned
+      - domain-transfer-auth-info-malformed
+      - domain-transfer-cancellation-not-allowed
+      - domain-transfer-contact-invalid
+      - domain-transfer-internal-not-supported
+      - domain-transfer-invalid-auth
+      - domain-transfer-lock-active
+      - domain-transfer-not-supported
+      - domain-transfer-on-renew-pending
+      - domain-transfer-prohibited
+      - domain-transfer-rejected
+      - domain-update
+      - domain-update-not-allowed
+      - domain-update-not-supported-by-registrar
+      - domain-update-pending
+      - domain-update-prohibited
+      - domain-verification-busy
+      - domain-verification-conflicting
+      - domain-verification-duplicate-block
+      - domain-verification-duplicate-claim
+      - domain-verification-invalid-combination
+      - domain-verification-missing-reference
+      - domain-verification-not-found
+      - domain-verification-not-resendable
+      - domain-verification-resend-too-soon
+      - domain-verification-too-many-blocks
+      - domain-verification-transition
+      - domain-verification-unparseable-blocks
+      - domain-workflow-in-progress
+      - duplicate-api-key-name
+      - duplicate-role-name
+      - email-forward
+      - email-forward-alias-already-exists
+      - email-forward-alias-not-found
+      - email-forward-aliases-not-found
+      - email-forward-already-exists
+      - email-forward-capacity
+      - email-forward-configuration
+      - email-forward-domain-already-enabled
+      - email-forward-domain-not-found
+      - email-forward-limit-exceeded
+      - email-forward-log-unavailable
+      - email-forward-not-found
+      - email-forward-provider
+      - email-forward-validation
+      - email-forward-zone-ownership-conflict
+      - email-verification
+      - email-verification-already-exists
+      - email-verification-not-found
+      - entity-not-found
+      - event
+      - event-data-retrieve
+      - event-not-found
+      - event-poller
+      - external-service
+      - host
+      - host-already-exists
+      - host-in-use
+      - host-missing-registry-account
+      - host-not-found
+      - host-object-not-supported
+      - http-bad-request
+      - http-conflict
+      - http-internal-server-error
+      - http-method-not-allowed
+      - http-not-found
+      - http-too-many-requests
+      - http-unauthorized
+      - http-unprocessable-content
+      - illegal-object-type-tag
+      - independent-billing-attributes-invalid
+      - independent-billing-contact-not-found
+      - independent-billing-not-allowed
+      - independent-billing-not-approved
+      - independent-billing-plan-not-inheritable
+      - internal-error
+      - invalid-amount
+      - invalid-api-key
+      - invalid-context
+      - invalid-credentials
+      - invalid-organization-context
+      - invalid-organization-credentials
+      - invalid-token-authentication
+      - invalid-user-credentials
+      - ip-not-allowed
+      - job-not-found
+      - job-service-unavailable
+      - job-status-conflict
+      - keycloak-client-not-allowed
+      - message-id-mismatch
+      - mirror-still-present
+      - nor-id-declaration-expired
+      - nor-id-declaration-name-mismatch
+      - nor-id-declaration-not-found
+      - nor-id-declaration-state
+      - object-custom-field-prune
+      - object-log-query-rejected
+      - object-log-unavailable
+      - object-not-found
+      - object-tag-unlink
+      - only-owner-can-manage-admin-role
+      - order
+      - order-confirmations-required
+      - order-currency-not-supported
+      - order-delivery-not-available
+      - order-delivery-unreadable
+      - order-idempotency-key-conflict
+      - order-item-busy
+      - order-item-not-deliverable
+      - order-item-not-editable
+      - order-item-not-found
+      - order-item-unavailable
+      - order-items-refused
+      - order-matching-domain-too-new
+      - order-not-cancelable
+      - order-not-found
+      - order-not-recheckable
+      - order-open-limit-reached
+      - order-phase-not-available
+      - order-phase-not-offered
+      - order-phase-not-orderable-yet
+      - order-phase-too-late
+      - order-premium-period-not-supported
+      - order-premium-price-required
+      - order-price-changed
+      - order-price-unavailable
+      - order-service-unavailable
+      - order-subject-in-progress
+      - order-tld-not-available
+      - order-too-many-contacts
+      - order-unreadable
+      - orders-feature-disabled
+      - org-child-relationships
+      - organization
+      - organization-attribute-value-invalid
+      - organization-context-required
+      - organization-credential-conflict
+      - organization-credential-not-found
+      - organization-credential-not-suspended
+      - organization-credential-revoked
+      - organization-credential-suspended
+      - organization-credential-suspension-not-allowed
+      - organization-credential-suspension-text
+      - organization-not-active
+      - organization-not-empty
+      - organization-not-found
+      - organization-not-independent
+      - organization-not-suspended
+      - organization-suspended
+      - organization-suspension-disabled
+      - organization-too-old-to-suspend
+      - organization-update-prohibited
+      - ownership-transfer
+      - ownership-transfer-conflict
+      - ownership-transfer-not-eligible
+      - parent-domain-not-found
+      - parent-org-not-found
+      - parking
+      - parking-agreement-not-accepted
+      - parking-already-exists
+      - parking-not-found
+      - parking-provider
+      - parking-tld-not-available
+      - parking-update
+      - parking-validation
+      - payment-method-not-found
+      - payment-method-ownership
+      - permission-denied
+      - policy-validation-error
+      - pre-registrations-feature-disabled
+      - premium-period-not-supported
+      - premium-price-mismatch
+      - premium-price-not-applicable
+      - premium-price-required
+      - premium-pricing-data-incomplete
+      - premium-quote-currency-unsupported
+      - product-not-found
+      - proxy-communication
+      - proxy-request
+      - quote
+      - quote-already-accepted
+      - quote-declined
+      - quote-expired
+      - quote-not-found
+      - quote-pricing-mode-confirmation-required
+      - quote-provisioning-failed
+      - quote-revision-mismatch
+      - quotes-feature-disabled
+      - quotes-not-implemented
+      - registrar-blocked
+      - registrar-credential
+      - registrar-credential-already-exists
+      - registrar-credential-auth
+      - registrar-credential-identifier-already-exists
+      - registrar-credential-mismatch
+      - registrar-credential-not-found
+      - registrar-credential-parse
+      - registrar-not-enabled
+      - registrar-not-supported-in-environment
+      - registrar-request
+      - registrar-resync-unavailable
+      - registrar-specs-unavailable
+      - registrar-sync
+      - registrar-sync-state
+      - registry
+      - registry-account-not-found
+      - registry-account-not-import-target
+      - registry-authorization
+      - registry-dispute
+      - registry-handle-not-found
+      - registry-nameserver-check
+      - registry-policy
+      - registry-proxy
+      - registry-rate-limit
+      - registry-rejected
+      - registry-request
+      - registry-temporary
+      - report-service-error
+      - request-history-unavailable
+      - request-validation-failed
+      - role
+      - role-capability-not-allowed
+      - role-grant-not-allowed
+      - role-in-use
+      - role-not-found
+      - root-organization-required
+      - scim-feature-disabled
+      - scim-group-conflict
+      - scim-group-not-found
+      - scim-identity-provider-not-active
+      - scim-invalid-value
+      - scim-organization-suspended
+      - scim-owner-protected
+      - scim-token-not-found
+      - scim-unauthorized
+      - scim-user-conflict
+      - scim-user-not-found
+      - signup-not-allowed
+      - sso
+      - sso-bad-gateway
+      - sso-client-secret-required
+      - sso-domain-blocked
+      - sso-domain-changed
+      - sso-domain-check-transient
+      - sso-domain-claimed
+      - sso-domain-exists
+      - sso-domain-invalid
+      - sso-domain-not-found
+      - sso-domain-overlap
+      - sso-domain-ownership-unconfirmed
+      - sso-domain-revoked
+      - sso-email-domain-enforced
+      - sso-enforcement-active
+      - sso-enforcement-not-allowed
+      - sso-fallback-account-not-eligible
+      - sso-fallback-account-not-found
+      - sso-fallback-account-otp-required
+      - sso-fallback-account-protected
+      - sso-feature-disabled
+      - sso-fetch
+      - sso-fetch-transient
+      - sso-field-required
+      - sso-identity-provider-conflict
+      - sso-identity-provider-invalid
+      - sso-identity-provider-missing-in-keycloak
+      - sso-identity-provider-not-connected
+      - sso-identity-provider-not-found
+      - sso-identity-provider-not-routed
+      - sso-issuer-not-allowed
+      - sso-keycloak
+      - sso-keycloak-transient
+      - sso-limit-reached
+      - sso-login-forbidden
+      - sso-login-required
+      - sso-login-unavailable
+      - sso-metadata-invalid
+      - sso-organization-not-eligible
+      - sso-organization-not-linked
+      - sso-rate-limited
+      - sso-request-invalid
+      - sso-role-mapping-conflict
+      - sso-role-mapping-invalid
+      - sso-role-mapping-not-found
+      - sso-scim
+      - sso-service-unavailable
+      - sso-signing-certificates-added
+      - sso-timeout
+      - sso-url-not-allowed
+      - staff-access-disabled
+      - staff-role-required
+      - staff-signing-keys-unavailable
+      - staff-token-not-via-gateway
+      - subscribable-not-eligible
+      - subscription
+      - subscription-already-exists
+      - subscription-already-terminated
+      - subscription-not-found
+      - subscription-organization-mismatch
+      - support-ticket
+      - support-ticket-already-sent
+      - support-ticket-not-a-draft
+      - support-ticket-rejected
+      - support-ticket-send
+      - support-ticket-send-uncertain
+      - support-ticket-superseded
+      - support-ticket-unavailable
+      - tag
+      - tag-label-already-exists
+      - tag-not-found
+      - tld-not-found
+      - transaction
+      - unhandled-billing-mode
+      - unhandled-exception
+      - unprocessable-credentials
+      - user
+      - user-already-present
+      - user-cannot-delete-self
+      - user-deactivated
+      - user-email-not-found
+      - user-id-not-found
+      - user-identity-managed-by-sso
+      - user-inactive
+      - user-not-found
+      - user-role-managed-by-sso
+      - username-not-found
+      - vanity-nameserver-feature-disabled
+      - vanity-nameserver-owner-repair-unavailable
+      - vanity-nameserver-set
+      - vanity-nameserver-set-deletion-blocked
+      - vanity-nameserver-set-invalid-state
+      - vanity-nameserver-set-not-activated
+      - vanity-nameserver-set-not-brandable
+      - vanity-nameserver-set-not-found
+      - vanity-nameserver-set-not-restorable
+      - vanity-nameserver-set-suspended
+      - vanity-nameserver-set-validation
+      - verification-challenge
+      - verification-challenge-expired
+      - verification-challenge-not-found
+      - waitlist
+      - waitlist-already-applied
+      - waitlist-already-granted
+      - waitlist-applicant-gone
+      - waitlist-entry-not-found
+      - waitlist-entry-rejected
+      - waitlist-not-invited
+      - waitlist-product-open
+      - whitelabel
+      - whitelabel-branding-already-exists
+      - whitelabel-branding-already-on-plus
+      - whitelabel-branding-already-provisioned
+      - whitelabel-branding-asset-too-large
+      - whitelabel-branding-base-tier-unavailable
+      - whitelabel-branding-disabled
+      - whitelabel-branding-feature-disabled
+      - whitelabel-branding-hostname-kind-mismatch
+      - whitelabel-branding-hostname-taken
+      - whitelabel-branding-invalid-hostname
+      - whitelabel-branding-label-taken
+      - whitelabel-branding-not-found
+      - whitelabel-branding-not-restorable
+      - whitelabel-branding-recheck-not-supported
+      - whitelabel-branding-service-unavailable
+      - whitelabel-branding-upstream-rejected
+      - whitelabel-client-provisioning
+      - whitelabel-login-domain-forbidden
+      - whitelabel-onboarding-transient
+      - zone-stats-invalid-window
+      - zone-stats-not-available
+      - zone-stats-query-rejected
+      - zone-stats-unavailable
+      title: ProblemType
+      type: string
     ProductCreateRes:
       properties:
         product_name:
@@ -24675,6 +26326,7 @@ components:
       - whitelabel_branding
       - ai_concierge
       - ai_concierge_waitlist
+      - sso_scim
       title: PublicResource
       type: string
     PublicRole:
@@ -24839,6 +26491,11 @@ components:
       - 308
       title: RedirectCode
       type: integer
+      x-enum-varnames:
+      - MOVED_PERMANENTLY
+      - FOUND
+      - TEMPORARY_REDIRECT
+      - PERMANENT_REDIRECT
     RegistrantChangeConfirmationMethod:
       enum:
       - designated_agent
@@ -25320,6 +26977,7 @@ components:
       - DE_ABUSE_URI_TEMPLATE
       - dnsbe:type
       - eurid:type
+      - EURID_COUNTRY_OF_CITIZENSHIP
       - AFNIC_CONTACT_TYPE
       - AFNIC_PP_FIRST_NAME
       - AFNIC_PM_LEGAL_STATUS
@@ -28516,6 +30174,7 @@ components:
         migration.'
       enum:
       - ai_concierge
+      - sso_scim
       title: WaitlistProduct
       type: string
     WaitlistProductListResponse:
@@ -29877,7 +31536,7 @@ info:
     \n\n"
   summary: OpusDNS - your gateway to a seamless domain management experience.
   title: OpusDNS API
-  version: 2026-11-24-150856
+  version: 2026-12-04-195829
   x-logo:
     altText: OpusDNS API Reference
     url: https://d24lr4zqs1tgqh.cloudfront.net/c9505a20-5ae1-406c-b060-d392569caebf.jpg
@@ -31937,12 +33596,22 @@ paths:
         '401':
           content:
             application/problem+json:
-              example:
-                code: ERROR_AUTHENTICATION
-                detail: Additional error context.
-                status: 401
-                title: Authentication Error
-                type: authentication
+              examples:
+                Authentication Error:
+                  value:
+                    code: ERROR_AUTHENTICATION
+                    detail: Additional error context.
+                    status: 401
+                    title: Authentication Error
+                    type: authentication
+                IP Not Allowed:
+                  value:
+                    code: ERROR_IP_NOT_ALLOWED
+                    detail: IP not whitelisted for this organization
+                    request_ip: 198.51.100.7
+                    status: 401
+                    title: IP Not Allowed
+                    type: ip-not-allowed
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Unauthorized
@@ -32066,12 +33735,22 @@ paths:
         '401':
           content:
             application/problem+json:
-              example:
-                code: ERROR_AUTHENTICATION
-                detail: Additional error context.
-                status: 401
-                title: Authentication Error
-                type: authentication
+              examples:
+                Authentication Error:
+                  value:
+                    code: ERROR_AUTHENTICATION
+                    detail: Additional error context.
+                    status: 401
+                    title: Authentication Error
+                    type: authentication
+                IP Not Allowed:
+                  value:
+                    code: ERROR_IP_NOT_ALLOWED
+                    detail: IP not whitelisted for this organization
+                    request_ip: 198.51.100.7
+                    status: 401
+                    title: IP Not Allowed
+                    type: ip-not-allowed
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Unauthorized
@@ -46698,6 +48377,20 @@ paths:
           - type: 'null'
           description: Only orders created at or before this time
           title: Created Before
+      - description: 'Only orders with an open item that needs your action (`true`),
+          or without one (`false`): a pre-registration whose `needs_action` lists
+          something'
+        in: query
+        name: needs_action
+        required: false
+        schema:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          description: 'Only orders with an open item that needs your action (`true`),
+            or without one (`false`): a pre-registration whose `needs_action` lists
+            something'
+          title: Needs Action
       - description: Field to sort by
         in: query
         name: sort_by
@@ -46775,7 +48468,15 @@ paths:
         A marketplace order''s price is reserved on the organization''s account before
         the order is created; billing''s refusal (403 insufficient funds, 429 daily
         create limit) creates no order. A pre-registration reserves nothing when created:
-        its funds are held shortly before its launch phase opens.'
+        its funds are held shortly before its launch phase opens.
+
+
+        An order holds one marketplace item, or up to 100 pre-registrations, each
+        domain once. Every item is checked as if ordered alone: the order holds those
+        that pass and lists the others in `refused`, with the error each gets alone.
+        When none passes, a one-item request gets its item''s error, a longer one
+        422 `ERROR_ORDER_ITEMS_REFUSED` with the same `refused` list. Key on `code`:
+        request validation errors are 422 too.'
       operationId: create_order_v1_orders_post
       parameters:
       - $ref: '#/components/parameters/DatetimeFormatHeader'
@@ -46913,24 +48614,71 @@ paths:
                 Order Confirmations Required:
                   value:
                     code: ERROR_ORDER_CONFIRMATIONS_REQUIRED
-                    detail: The 'HTTPS_SUPPORT_CONFIRMATION' attestation is required
-                      to register .web domains. Set attributes['https_support_confirmation']
+                    detail: The 'MUSIC_REGISTRANT_ATTESTATION' attestation is required
+                      to register .music domains. Set attributes['music_registrant_attestation']
                       to 'true' to confirm.
-                    domain: example.web
+                    domain: example.music
                     missing_confirmations:
-                    - HTTPS_SUPPORT_CONFIRMATION
+                    - MUSIC_REGISTRANT_ATTESTATION
                     status: 422
                     title: Order Confirmations Required
                     type: order-confirmations-required
-                Order Phase Not Available:
+                Order Items Refused:
                   value:
-                    code: ERROR_ORDER_PHASE_NOT_AVAILABLE
+                    code: ERROR_ORDER_ITEMS_REFUSED
+                    detail: 'None of the 1 items could be ordered: see refused'
+                    refused:
+                    - domain: taken.web
+                      error:
+                        code: ERROR_ORDER_ITEM_UNAVAILABLE
+                        detail: taken.web is not available for purchase
+                        domain: taken.web
+                        status: 409
+                        title: Order Item Unavailable
+                        type: order-item-unavailable
+                      index: 1
+                      type: domain_pre_registration
+                    status: 422
+                    title: Order Items Refused
+                    type: order-items-refused
+                Order Matching Domain Too New:
+                  value:
+                    code: ERROR_ORDER_MATCHING_DOMAIN_TOO_NEW
+                    detail: example.web can only be pre-registered by the registrant
+                      of example.com, registered before the phase started
+                    domain: example.web
+                    matching_domain: example.com
+                    status: 422
+                    title: Order Matching Domain Too New
+                    type: order-matching-domain-too-new
+                Order Phase Not Offered:
+                  value:
+                    code: ERROR_ORDER_PHASE_NOT_OFFERED
                     detail: 'example.web cannot be pre-registered for this phase:
-                      not offered by this TLD'
+                      the TLD has no such phase, or OpusDNS does not take pre-registrations
+                      for it'
                     domain: example.web
                     status: 422
-                    title: Order Phase Not Available
-                    type: order-phase-not-available
+                    title: Order Phase Not Offered
+                    type: order-phase-not-offered
+                Order Phase Not Orderable Yet:
+                  value:
+                    code: ERROR_ORDER_PHASE_NOT_ORDERABLE_YET
+                    detail: 'example.web cannot be pre-registered for this phase:
+                      OpusDNS does not take pre-registrations for it yet'
+                    domain: example.web
+                    status: 422
+                    title: Order Phase Not Orderable Yet
+                    type: order-phase-not-orderable-yet
+                Order Phase Too Late:
+                  value:
+                    code: ERROR_ORDER_PHASE_TOO_LATE
+                    detail: 'example.web cannot be pre-registered for this phase:
+                      it is too late to pre-register for it'
+                    domain: example.web
+                    status: 422
+                    title: Order Phase Too Late
+                    type: order-phase-too-late
                 Order Premium Period Not Supported:
                   value:
                     code: ERROR_ORDER_PREMIUM_PERIOD_NOT_SUPPORTED
@@ -46940,6 +48688,26 @@ paths:
                     status: 422
                     title: Order Premium Period Not Supported
                     type: order-premium-period-not-supported
+                Order TLD Not Available:
+                  value:
+                    code: ERROR_ORDER_TLD_NOT_AVAILABLE
+                    detail: 'example.invalid cannot be pre-registered for this phase:
+                      the TLD is not offered'
+                    domain: example.invalid
+                    status: 422
+                    title: Order TLD Not Available
+                    type: order-tld-not-available
+                Order Too Many Contacts:
+                  value:
+                    code: ERROR_ORDER_TOO_MANY_CONTACTS
+                    detail: example.web takes at most 0 billing contact(s) in its
+                      phase.
+                    domain: example.web
+                    roles:
+                    - billing
+                    status: 422
+                    title: Order Too Many Contacts
+                    type: order-too-many-contacts
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Unprocessable Content
@@ -46980,18 +48748,291 @@ paths:
       - orders
       x-required-permissions:
       - domains:manage
+  /v1/orders/pre-registrations/priority-access:
+    get:
+      description: 'Your organization''s own domains that open Priority Access to
+        the same name in `tld` (for `.web`: your `.com` domains held through OpusDNS),
+        by name, with whether each name can be pre-registered for `limited_registration`
+        now. Checked as `POST /v1/orders` checks it, except that whether the name
+        is still free is only checked when it is ordered.'
+      operationId: list_priority_access_domains_v1_orders_pre_registrations_priority_access_get
+      parameters:
+      - in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          title: Page
+          type: integer
+      - in: query
+        name: page_size
+        required: false
+        schema:
+          default: 10
+          maximum: 1000
+          minimum: 1
+          title: Page Size
+          type: integer
+      - description: The TLD whose Priority Access to list
+        in: query
+        name: tld
+        required: true
+        schema:
+          $ref: '#/components/schemas/PriorityAccessTld'
+          description: The TLD whose Priority Access to list
+      - description: Only matching domains whose name contains this text (Unicode
+          or ASCII form). `%` and `_` match themselves.
+        in: query
+        name: search
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: Only matching domains whose name contains this text (Unicode
+            or ASCII form). `%` and `_` match themselves.
+          title: Search
+      - description: Only names you have an open pre-registration of (`true`), or
+          have not (`false`)
+        in: query
+        name: pre_registered
+        required: false
+        schema:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          description: Only names you have an open pre-registration of (`true`), or
+            have not (`false`)
+          title: Pre Registered
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pagination_PriorityAccessDomainResponse_'
+          description: Successful Response
+        '403':
+          content:
+            application/problem+json:
+              examples:
+                Orders Feature Disabled:
+                  value:
+                    code: ERROR_ORDERS_FEATURE_DISABLED
+                    detail: Orders are not enabled in this environment
+                    status: 403
+                    title: Orders Feature Disabled
+                    type: orders-feature-disabled
+                Permission Denied:
+                  value:
+                    code: ERROR_PERMISSION_DENIED
+                    detail: Insufficient permissions to perform this action
+                    status: 403
+                    title: Permission Denied
+                    type: permission-denied
+                Pre-Registrations Feature Disabled:
+                  value:
+                    code: ERROR_PRE_REGISTRATIONS_FEATURE_DISABLED
+                    detail: Domain pre-registrations are not enabled in this environment
+                    status: 403
+                    title: Pre-Registrations Feature Disabled
+                    type: pre-registrations-feature-disabled
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Forbidden
+        '422':
+          content:
+            application/problem+json:
+              examples:
+                Order Phase Not Offered:
+                  value:
+                    code: ERROR_ORDER_PHASE_NOT_OFFERED
+                    detail: '.web cannot be pre-registered for this phase: the TLD
+                      has no such phase, or OpusDNS does not take pre-registrations
+                      for it'
+                    domain: .web
+                    status: 422
+                    title: Order Phase Not Offered
+                    type: order-phase-not-offered
+                Order Phase Not Orderable Yet:
+                  value:
+                    code: ERROR_ORDER_PHASE_NOT_ORDERABLE_YET
+                    detail: '.web cannot be pre-registered for this phase: OpusDNS
+                      does not take pre-registrations for it yet'
+                    domain: .web
+                    status: 422
+                    title: Order Phase Not Orderable Yet
+                    type: order-phase-not-orderable-yet
+                Order Phase Too Late:
+                  value:
+                    code: ERROR_ORDER_PHASE_TOO_LATE
+                    detail: '.web cannot be pre-registered for this phase: it is too
+                      late to pre-register for it'
+                    domain: .web
+                    status: 422
+                    title: Order Phase Too Late
+                    type: order-phase-too-late
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Unprocessable Content
+        '503':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_ORDER_SERVICE_UNAVAILABLE
+                detail: Orders are temporarily unavailable, please retry shortly
+                status: 503
+                title: Order Service Unavailable
+                type: order-service-unavailable
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Service Unavailable
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: List domains for Priority Access
+      tags:
+      - orders
+      x-required-permissions:
+      - domains:read
+  /v1/orders/pre-registrations/priority-access/eligibility:
+    get:
+      description: 'Whether each name in `domain` can be pre-registered for `limited_registration`
+        in `tld` now, as the list checks it: one entry per distinct name, in request
+        order. A name whose matching domain (for `.web`: the `.com`) is not in your
+        portfolio gets `matching_domain_not_found`.'
+      operationId: check_priority_access_eligibility_v1_orders_pre_registrations_priority_access_eligibility_get
+      parameters:
+      - description: The TLD whose Priority Access to check
+        in: query
+        name: tld
+        required: true
+        schema:
+          $ref: '#/components/schemas/PriorityAccessTld'
+          description: The TLD whose Priority Access to check
+      - description: 'The names in the TLD to check (Unicode or ASCII form), 1 to
+          100: repeat the parameter for each'
+        in: query
+        name: domain
+        required: true
+        schema:
+          description: 'The names in the TLD to check (Unicode or ASCII form), 1 to
+            100: repeat the parameter for each'
+          items:
+            type: string
+          maxItems: 100
+          minItems: 1
+          title: Domain
+          type: array
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/PriorityAccessDomainResponse'
+                title: Response Check Priority Access Eligibility V1 Orders Pre Registrations
+                  Priority Access Eligibility Get
+                type: array
+          description: Successful Response
+        '403':
+          content:
+            application/problem+json:
+              examples:
+                Orders Feature Disabled:
+                  value:
+                    code: ERROR_ORDERS_FEATURE_DISABLED
+                    detail: Orders are not enabled in this environment
+                    status: 403
+                    title: Orders Feature Disabled
+                    type: orders-feature-disabled
+                Permission Denied:
+                  value:
+                    code: ERROR_PERMISSION_DENIED
+                    detail: Insufficient permissions to perform this action
+                    status: 403
+                    title: Permission Denied
+                    type: permission-denied
+                Pre-Registrations Feature Disabled:
+                  value:
+                    code: ERROR_PRE_REGISTRATIONS_FEATURE_DISABLED
+                    detail: Domain pre-registrations are not enabled in this environment
+                    status: 403
+                    title: Pre-Registrations Feature Disabled
+                    type: pre-registrations-feature-disabled
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Forbidden
+        '422':
+          content:
+            application/problem+json:
+              examples:
+                Order Phase Not Offered:
+                  value:
+                    code: ERROR_ORDER_PHASE_NOT_OFFERED
+                    detail: '.web cannot be pre-registered for this phase: the TLD
+                      has no such phase, or OpusDNS does not take pre-registrations
+                      for it'
+                    domain: .web
+                    status: 422
+                    title: Order Phase Not Offered
+                    type: order-phase-not-offered
+                Order Phase Not Orderable Yet:
+                  value:
+                    code: ERROR_ORDER_PHASE_NOT_ORDERABLE_YET
+                    detail: '.web cannot be pre-registered for this phase: OpusDNS
+                      does not take pre-registrations for it yet'
+                    domain: .web
+                    status: 422
+                    title: Order Phase Not Orderable Yet
+                    type: order-phase-not-orderable-yet
+                Order Phase Too Late:
+                  value:
+                    code: ERROR_ORDER_PHASE_TOO_LATE
+                    detail: '.web cannot be pre-registered for this phase: it is too
+                      late to pre-register for it'
+                    domain: .web
+                    status: 422
+                    title: Order Phase Too Late
+                    type: order-phase-too-late
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Unprocessable Content
+        '503':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_ORDER_SERVICE_UNAVAILABLE
+                detail: Orders are temporarily unavailable, please retry shortly
+                status: 503
+                title: Order Service Unavailable
+                type: order-service-unavailable
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Service Unavailable
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: Check names for Priority Access
+      tags:
+      - orders
+      x-required-permissions:
+      - domains:read
   /v1/orders/{order_id}:
     delete:
-      description: 'Cancels a `domain_pre_registration` order while its item is `requested`
-        (including `needs_action`): nothing is held for it yet, so it is canceled
-        at once. The order stays readable with status `canceled` and reason `canceled_by_customer`,
-        and the domain can be pre-registered again. Repeating the call on an order
-        canceled this way is a success.
+      description: 'Cancels every open item of a `domain_pre_registration` order,
+        all or none, while they are `requested` (including `needs_action`): nothing
+        is held for them yet, so they are canceled at once. The items stay readable
+        with status `canceled` and reason `canceled_by_customer`, and their domains
+        can be pre-registered again. Repeating the call on an order canceled this
+        way is a success. Cancel one domain with `DELETE /v1/orders/{order_id}/items/{item_id}`.
 
 
-        Other order types and items past `requested` cannot be canceled (409 `ERROR_ORDER_NOT_CANCELABLE`).
-        409 `ERROR_ORDER_ITEM_BUSY` means the item is being processed at that moment:
-        retry after `Retry-After`.'
+        Other order types, and an order with an open item past `requested`, cannot
+        be canceled (409 `ERROR_ORDER_NOT_CANCELABLE`). 409 `ERROR_ORDER_ITEM_BUSY`
+        means an item is being processed at that moment: retry after `Retry-After`.'
       operationId: cancel_order_v1_orders__order_id__delete
       parameters:
       - in: path
@@ -47167,6 +49208,419 @@ paths:
       - orders
       x-required-permissions:
       - domains:read
+  /v1/orders/{order_id}/items/{item_id}:
+    delete:
+      description: 'Cancels one `domain_pre_registration` item while it is `requested`
+        (including `needs_action`), with the same rules as canceling the order; the
+        order''s other items are not touched. Repeating the call on an item canceled
+        this way is a success.
+
+
+        Other item types and items past `requested` cannot be canceled (409 `ERROR_ORDER_NOT_CANCELABLE`).
+        409 `ERROR_ORDER_ITEM_BUSY` means the item is being processed at that moment:
+        retry after `Retry-After`.'
+      operationId: cancel_order_item_v1_orders__order_id__items__item_id__delete
+      parameters:
+      - in: path
+        name: order_id
+        required: true
+        schema:
+          examples:
+          - order_01h45ytscbebyvny4gc8cr8ma2
+          format: typeid
+          pattern: ^order_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+          title: Order Id
+          type: string
+          x-typeid-prefix: order
+      - in: path
+        name: item_id
+        required: true
+        schema:
+          examples:
+          - order_item_01h45ytscbebyvny4gc8cr8ma2
+          format: typeid
+          pattern: ^order_item_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+          title: Item Id
+          type: string
+          x-typeid-prefix: order_item
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      responses:
+        '204':
+          description: Successful Response
+        '403':
+          content:
+            application/problem+json:
+              examples:
+                Orders Feature Disabled:
+                  value:
+                    code: ERROR_ORDERS_FEATURE_DISABLED
+                    detail: Orders are not enabled in this environment
+                    status: 403
+                    title: Orders Feature Disabled
+                    type: orders-feature-disabled
+                Permission Denied:
+                  value:
+                    code: ERROR_PERMISSION_DENIED
+                    detail: Insufficient permissions to perform this action
+                    status: 403
+                    title: Permission Denied
+                    type: permission-denied
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Forbidden
+        '404':
+          content:
+            application/problem+json:
+              examples:
+                Order Item Not Found:
+                  value:
+                    code: ERROR_ORDER_ITEM_NOT_FOUND
+                    detail: Order item not found
+                    item_id: order_item_01h45ytscbebyvny4gc8cr8ma2
+                    order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                    status: 404
+                    title: Order Item Not Found
+                    type: order-item-not-found
+                Order Not Found:
+                  value:
+                    code: ERROR_ORDER_NOT_FOUND
+                    detail: Order not found
+                    order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                    status: 404
+                    title: Order Not Found
+                    type: order-not-found
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Not Found
+        '409':
+          content:
+            application/problem+json:
+              examples:
+                Order Item Busy:
+                  value:
+                    code: ERROR_ORDER_ITEM_BUSY
+                    detail: The order item is being processed, please retry shortly
+                    status: 409
+                    title: Order Item Busy
+                    type: order-item-busy
+                Order Not Cancelable:
+                  value:
+                    code: ERROR_ORDER_NOT_CANCELABLE
+                    detail: Order order_01h45ytscbebyvny4gc8cr8ma2 cannot be canceled
+                      now
+                    order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                    status: 409
+                    title: Order Not Cancelable
+                    type: order-not-cancelable
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
+        '422':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: Cancel an order item
+      tags:
+      - orders
+      x-required-permissions:
+      - domains:manage
+    patch:
+      description: 'Changes a `domain_pre_registration` item while it is `requested`
+        (including `needs_action`): another launch `phase`, fields of its `registration`,
+        the SMD file (`signed_mark`, `null` removes it) or the `expected_price`. Fields
+        left out keep their value. Inside `registration`, as on `PATCH /v1/domains/{domain_reference}`,
+        a field left out or `null` keeps its value and a field sent replaces that
+        field as a whole (every role of `contacts`, every name server; `[]` removes
+        the name servers). The changed item is checked again as on creation, with
+        the same errors, and gets a new `needs_action` and `hold_on`; a refused change
+        leaves the item as it was. The item keeps the price it locked; another `phase`
+        or `registration.period`, or an `expected_price`, is priced again, and a different
+        price is refused with 409 `ERROR_ORDER_PRICE_CHANGED` carrying the new one,
+        to confirm with `expected_price`.
+
+
+        Other item types and items past `requested` cannot be changed (409 `ERROR_ORDER_ITEM_NOT_EDITABLE`).
+        409 `ERROR_ORDER_ITEM_BUSY` means the item is being processed at that moment:
+        retry after `Retry-After`.'
+      operationId: update_order_item_v1_orders__order_id__items__item_id__patch
+      parameters:
+      - in: path
+        name: order_id
+        required: true
+        schema:
+          examples:
+          - order_01h45ytscbebyvny4gc8cr8ma2
+          format: typeid
+          pattern: ^order_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+          title: Order Id
+          type: string
+          x-typeid-prefix: order
+      - in: path
+        name: item_id
+        required: true
+        schema:
+          examples:
+          - order_item_01h45ytscbebyvny4gc8cr8ma2
+          format: typeid
+          pattern: ^order_item_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+          title: Item Id
+          type: string
+          x-typeid-prefix: order_item
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DomainPreRegistrationItemUpdate'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+          description: Successful Response
+        '403':
+          content:
+            application/problem+json:
+              examples:
+                Orders Feature Disabled:
+                  value:
+                    code: ERROR_ORDERS_FEATURE_DISABLED
+                    detail: Orders are not enabled in this environment
+                    status: 403
+                    title: Orders Feature Disabled
+                    type: orders-feature-disabled
+                Permission Denied:
+                  value:
+                    code: ERROR_PERMISSION_DENIED
+                    detail: Insufficient permissions to perform this action
+                    status: 403
+                    title: Permission Denied
+                    type: permission-denied
+                Pre-Registrations Feature Disabled:
+                  value:
+                    code: ERROR_PRE_REGISTRATIONS_FEATURE_DISABLED
+                    detail: Domain pre-registrations are not enabled in this environment
+                    status: 403
+                    title: Pre-Registrations Feature Disabled
+                    type: pre-registrations-feature-disabled
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Forbidden
+        '404':
+          content:
+            application/problem+json:
+              examples:
+                Order Item Not Found:
+                  value:
+                    code: ERROR_ORDER_ITEM_NOT_FOUND
+                    detail: Order item not found
+                    item_id: order_item_01h45ytscbebyvny4gc8cr8ma2
+                    order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                    status: 404
+                    title: Order Item Not Found
+                    type: order-item-not-found
+                Order Not Found:
+                  value:
+                    code: ERROR_ORDER_NOT_FOUND
+                    detail: Order not found
+                    order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                    status: 404
+                    title: Order Not Found
+                    type: order-not-found
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Not Found
+        '409':
+          content:
+            application/problem+json:
+              examples:
+                Order Item Busy:
+                  value:
+                    code: ERROR_ORDER_ITEM_BUSY
+                    detail: The order item is being processed, please retry shortly
+                    status: 409
+                    title: Order Item Busy
+                    type: order-item-busy
+                Order Item Not Editable:
+                  value:
+                    code: ERROR_ORDER_ITEM_NOT_EDITABLE
+                    detail: Order item order_item_01h45ytscbebyvny4gc8cr8ma2 cannot
+                      be changed now
+                    item_id: order_item_01h45ytscbebyvny4gc8cr8ma2
+                    order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                    status: 409
+                    title: Order Item Not Editable
+                    type: order-item-not-editable
+                Order Item Unavailable:
+                  value:
+                    code: ERROR_ORDER_ITEM_UNAVAILABLE
+                    detail: example.web is not available for purchase
+                    domain: example.web
+                    status: 409
+                    title: Order Item Unavailable
+                    type: order-item-unavailable
+                Order Premium Price Required:
+                  value:
+                    code: ERROR_ORDER_PREMIUM_PRICE_REQUIRED
+                    currency: USD
+                    detail: 'The domain is premium: confirm its price with expected_price'
+                    price: '500.00'
+                    status: 409
+                    title: Order Premium Price Required
+                    type: order-premium-price-required
+                Order Price Changed:
+                  value:
+                    actual_price: '25.00'
+                    code: ERROR_ORDER_PRICE_CHANGED
+                    currency: USD
+                    detail: The price changed since it was quoted
+                    expected_price: '20.00'
+                    status: 409
+                    title: Order Price Changed
+                    type: order-price-changed
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
+        '422':
+          content:
+            application/problem+json:
+              examples:
+                Order Confirmations Required:
+                  value:
+                    code: ERROR_ORDER_CONFIRMATIONS_REQUIRED
+                    detail: The 'MUSIC_REGISTRANT_ATTESTATION' attestation is required
+                      to register .music domains. Set attributes['music_registrant_attestation']
+                      to 'true' to confirm.
+                    domain: example.music
+                    missing_confirmations:
+                    - MUSIC_REGISTRANT_ATTESTATION
+                    status: 422
+                    title: Order Confirmations Required
+                    type: order-confirmations-required
+                Order Matching Domain Too New:
+                  value:
+                    code: ERROR_ORDER_MATCHING_DOMAIN_TOO_NEW
+                    detail: example.web can only be pre-registered by the registrant
+                      of example.com, registered before the phase started
+                    domain: example.web
+                    matching_domain: example.com
+                    status: 422
+                    title: Order Matching Domain Too New
+                    type: order-matching-domain-too-new
+                Order Phase Not Offered:
+                  value:
+                    code: ERROR_ORDER_PHASE_NOT_OFFERED
+                    detail: 'example.web cannot be pre-registered for this phase:
+                      the TLD has no such phase, or OpusDNS does not take pre-registrations
+                      for it'
+                    domain: example.web
+                    status: 422
+                    title: Order Phase Not Offered
+                    type: order-phase-not-offered
+                Order Phase Not Orderable Yet:
+                  value:
+                    code: ERROR_ORDER_PHASE_NOT_ORDERABLE_YET
+                    detail: 'example.web cannot be pre-registered for this phase:
+                      OpusDNS does not take pre-registrations for it yet'
+                    domain: example.web
+                    status: 422
+                    title: Order Phase Not Orderable Yet
+                    type: order-phase-not-orderable-yet
+                Order Phase Too Late:
+                  value:
+                    code: ERROR_ORDER_PHASE_TOO_LATE
+                    detail: 'example.web cannot be pre-registered for this phase:
+                      it is too late to pre-register for it'
+                    domain: example.web
+                    status: 422
+                    title: Order Phase Too Late
+                    type: order-phase-too-late
+                Order Premium Period Not Supported:
+                  value:
+                    code: ERROR_ORDER_PREMIUM_PERIOD_NOT_SUPPORTED
+                    detail: 'example.web is premium: pre-register it for one year
+                      and renew it after registration'
+                    domain: example.web
+                    status: 422
+                    title: Order Premium Period Not Supported
+                    type: order-premium-period-not-supported
+                Order TLD Not Available:
+                  value:
+                    code: ERROR_ORDER_TLD_NOT_AVAILABLE
+                    detail: 'example.invalid cannot be pre-registered for this phase:
+                      the TLD is not offered'
+                    domain: example.invalid
+                    status: 422
+                    title: Order TLD Not Available
+                    type: order-tld-not-available
+                Order Too Many Contacts:
+                  value:
+                    code: ERROR_ORDER_TOO_MANY_CONTACTS
+                    detail: example.web takes at most 0 billing contact(s) in its
+                      phase.
+                    domain: example.web
+                    roles:
+                    - billing
+                    status: 422
+                    title: Order Too Many Contacts
+                    type: order-too-many-contacts
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Unprocessable Content
+        '500':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_ORDER_UNREADABLE
+                detail: The order could not be read
+                status: 500
+                title: Order Unreadable
+                type: order-unreadable
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Internal Server Error
+        '503':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_ORDER_SERVICE_UNAVAILABLE
+                detail: Orders are temporarily unavailable, please retry shortly
+                status: 503
+                title: Order Service Unavailable
+                type: order-service-unavailable
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Service Unavailable
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: Change an order item
+      tags:
+      - orders
+      x-required-permissions:
+      - domains:manage
   /v1/orders/{order_id}/items/{item_id}/delivery:
     get:
       description: 'Returns what an item delivers, in one object named after the item''s
@@ -47303,6 +49757,280 @@ paths:
       - orders
       x-required-permissions:
       - domain_auth_codes:read
+      - domains:manage
+  /v1/orders/{order_id}/items/{item_id}/recheck:
+    post:
+      description: 'Checks one `requested` `domain_pre_registration` item (including
+        `needs_action`) again, like checking the order, and returns the order.
+
+
+        Other item types, items past `requested` and items whose phase is over cannot
+        be checked again (409 `ERROR_ORDER_NOT_RECHECKABLE`). 409 `ERROR_ORDER_ITEM_BUSY`
+        means the item is being processed at that moment: retry after `Retry-After`.'
+      operationId: recheck_order_item_v1_orders__order_id__items__item_id__recheck_post
+      parameters:
+      - in: path
+        name: order_id
+        required: true
+        schema:
+          examples:
+          - order_01h45ytscbebyvny4gc8cr8ma2
+          format: typeid
+          pattern: ^order_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+          title: Order Id
+          type: string
+          x-typeid-prefix: order
+      - in: path
+        name: item_id
+        required: true
+        schema:
+          examples:
+          - order_item_01h45ytscbebyvny4gc8cr8ma2
+          format: typeid
+          pattern: ^order_item_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+          title: Item Id
+          type: string
+          x-typeid-prefix: order_item
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+          description: Successful Response
+        '403':
+          content:
+            application/problem+json:
+              examples:
+                Orders Feature Disabled:
+                  value:
+                    code: ERROR_ORDERS_FEATURE_DISABLED
+                    detail: Orders are not enabled in this environment
+                    status: 403
+                    title: Orders Feature Disabled
+                    type: orders-feature-disabled
+                Permission Denied:
+                  value:
+                    code: ERROR_PERMISSION_DENIED
+                    detail: Insufficient permissions to perform this action
+                    status: 403
+                    title: Permission Denied
+                    type: permission-denied
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Forbidden
+        '404':
+          content:
+            application/problem+json:
+              examples:
+                Order Item Not Found:
+                  value:
+                    code: ERROR_ORDER_ITEM_NOT_FOUND
+                    detail: Order item not found
+                    item_id: order_item_01h45ytscbebyvny4gc8cr8ma2
+                    order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                    status: 404
+                    title: Order Item Not Found
+                    type: order-item-not-found
+                Order Not Found:
+                  value:
+                    code: ERROR_ORDER_NOT_FOUND
+                    detail: Order not found
+                    order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                    status: 404
+                    title: Order Not Found
+                    type: order-not-found
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Not Found
+        '409':
+          content:
+            application/problem+json:
+              examples:
+                Order Item Busy:
+                  value:
+                    code: ERROR_ORDER_ITEM_BUSY
+                    detail: The order item is being processed, please retry shortly
+                    status: 409
+                    title: Order Item Busy
+                    type: order-item-busy
+                Order Not Recheckable:
+                  value:
+                    code: ERROR_ORDER_NOT_RECHECKABLE
+                    detail: Order order_01h45ytscbebyvny4gc8cr8ma2 cannot be checked
+                      again now
+                    order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                    status: 409
+                    title: Order Not Recheckable
+                    type: order-not-recheckable
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
+        '422':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        '503':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_ORDER_SERVICE_UNAVAILABLE
+                detail: Orders are temporarily unavailable, please retry shortly
+                status: 503
+                title: Order Service Unavailable
+                type: order-service-unavailable
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Service Unavailable
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: Check an order item again
+      tags:
+      - orders
+      x-required-permissions:
+      - domains:manage
+  /v1/orders/{order_id}/recheck:
+    post:
+      description: 'Checks every `requested` item (including `needs_action`) of a
+        `domain_pre_registration` order again, as OpusDNS does by itself every hour
+        and when a reason clears at `eligible_from`: what each item lacks for its
+        phase, and for Priority Access the matching `.com`. Call it e.g. right after
+        a `.com` was registered or transferred to OpusDNS. Returns the order with
+        the updated `needs_action`. An item being processed at that moment is skipped
+        (it is being checked). Check one domain with `POST /v1/orders/{order_id}/items/{item_id}/recheck`.
+
+
+        Other order types, and an order with no requested item whose phase is still
+        ahead, cannot be checked again (409 `ERROR_ORDER_NOT_RECHECKABLE`). 409 `ERROR_ORDER_ITEM_BUSY`
+        means every requested item is being processed at that moment: retry after
+        `Retry-After`.'
+      operationId: recheck_order_v1_orders__order_id__recheck_post
+      parameters:
+      - in: path
+        name: order_id
+        required: true
+        schema:
+          examples:
+          - order_01h45ytscbebyvny4gc8cr8ma2
+          format: typeid
+          pattern: ^order_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+          title: Order Id
+          type: string
+          x-typeid-prefix: order
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+          description: Successful Response
+        '403':
+          content:
+            application/problem+json:
+              examples:
+                Orders Feature Disabled:
+                  value:
+                    code: ERROR_ORDERS_FEATURE_DISABLED
+                    detail: Orders are not enabled in this environment
+                    status: 403
+                    title: Orders Feature Disabled
+                    type: orders-feature-disabled
+                Permission Denied:
+                  value:
+                    code: ERROR_PERMISSION_DENIED
+                    detail: Insufficient permissions to perform this action
+                    status: 403
+                    title: Permission Denied
+                    type: permission-denied
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Forbidden
+        '404':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_ORDER_NOT_FOUND
+                detail: Order not found
+                order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                status: 404
+                title: Order Not Found
+                type: order-not-found
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Not Found
+        '409':
+          content:
+            application/problem+json:
+              examples:
+                Order Item Busy:
+                  value:
+                    code: ERROR_ORDER_ITEM_BUSY
+                    detail: The order item is being processed, please retry shortly
+                    status: 409
+                    title: Order Item Busy
+                    type: order-item-busy
+                Order Not Recheckable:
+                  value:
+                    code: ERROR_ORDER_NOT_RECHECKABLE
+                    detail: Order order_01h45ytscbebyvny4gc8cr8ma2 cannot be checked
+                      again now
+                    order_id: order_01h45ytscbebyvny4gc8cr8ma2
+                    status: 409
+                    title: Order Not Recheckable
+                    type: order-not-recheckable
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
+        '422':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        '503':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_ORDER_SERVICE_UNAVAILABLE
+                detail: Orders are temporarily unavailable, please retry shortly
+                status: 503
+                title: Order Service Unavailable
+                type: order-service-unavailable
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Service Unavailable
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: Check an order again
+      tags:
+      - orders
+      x-required-permissions:
       - domains:manage
   /v1/organizations:
     get:
@@ -52808,34 +55536,35 @@ tags:
   x-displayName: Whitelabel Branding
 - description: "Endpoints for ordering things on your organization's behalf, starting\
     \ with domains listed on a marketplace.\n\n### What an order is\n\nAn order is\
-    \ a request to buy something, tracked until it is delivered or fails. Today an\
-    \ order has exactly one item: a domain bought on a marketplace (`marketplace_domain_purchase`)\
-    \ or a domain pre-registered in an upcoming TLD launch (`domain_pre_registration`).\
-    \ Creating an order answers quickly; the purchase continues in the background,\
-    \ so read the order to follow it.\n\n### Creating an order\n\n`POST /v1/orders`\n\
-    \n```json\n{\n  \"idempotency_key\": \"checkout-2024-0001\",\n  \"items\": [\n\
-    \    {\n      \"type\": \"marketplace_domain_purchase\",\n      \"domain\": \"\
-    example.com\",\n      \"marketplace\": \"fruits\",\n      \"expected_price\":\
-    \ \"12.10\"\n    }\n  ]\n}\n```\n\n- `idempotency_key` is required: 1-255 characters\
-    \ from `A-Z a-z 0-9 . _ : -`, unique per organization.\n- `domain` may be given\
-    \ in Unicode or ASCII form; the order reports the ASCII form.\n- `expected_price`\
-    \ must be the price domain search shows for this domain (`price.amount` of its\
-    \ marketplace item). Orders are priced in your organization's billing currency,\
-    \ the currency domain search shows; the order's `currency` reports it. `expected_price`\
-    \ is a decimal string with exactly two decimals (`\"12.10\"`; `\"12.1\"`, `\"\
-    12\"` and JSON numbers are refused with `422`). If the current price differs,\
-    \ the order is refused with `ERROR_ORDER_PRICE_CHANGED`, which carries both prices.\n\
-    - `type` defaults to `marketplace_domain_purchase` today. It will become required\
-    \ once more item types exist, so send it now.\n\nMarketplace orders are available\
-    \ to organizations billed in EUR. Any other organization is refused with `403`\
-    \ `ERROR_ORDER_CURRENCY_NOT_SUPPORTED` before anything is created, so the same\
-    \ request can be sent again once the organization is billed in EUR.\n\nCreating\
-    \ an order reserves its price on your organization's account: it is charged once\
-    \ the authorization code is delivered and released if the order is canceled or\
-    \ fails. If the account cannot cover it, the order is refused with `403` (`ERROR_BILLING_INSUFFICIENT_FUNDS`).\n\
-    \nA new order answers `202 Accepted`:\n\n```json\n{\n  \"order_id\": \"order_01h2xcejqtf2nbrexx3vqjhp41\"\
-    ,\n  \"status\": \"in_progress\",\n  \"total_price\": \"12.10\",\n  \"currency\"\
-    : \"EUR\",\n  \"items\": [\n    {\n      \"item_id\": \"order_item_01h2xcejqtf2nbrexx3vqjhp42\"\
+    \ a request to buy something, tracked until it is delivered or fails.\nIt holds\
+    \ one domain bought on a marketplace (`marketplace_domain_purchase`), or up to\
+    \ 100 domains pre-registered in upcoming TLD launches (`domain_pre_registration`),\
+    \ all items of one type.\nCreating an order answers quickly; the purchase continues\
+    \ in the background, so read the order to follow it.\n\n### Creating an order\n\
+    \n`POST /v1/orders`\n\n```json\n{\n  \"idempotency_key\": \"checkout-2024-0001\"\
+    ,\n  \"items\": [\n    {\n      \"type\": \"marketplace_domain_purchase\",\n \
+    \     \"domain\": \"example.com\",\n      \"marketplace\": \"fruits\",\n     \
+    \ \"expected_price\": \"12.10\"\n    }\n  ]\n}\n```\n\n- `idempotency_key` is\
+    \ required: 1-255 characters from `A-Z a-z 0-9 . _ : -`, unique per organization.\n\
+    - `domain` may be given in Unicode or ASCII form; the order reports the ASCII\
+    \ form.\n- `expected_price` must be the price domain search shows for this domain\
+    \ (`price.amount` of its marketplace item). Orders are priced in your organization's\
+    \ billing currency, the currency domain search shows; the order's `currency` reports\
+    \ it. `expected_price` is a decimal string with exactly two decimals (`\"12.10\"\
+    `; `\"12.1\"`, `\"12\"` and JSON numbers are refused with `422`). If the current\
+    \ price differs, the order is refused with `ERROR_ORDER_PRICE_CHANGED`, which\
+    \ carries both prices.\n- `type` defaults to `marketplace_domain_purchase` today.\
+    \ It will become required once more item types exist, so send it now.\n\nMarketplace\
+    \ orders are available to organizations billed in EUR. Any other organization\
+    \ is refused with `403` `ERROR_ORDER_CURRENCY_NOT_SUPPORTED` before anything is\
+    \ created, so the same request can be sent again once the organization is billed\
+    \ in EUR.\n\nCreating an order reserves its price on your organization's account:\
+    \ it is charged once the authorization code is delivered and released if the order\
+    \ is canceled or fails. If the account cannot cover it, the order is refused with\
+    \ `403` (`ERROR_BILLING_INSUFFICIENT_FUNDS`).\n\nA new order answers `202 Accepted`:\n\
+    \n```json\n{\n  \"order_id\": \"order_01h2xcejqtf2nbrexx3vqjhp41\",\n  \"status\"\
+    : \"in_progress\",\n  \"total_price\": \"12.10\",\n  \"currency\": \"EUR\",\n\
+    \  \"items\": [\n    {\n      \"item_id\": \"order_item_01h2xcejqtf2nbrexx3vqjhp42\"\
     ,\n      \"type\": \"marketplace_domain_purchase\",\n      \"status\": \"in_progress\"\
     ,\n      \"price\": \"12.10\",\n      \"currency\": \"EUR\",\n      \"delivery_available\"\
     : false,\n      \"marketplace_domain_purchase\": {\n        \"domain\": \"example.com\"\
@@ -52850,26 +55579,31 @@ tags:
     : \"acme.web\",\n      \"phase\": \"sunrise\",\n      \"registration\": {\n  \
     \      \"contacts\": {\"registrant\": \"contact_01h455vb4pex5vsknk084sn02q\"},\n\
     \        \"period\": {\"unit\": \"y\", \"value\": 1},\n        \"renewal_mode\"\
-    : \"renew\",\n        \"attributes\": {\n          \"https_support_confirmation\"\
-    : \"true\",\n          \"no_false_affiliation_confirmation\": \"true\",\n    \
-    \      \"registry_rights_acknowledgement\": \"true\"\n        }\n      },\n  \
-    \    \"signed_mark\": \"Marks: Acme\\n...-----BEGIN ENCODED SMD-----\\n...\\n-----END\
-    \ ENCODED SMD-----\",\n      \"expected_price\": null\n    }\n  ]\n}\n```\n\n\
-    - `type` is required for this item type.\n- `phase` is the launch phase to submit\
-    \ in: one of the TLD's `launch_phases.phases[].type` (`GET /v1/tlds/{tld}`) or\
-    \ `general_availability`. A phase that is already open may still be chosen (the\
-    \ item is submitted once complete); general availability only until it begins.\
-    \ A phase the TLD does not offer, one not open for pre-registration yet, or one\
-    \ that is too late is refused with `422` `ERROR_ORDER_PHASE_NOT_AVAILABLE`. An\
-    \ item that fails in its phase ends there; pre-register again for a later phase.\n\
-    - `registration` carries the `POST /v1/domains` fields: contacts, period, renewal\
-    \ mode, nameservers, zone and attributes. The confirmations the TLD's `legal_requirements`\
-    \ ask for go into `attributes` and are required when the item is created, as on\
-    \ `POST /v1/domains`: a missing one is refused with `422` `ERROR_ORDER_CONFIRMATIONS_REQUIRED`,\
-    \ which lists the keys in `missing_confirmations`.\n- `signed_mark` is the SMD\
-    \ file from the Trademark Clearinghouse, needed for a phase with `smd_required`\
-    \ (Sunrise).\n- `expected_price` is the price for the registration period, as\
-    \ on `POST /v1/domains`: the price `GET /v1/domains/check` shows (the registry's\
+    : \"renew\"\n      },\n      \"signed_mark\": \"Marks: Acme\\n...-----BEGIN ENCODED\
+    \ SMD-----\\n...\\n-----END ENCODED SMD-----\",\n      \"expected_price\": null\n\
+    \    }\n  ]\n}\n```\n\n- `type` is required for this item type.\n- `phase` is\
+    \ the launch phase to submit in: one of the TLD's `launch_phases.phases[].type`\
+    \ (`GET /v1/tlds/{tld}`) or `general_availability`. A phase that is already open\
+    \ may still be chosen (the item is submitted once complete); general availability\
+    \ only until it begins. A TLD that is not offered is refused with `422` `ERROR_ORDER_TLD_NOT_AVAILABLE`;\
+    \ a phase the TLD does not offer with `ERROR_ORDER_PHASE_NOT_OFFERED`, one OpusDNS\
+    \ does not take pre-registrations for yet with `ERROR_ORDER_PHASE_NOT_ORDERABLE_YET`,\
+    \ and one that is too late with `ERROR_ORDER_PHASE_TOO_LATE`. An item that fails\
+    \ in its phase ends there; pre-register again for a later phase.\n- `registration`\
+    \ carries the `POST /v1/domains` fields: contacts, period, renewal mode, nameservers,\
+    \ zone and attributes. The confirmations the TLD's `legal_requirements` ask for\
+    \ go into `attributes` and are required when the item is created, as on `POST\
+    \ /v1/domains`: a missing one is refused with `422` `ERROR_ORDER_CONFIRMATIONS_REQUIRED`,\
+    \ which lists the keys in `missing_confirmations`.\n- `registration.contacts`\
+    \ is optional. Each role takes at most the `max` of the phase's `supported_roles`\
+    \ (the phase in `launch_phases` of `GET /v1/tlds/{tld}`, else `contacts.supported_roles`):\
+    \ more is refused with `422` `ERROR_ORDER_TOO_MANY_CONTACTS`, which lists the\
+    \ roles in `roles`. A role the phase takes none of (`max` 0, e.g. `billing` on\
+    \ `.web`) is dropped instead: not stored, not shown and not registered.\n- `signed_mark`\
+    \ is the SMD file from the Trademark Clearinghouse, needed for a phase with `smd_required`\
+    \ (Sunrise). OpusDNS validates it for the domain's name, now and for the moment\
+    \ the phase opens.\n- `expected_price` is the price for the registration period,\
+    \ as on `POST /v1/domains`: the price `GET /v1/domains/check` shows (the registry's\
     \ premium price, or your list price). It is required for a premium name (`409`\
     \ `ERROR_ORDER_PREMIUM_PRICE_REQUIRED` carries the price) and optional otherwise;\
     \ a premium name is pre-registered for one year only (`422` `ERROR_ORDER_PREMIUM_PERIOD_NOT_SUPPORTED`),\
@@ -52878,10 +55612,14 @@ tags:
     \ the registry changes it before the funds are held, the item waits for you to\
     \ confirm the new price.\n\nThe item may be incomplete: a missing SMD file is\
     \ listed in the item's `domain_pre_registration.needs_action` (`signed_mark_required`)\
-    \ and must be provided by `hold_on`. `confirmation_required` (with the keys in\
-    \ `missing_confirmations`) only appears if the TLD adds a confirmation after the\
-    \ item was created. Creating the item checks the domain with the registry: a name\
-    \ it reports taken or reserved is refused with `409` `ERROR_ORDER_ITEM_UNAVAILABLE`.\
+    \ and must be provided by `hold_on`, and so must a valid file in place of one\
+    \ listed as `signed_mark_invalid` (see SMD file validation below). So must the\
+    \ contacts the phase requires (its `min` per role): `contacts_required` lists\
+    \ the missing roles in `missing_contacts`, e.g. `[\"registrant\", \"admin\", \"\
+    tech\"]` for a `.web` Sunrise item without contacts. `confirmation_required` (with\
+    \ the keys in `missing_confirmations`) only appears if the TLD adds a confirmation\
+    \ after the item was created. Creating the item checks the domain with the registry:\
+    \ a name it reports taken or reserved is refused with `409` `ERROR_ORDER_ITEM_UNAVAILABLE`.\
     \ Nothing is reserved when the item is created: `price` shows the locked `expected_price`,\
     \ and the funds are held at `hold_on` (24 hours before the phase opens).\n\nA\
     \ pre-registration item reads:\n\n```json\n{\n  \"type\": \"domain_pre_registration\"\
@@ -52890,57 +55628,204 @@ tags:
     domain\": \"acme.web\",\n    \"phase\": \"sunrise\",\n    \"phase_starts_on\"\
     : \"2026-12-10T00:00:00Z\",\n    \"premium\": false,\n    \"hold_on\": \"2026-12-09T00:00:00Z\"\
     ,\n    \"stage\": \"needs_action\",\n    \"needs_action\": [\"signed_mark_required\"\
-    ],\n    \"missing_confirmations\": []\n  }\n}\n```\n\n`stage` is `requested` (the\
-    \ request is recorded, not yet executed) or `needs_action` until the funds are\
-    \ held, then `held`, `submitting` and finally `registered`, `failed` or `canceled`.\n\
-    \nEach organization may hold one open pre-registration per domain; several organizations\
+    ],\n    \"missing_confirmations\": [],\n    \"missing_contacts\": [],\n    \"\
+    contacts\": [{\"contact_id\": \"contact_01h455vb4pex5vsknk084sn02q\", \"contact_type\"\
+    : \"registrant\"}]\n  }\n}\n```\n\n`contacts` lists the contacts the domain is\
+    \ registered with, as `contacts` on a domain.\n\n`stage` is `requested` (the request\
+    \ is recorded, not yet executed) or `needs_action` until the funds are held, then\
+    \ `held`, `submitting` and finally `registered`, `failed` or `canceled`.\n\nEach\
+    \ organization may hold one open pre-registration per domain; several organizations\
     \ may pre-register the same domain, and the first created is submitted first,\
     \ whether or not it was complete when created. An organization may hold up to\
-    \ 10000 open pre-registrations.\n\n### Canceling a pre-registration\n\nCancel\
-    \ it with `DELETE /v1/orders/{order_id}` (`204 No Content`) while its item is\
-    \ `requested`, which includes an item that `needs_action`. Nothing is held for\
-    \ it yet, so it is canceled at once. The order stays readable with status `canceled`\
-    \ and reason `canceled_by_customer`, and your organization can pre-register the\
-    \ domain again (a new order, at the back of the queue). Repeating the call is\
-    \ a success.\n\nA marketplace order, or an item past `requested`, is refused with\
-    \ `409` `ERROR_ORDER_NOT_CANCELABLE`. `409` `ERROR_ORDER_ITEM_BUSY` with `Retry-After`\
-    \ means the item is being processed at that moment.\n\n### Idempotency\n\nRepeat\
-    \ a request with the same `idempotency_key` and the same body and you get `200\
-    \ OK` with the original order, so retrying after a timeout is safe. The same key\
-    \ with a different body answers `409` (`ERROR_ORDER_IDEMPOTENCY_KEY_REUSED`).\
+    \ 10000 open pre-registrations.\n\n### SMD file validation\n\nFor a phase with\
+    \ `smd_required`, `domain_pre_registration.signed_mark_status` shows how the SMD\
+    \ file validated; it is null without a file.\nA file that does not validate is\
+    \ not refused: the item is created with `signed_mark_invalid` in `needs_action`,\
+    \ and `signed_mark_status` says why.\nReplace the file with `PATCH /v1/orders/{order_id}/items/{item_id}`\
+    \ by `hold_on`.\n\n| `signed_mark_status` | The SMD file |\n| --- | --- |\n| `valid`\
+    \ | Validates for the domain, now and when the phase opens |\n| `not_verified`\
+    \ | Could not be validated yet; it is validated again within the hour, and the\
+    \ item is not held up meanwhile |\n| `malformed` | Is not an SMD file |\n| `bad_signature`\
+    \ | Its signature does not verify |\n| `untrusted_issuer` | Is not signed by the\
+    \ Trademark Clearinghouse |\n| `cert_revoked` | Is signed with a certificate the\
+    \ Trademark Clearinghouse revoked |\n| `revoked` | Was revoked by the Trademark\
+    \ Clearinghouse |\n| `not_yet_valid` | Is not valid yet |\n| `expired` | Has expired,\
+    \ or expires before the phase opens |\n| `label_mismatch` | Does not cover the\
+    \ domain's name (its leftmost label, e.g. `acme` for `acme.web`) |\n\nWhen the\
+    \ recheck cannot validate a file that was validated before and did not change,\
+    \ the file keeps that result.\nValues can be added: `needs_action` says whether\
+    \ the file holds the item up.\n\n### Pre-registering a list of domains\n\nSend\
+    \ up to 100 `domain_pre_registration` items in one request, each domain once (`422`\
+    \ otherwise); they may be for different phases.\nEvery item is checked as if it\
+    \ were ordered alone. The order holds the items that pass, each with its own lifecycle,\
+    \ and lists the others in `refused`, with the error each would get alone:\n\n\
+    ```json\n\"refused\": [\n  {\n    \"index\": 2,\n    \"type\": \"domain_pre_registration\"\
+    ,\n    \"domain\": \"taken.web\",\n    \"error\": {\"code\": \"ERROR_ORDER_ITEM_UNAVAILABLE\"\
+    , \"status\": 409, \"title\": \"Order Item Unavailable\", \"detail\": \"taken.web\
+    \ is not available\"}\n  }\n]\n```\n\n`index` is the item's position in the request.\
+    \ `refused` is kept on the order, so reading the order or repeating the request\
+    \ with the same `idempotency_key` shows it again; fix the refused domains and\
+    \ order them in a new request.\nWhen no item can be ordered, a one-item request\
+    \ gets that item's error, and a longer one `422` `ERROR_ORDER_ITEMS_REFUSED` with\
+    \ the same `refused` list; nothing is stored.\nA failure of the request as a whole\
+    \ refuses all items: `403`; `503`, which a repeat of the same request can clear;\
+    \ and `409` `ERROR_ORDER_OPEN_LIMIT_REACHED`, counted with every item that passed\
+    \ the open pre-registration check, with `limit` and `requested` in the body.\n\
+    A premium name whose price billing cannot answer right now fails the request with\
+    \ `503`; one with a price OpusDNS cannot use is refused alone (`409` `ERROR_ORDER_PRICE_UNAVAILABLE`).\n\
+    Key on `code`: request validation errors are `422` too.\n\n### Priority Access\
+    \ (`limited_registration`)\n\nDuring `.web`'s Priority Access phase (`limited_registration`\
+    \ in the TLD's `launch_phases`, `GET /v1/tlds/web`) only the registrant of the\
+    \ exact-match `.com` may register the `.web` name, through the `.com`'s registrar.\
+    \ Pre-register it with `\"phase\": \"limited_registration\"`; the item is checked\
+    \ against the matching `.com` in your organization's own portfolio (`acme.com`\
+    \ for `acme.web`; not a parent or sub-organization).\nThe `.web` is registered\
+    \ with every contact of the `.com`: `registration.contacts` may be left out, and\
+    \ contacts sent there, the registrant included, are ignored once they are within\
+    \ the phase's `max`.\n\nThe item is accepted even when the `.com` does not qualify\
+    \ yet, e.g. while you register it or transfer it to OpusDNS.\n`domain_pre_registration.matching_domain`\
+    \ names the `.com`, and `needs_action` says what keeps it from qualifying:\n\n\
+    | `needs_action` | The `.com` |\n| --- | --- |\n| `matching_domain_not_found`\
+    \ | Is not registered through OpusDNS in your organization, or is deleted. A `.com`\
+    \ held at another registrar (a connected registrar's copy) does not count: transfer\
+    \ it to OpusDNS |\n| `matching_domain_recently_transferred` | Was transferred\
+    \ to OpusDNS less than 48 hours ago (the registry needs that long to see the transfer);\
+    \ clears at `eligible_from` |\n| `matching_domain_in_add_period` | Is still in\
+    \ its add grace period (registered in the last days); clears at `eligible_from`\
+    \ |\n| `matching_domain_too_new` | Was registered after the phase started, so\
+    \ it never qualifies |\n\nA `.com` registered after the phase started refuses\
+    \ the item at creation with `422` `ERROR_ORDER_MATCHING_DOMAIN_TOO_NEW`.\nOnce\
+    \ the `.com` qualifies, `domain_pre_registration.contacts` lists its contacts,\
+    \ the ones the `.web` is registered with.\n\nTo see which of your `.com` domains\
+    \ open Priority Access, list them with `GET /v1/orders/pre-registrations/priority-access?tld=web`\
+    \ (paginated with `page` and `page_size`, by name; `search` narrows it like the\
+    \ domain list):\n\n```json\n{\n  \"results\": [\n    {\n      \"domain\": \"acme.web\"\
+    ,\n      \"matching_domain\": \"acme.com\",\n      \"matching_domain_id\": \"\
+    domain_01h45ytscbebyvny4gc8cr8ma2\",\n      \"eligible\": false,\n      \"reason\"\
+    : \"matching_domain_in_add_period\",\n      \"eligible_from\": \"2027-01-14T09:30:00Z\"\
+    ,\n      \"pre_registration_order_id\": null\n    }\n  ],\n  \"pagination\": {\"\
+    total_pages\": 1, \"total_items\": 1, \"current_page\": 1, \"page_size\": 10,\
+    \ \"has_next_page\": false, \"has_previous_page\": false}\n}\n```\n\n`eligible`\
+    \ says whether the `.com` qualifies now.\nIf not, `reason` is the `matching_domain_*`\
+    \ code a pre-registration of the name shows in its `needs_action`, with `eligible_from`\
+    \ when it clears by itself.\nEvery name can be pre-registered now except one with\
+    \ `matching_domain_too_new`.\n`pre_registration_order_id` is your open pre-registration\
+    \ of the name.\nWhether the `.web` is still free is only checked when you order\
+    \ it.\n\n`pre_registered=true` keeps the names you have an open pre-registration\
+    \ of, and `pre_registered=false` the others.\nIt narrows the list before it is\
+    \ paged, so `pagination` counts only the rows that match; with `search`, both\
+    \ must match.\n\nTo check given names, e.g. the ones typed into an order form,\
+    \ use `GET /v1/orders/pre-registrations/priority-access/eligibility?tld=web&domain=acme.web&domain=example.web`.\n\
+    It takes 1 to 100 `.web` names (Unicode or ASCII form), repeating `domain` for\
+    \ each.\nIt returns a plain list, not paginated, with one entry per distinct name\
+    \ in request order:\n\n```json\n[\n  {\n    \"domain\": \"acme.web\",\n    \"\
+    matching_domain\": \"acme.com\",\n    \"matching_domain_id\": \"domain_01h45ytscbebyvny4gc8cr8ma2\"\
+    ,\n    \"eligible\": true,\n    \"reason\": null,\n    \"eligible_from\": null,\n\
+    \    \"pre_registration_order_id\": \"order_01h2xcejqtf2nbrexx3vqjhp41\"\n  },\n\
+    \  {\n    \"domain\": \"example.web\",\n    \"matching_domain\": \"example.com\"\
+    ,\n    \"matching_domain_id\": null,\n    \"eligible\": false,\n    \"reason\"\
+    : \"matching_domain_not_found\",\n    \"eligible_from\": null,\n    \"pre_registration_order_id\"\
+    : null\n  }\n]\n```\n\nThe entries read as in the list.\nA name whose `.com` is\
+    \ not in your portfolio gets `matching_domain_not_found`, with `matching_domain`\
+    \ naming the `.com` it needs and `matching_domain_id` null.\nNo names, more than\
+    \ 100 or a name outside the TLD are refused with `422`.\n\n### Changing a pre-registration\n\
+    \nWhile the item is `requested`, which includes an item that `needs_action`, change\
+    \ it with `PATCH /v1/orders/{order_id}/items/{item_id}`, e.g. to add the SMD file:\n\
+    \n```json\n{\n  \"type\": \"domain_pre_registration\",\n  \"signed_mark\": \"\
+    Marks: Acme\\n...-----BEGIN ENCODED SMD-----\\n...\\n-----END ENCODED SMD-----\"\
+    \n}\n```\n\n- Send only what changes: `phase`, `registration`, `signed_mark` (`null`\
+    \ removes it) or `expected_price`. The domain cannot be changed: cancel the order\
+    \ and pre-register the other domain.\n- Inside `registration`, as on `PATCH /v1/domains/{domain_reference}`,\
+    \ a field left out or `null` keeps its value and a field sent replaces that field\
+    \ as a whole: `contacts` with every role to keep, `nameservers` with every name\
+    \ server (`[]` removes them).\n- The changed item is checked again as on creation,\
+    \ with the same errors, and returned with its new `needs_action`, `missing_contacts`,\
+    \ `hold_on`, `signed_mark_status` and `contacts`. A refused change leaves the\
+    \ item as it was.\n- The item keeps the price it locked, and a change that leaves\
+    \ the price alone checks neither price nor availability again.\n- Another `phase`\
+    \ or `registration.period` is priced again as on creation: a different price is\
+    \ refused with `409` `ERROR_ORDER_PRICE_CHANGED` carrying the new one, which you\
+    \ confirm by sending it as `expected_price`. Sending `expected_price` alone confirms\
+    \ a new price the same way.\n- The item keeps its place in the queue.\n- An item\
+    \ past `requested` or a marketplace order cannot be changed (`409` `ERROR_ORDER_ITEM_NOT_EDITABLE`).\
+    \ `409` `ERROR_ORDER_ITEM_BUSY` with `Retry-After` means the item is being processed\
+    \ at that moment.\n\n### Checking a pre-registration again\n\nFrom `hold_on` on\
+    \ OpusDNS holds the funds of an item that lacks nothing, and the item becomes\
+    \ `held`: it can no longer be changed or canceled.\nIf the funds cannot be held,\
+    \ the item stays `requested` and `needs_action` says why:\n\n| `needs_action`\
+    \ | What to do |\n|---|---|\n| `price_changed` | The price is no longer the one\
+    \ you confirmed. `new_price` is the current one: send it as `expected_price` in\
+    \ a change of the item to confirm it. |\n| `insufficient_funds` | Top up your\
+    \ account. OpusDNS tries again every hour, until one day after the phase opened,\
+    \ and at once when you check the order again. |\n| `registration_invalid` | The\
+    \ registration was refused as it is, e.g. a contact that no longer exists: change\
+    \ the item. |\n\nA change of the item, and for `insufficient_funds` a recheck,\
+    \ makes OpusDNS hold the funds again right away.\n\nOpusDNS checks every `requested`\
+    \ item again every hour, and at `eligible_from` when a code clears by itself:\
+    \ `needs_action`, `eligible_from` and `contacts` follow the `.com`, so a `.com`\
+    \ transferred away or deleted since no longer counts.\nThe SMD file is validated\
+    \ again each time, so a file revoked or expired since gets `signed_mark_invalid`.\n\
+    An item with `matching_domain_too_new`, which never clears, is not checked again:\
+    \ cancel it.\nTo check at once, e.g. right after the `.com` was registered or\
+    \ transferred to OpusDNS, call `POST /v1/orders/{order_id}/recheck` (every requested\
+    \ item of the order; one being processed at that moment is skipped) or `POST /v1/orders/{order_id}/items/{item_id}/recheck`\
+    \ (one item): both return the order with the items checked again.\nAn item past\
+    \ `requested` or whose phase is over, and a marketplace order, cannot be checked\
+    \ again (`409` `ERROR_ORDER_NOT_RECHECKABLE`).\n\n### Canceling a pre-registration\n\
+    \nCancel one domain with `DELETE /v1/orders/{order_id}/items/{item_id}`, or every\
+    \ open domain of the order with `DELETE /v1/orders/{order_id}` (all or none),\
+    \ both `204 No Content`, while the items are `requested`, which includes items\
+    \ that `needs_action`.\nNothing is held for them yet, so they are canceled at\
+    \ once.\nThey stay readable with status `canceled` and reason `canceled_by_customer`,\
+    \ and your organization can pre-register the domains again (a new order, at the\
+    \ back of the queue).\nThe order stays open while any item is open, and is `canceled`\
+    \ once every item is (see Statuses and stages for mixed outcomes).\nRepeating\
+    \ the call is a success.\n\nA marketplace order, or an item past `requested`,\
+    \ is refused with `409` `ERROR_ORDER_NOT_CANCELABLE`. `409` `ERROR_ORDER_ITEM_BUSY`\
+    \ with `Retry-After` means an item is being processed at that moment.\n\n### Idempotency\n\
+    \nRepeat a request with the same `idempotency_key` and the same body and you get\
+    \ `200 OK` with the original order, so retrying after a timeout is safe. The same\
+    \ key with a different body answers `409` (`ERROR_ORDER_IDEMPOTENCY_KEY_REUSED`).\
     \ Domain names are compared in normalized form, so `Example.COM` and `example.com`\
     \ count as the same body. The `idempotency_key` itself is compared case-insensitively,\
     \ so `Checkout-1` and `checkout-1` are the same key.\n\n### Reading orders\n\n\
     `GET /v1/orders/{order_id}` returns one order. `GET /v1/orders` lists your orders,\
-    \ filtered by `status`, `type`, `domain`, `search`, `created_after` and `created_before`.\
-    \ Both time bounds are inclusive: an order created at exactly `created_after`\
-    \ or `created_before` is returned, so consecutive windows share their boundary\
-    \ instant. `domain` matches one domain name exactly; `search` matches orders whose\
-    \ domain name contains the text (`%` and `_` count as themselves, it never matches\
-    \ an order ID, and with `domain` both must match). A Unicode name also matches\
-    \ its punycode form, but a partial Unicode label finds nothing, because orders\
-    \ store the ASCII form: search `b\xFCcher.de`, not `b\xFCch`.\n\nThe list is sorted\
-    \ by `sort_by` (`created_on`, the default, or `updated_on`) in the direction of\
-    \ `sort_order` (`desc`, the default, or `asc`); orders with the same time are\
-    \ ordered by their ID in the same direction, so paging is stable.\n\nAn order\
-    \ has `total_price` and `currency` (both `null` for an order that cannot be shown,\
-    \ see below); each item has `price` and `currency`. Prices are decimal strings\
-    \ with two decimals (`\"12.10\"`). Each item also has a `type` and an object named\
-    \ after that type with its own fields. For `marketplace_domain_purchase` that\
-    \ is `marketplace_domain_purchase` with `domain`, `marketplace` and `stage`. Every\
-    \ item also has `delivery_available` (see Delivery). Create requests send `expected_price`\
-    \ the same way.\n\nOne order that cannot be shown (its stored data is invalid)\
-    \ never fails the list. The list returns it as a stub: `order_id`, `status`, `created_on`\
-    \ and `updated_on` are set, `items` is an empty list, and `total_price` and `currency`\
-    \ are `null`. The entries on a page always match the pagination counts, so `total_items`\
-    \ and `has_next_page` can be trusted. If an order has an empty `items` or a `null`\
+    \ filtered by `status`, `type`, `domain`, `search`, `created_after`, `created_before`\
+    \ and `needs_action`. Both time bounds are inclusive: an order created at exactly\
+    \ `created_after` or `created_before` is returned, so consecutive windows share\
+    \ their boundary instant. `domain` matches one domain name exactly; `search` matches\
+    \ orders whose domain name contains the text (`%` and `_` count as themselves,\
+    \ it never matches an order ID, and with `domain` both must match). A Unicode\
+    \ name also matches its punycode form, but a partial Unicode label finds nothing,\
+    \ because orders store the ASCII form: search `b\xFCcher.de`, not `b\xFCch`.\n\
+    `needs_action=true` returns the orders with an open item that needs your action,\
+    \ a pre-registration whose `needs_action` lists something (its `stage` is `needs_action`),\
+    \ and `needs_action=false` the others.\n\nThe list is sorted by `sort_by` (`created_on`,\
+    \ the default, or `updated_on`) in the direction of `sort_order` (`desc`, the\
+    \ default, or `asc`); orders with the same time are ordered by their ID in the\
+    \ same direction, so paging is stable.\n\nAn order has `total_price` and `currency`\
+    \ (both `null` for an order that cannot be shown, see below); each item has `price`\
+    \ and `currency`. Prices are decimal strings with two decimals (`\"12.10\"`).\
+    \ Each item also has a `type` and an object named after that type with its own\
+    \ fields. For `marketplace_domain_purchase` that is `marketplace_domain_purchase`\
+    \ with `domain`, `marketplace` and `stage`. Every item also has `delivery_available`\
+    \ (see Delivery). Create requests send `expected_price` the same way.\n\nOne order\
+    \ that cannot be shown (its stored data is invalid) never fails the list. The\
+    \ list returns it as a stub: `order_id`, `status`, `created_on` and `updated_on`\
+    \ are set, `items` is an empty list, and `total_price` and `currency` are `null`.\
+    \ The entries on a page always match the pagination counts, so `total_items` and\
+    \ `has_next_page` can be trusted. If an order has an empty `items` or a `null`\
     \ `total_price`, show it as \"can't be displayed, contact support with the order\
     \ ID\". Fetching that order directly answers `500` `ERROR_ORDER_UNREADABLE` with\
     \ a generic message; contact support with the order ID.\n\n### Statuses and stages\n\
     \n`status` is one of `pending`, `in_progress`, `completed`, `canceled` or `failed`\
     \ (enum `OrderStatus`). `pending` and `in_progress` are open; the others are final.\
     \ Treat a value you do not know as open, so your client keeps working when statuses\
-    \ are added. `type` (`OrderItemType`), `stage` (`MarketplaceDomainPurchasePublicStage`)\
+    \ are added.\nAn order with several items is open while any item is open (`in_progress`\
+    \ once any item got further than `pending`); once all items are final it is `completed`\
+    \ if any item completed, else `failed` if any failed, else `canceled`. A `completed`\
+    \ order can therefore hold failed or canceled items: read each item's `status`\
+    \ and `reason` for its outcome.\n`type` (`OrderItemType`), `stage` (`MarketplaceDomainPurchasePublicStage`)\
     \ and `marketplace` (`MarketplaceName`, today `fruits`) are enums that can gain\
     \ values too. `currency` is `EUR` or `USD`.\n\nEach `marketplace_domain_purchase`\
     \ object has a `stage` that says where the purchase stands:\n\n| Stage | Meaning\
@@ -53027,18 +55912,33 @@ tags:
     \ to you (for example, its TLD cannot be handed over by auth code) |\n| 409 |\
     \ `ERROR_ORDER_OPEN_LIMIT_REACHED` | Too many open orders; wait for some to finish\
     \ |\n| 409 | `ERROR_ORDER_NOT_CANCELABLE` | The order cannot be canceled: a marketplace\
-    \ order, or an item past `requested` |\n| 409 | `ERROR_ORDER_ITEM_BUSY` | The\
-    \ item is being processed at that moment; retry after the `Retry-After` seconds\
-    \ |\n| 409 | `ERROR_ORDER_DELIVERY_NOT_AVAILABLE` | Nothing is delivered yet,\
-    \ or the item is not at a stage where it can be read; read the order and check\
-    \ the item's `delivery_available` |\n| 422 | `ERROR_ORDER_PHASE_NOT_AVAILABLE`\
-    \ | The requested launch phase cannot be pre-registered; `detail` says why |\n\
-    | 422 | `ERROR_ORDER_PREMIUM_PERIOD_NOT_SUPPORTED` | The domain is premium: pre-register\
-    \ it for one year and renew it after registration |\n| 422 | `ERROR_ORDER_CONFIRMATIONS_REQUIRED`\
-    \ | A confirmation the TLD requires is missing; `missing_confirmations` lists\
-    \ the keys to set to `\"true\"` in `registration.attributes` |\n| 500 | `ERROR_ORDER_DELIVERY_UNREADABLE`\
-    \ | The stored delivery could not be read; contact support |\n| 500 | `ERROR_ORDER_UNREADABLE`\
-    \ | The order's stored data cannot be shown; contact support |\n| 503 | `ERROR_AUTHORIZATION_UNAVAILABLE`\
+    \ order, or an item past `requested` |\n| 409 | `ERROR_ORDER_ITEM_NOT_EDITABLE`\
+    \ | The item cannot be changed: a marketplace order, or an item past `requested`\
+    \ |\n| 409 | `ERROR_ORDER_NOT_RECHECKABLE` | The order cannot be checked again:\
+    \ a marketplace order, an item past `requested`, or its phase is over |\n| 409\
+    \ | `ERROR_ORDER_ITEM_BUSY` | The item is being processed at that moment; retry\
+    \ after the `Retry-After` seconds |\n| 409 | `ERROR_ORDER_DELIVERY_NOT_AVAILABLE`\
+    \ | Nothing is delivered yet, or the item is not at a stage where it can be read;\
+    \ read the order and check the item's `delivery_available` |\n| 422 | `ERROR_ORDER_ITEMS_REFUSED`\
+    \ | None of the items of a multi-item order could be ordered; `refused` lists\
+    \ each one's error |\n| 409 | `ERROR_ORDER_PRICE_UNAVAILABLE` | No usable price\
+    \ for this domain (a premium price OpusDNS cannot read); in a multi-item order\
+    \ only this item is refused |\n| 422 | `ERROR_ORDER_TLD_NOT_AVAILABLE` | The domain's\
+    \ TLD is not offered |\n| 422 | `ERROR_ORDER_PHASE_NOT_OFFERED` | The TLD has\
+    \ no such launch phase, or OpusDNS does not take pre-registrations for it |\n\
+    | 422 | `ERROR_ORDER_PHASE_NOT_ORDERABLE_YET` | OpusDNS does not take pre-registrations\
+    \ for this phase yet |\n| 422 | `ERROR_ORDER_PHASE_TOO_LATE` | Too late to pre-register:\
+    \ the phase has ended, or general availability has begun (register the domain\
+    \ directly) |\n| 422 | `ERROR_ORDER_PREMIUM_PERIOD_NOT_SUPPORTED` | The domain\
+    \ is premium: pre-register it for one year and renew it after registration |\n\
+    | 422 | `ERROR_ORDER_CONFIRMATIONS_REQUIRED` | A confirmation the TLD requires\
+    \ is missing; `missing_confirmations` lists the keys to set to `\"true\"` in `registration.attributes`\
+    \ |\n| 422 | `ERROR_ORDER_TOO_MANY_CONTACTS` | More contacts for a role than the\
+    \ phase takes; `roles` lists the roles |\n| 422 | `ERROR_ORDER_MATCHING_DOMAIN_TOO_NEW`\
+    \ | Priority Access: the matching `.com` was registered after the phase started\
+    \ |\n| 500 | `ERROR_ORDER_DELIVERY_UNREADABLE` | The stored delivery could not\
+    \ be read; contact support |\n| 500 | `ERROR_ORDER_UNREADABLE` | The order's stored\
+    \ data cannot be shown; contact support |\n| 503 | `ERROR_AUTHORIZATION_UNAVAILABLE`\
     \ | The permission check could not be completed; retry later |\n| 503 | `ERROR_ORDER_SERVICE_UNAVAILABLE`\
     \ | Temporary failure; retry after the `Retry-After` seconds, with the same `idempotency_key`\
     \ |\n\n### History\n\nChanges to an order are recorded in the archive. Query `GET\
@@ -53061,8 +55961,11 @@ tags:
     A waitlisted product is invitation-only: OpusDNS invites an organization, its
     members apply, and OpusDNS decides on each application. Until your organization
     is invited, the product does not exist as far as this API is concerned - it is
-    left out of the listing, and applying for it answers `404`. Once you have applied,
-    the product stays in your listing whatever happens to the invite afterwards.
+    left out of the listing, and applying for it answers `404`. A product that is
+    open to everybody, such as `sso_scim` (single sign-on and SCIM provisioning),
+    needs no invite: every organization sees it in the listing and any member may
+    apply right away, and OpusDNS still decides on each application. Once you have
+    applied, the product stays in your listing whatever happens to the invite afterwards.
 
 
     ### Endpoints
@@ -53120,8 +56023,9 @@ tags:
 
 
     `POST /v1/organizations/product-waitlist/{product}/apply` records your application
-    as `pending`. Any member of an invited organization may apply. It requires a user
-    token: an API-key token has no user to record.
+    as `pending`. Any member of an invited organization may apply, and for a product
+    open to everybody any member of any organization. It requires a user token: an
+    API-key token has no user to record.
 
 
     The body is optional. Send `{"note": "..."}` to say what you would use the product
