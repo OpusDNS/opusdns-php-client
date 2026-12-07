@@ -1,5 +1,5 @@
 # Which published OpenAPI specification spec/openapi.yaml was taken from.
 # Written by bin/spec-sync; do not edit by hand.
-npm_version: 1.355.0
-info_version: 2026-11-24-150856
-api_spec_commit: ba090482a83f3b2258708085e02ab6a9d61ecf35
+npm_version: 1.378.0
+info_version: 2026-12-04-195829
+api_spec_commit: 375ae27c6684bddd1155a0d999282875eed6706a

@@ -15,7 +15,8 @@ use OpusDNS\Client\Serializer;
 
 /**
  * Pre-register a domain in an upcoming TLD launch. Free until the funds are held shortly before
- * submission; an item without its SMD file is accepted and lists it under `needs_action`.
+ * submission; an item without its SMD file or a contact its phase requires is accepted and lists it
+ * under `needs_action`.
  */
 final class DomainPreRegistrationItemCreate implements ApiModel
 {

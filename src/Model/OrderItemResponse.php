@@ -29,7 +29,9 @@ final class OrderItemResponse implements ApiModel
      * @param string $itemId TypeID prefix: order_item.
      * @param string $price Price of the item, a decimal string with two decimals
      * @param OrderStatus|string $status `pending` and `in_progress` are open, the others are final. Treat a value
-     *     you do not know as open: statuses can be added.
+     *     you do not know as open: statuses can be added. An order with several items is open while any item is
+     *     open; once all are final it is `completed` if any item completed, else `failed` if any failed, else
+     *     `canceled`: read each item for its outcome.
      * @param OrderItemType|string $type Item type. More can be added.
      * @param DomainPreRegistrationDetail|null $domainPreRegistration Set when `type` is `domain_pre_registration`
      * @param MarketplaceDomainPurchaseDetail|null $marketplaceDomainPurchase Set when `type` is
