@@ -19,7 +19,7 @@
         "guzzlehttp/guzzle": "^7.8",
         "nette/php-generator": "^4.1",
         "phpstan/phpstan": "^2.0",
-        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0",
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0 || ^13.0",
         "symfony/yaml": "^6.4 || ^7.0"
     },
     "suggest": {
