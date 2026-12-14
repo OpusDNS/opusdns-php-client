@@ -49,6 +49,10 @@ final class DomainCreateBulkTemplate implements ApiModel
      *     stay settable for a registrant change but cannot be removed with an empty value.
      * @param string|null $authCode The auth code used for the domain
      * @param bool $createZone Create a zone on OpusDNS nameserver infrastructure
+     * @param list<CustomFieldInitialValue>|null $customFields Custom-field values for every domain; an instance's
+     *     value for the same field replaces it, a field left out takes its default, and one sent with a null value
+     *     stays empty. An instance whose fields fail to validate, or would leave a required field without a value,
+     *     is refused when the batch is submitted.
      * @param list<Nameserver>|null $nameservers The name servers for the domain
      */
     public function __construct(
@@ -58,6 +62,7 @@ final class DomainCreateBulkTemplate implements ApiModel
         public readonly ?array $attributes = null,
         public readonly ?string $authCode = null,
         public readonly bool $createZone = false,
+        public readonly ?array $customFields = null,
         public readonly ?array $nameservers = null,
     ) {
     }
@@ -74,6 +79,7 @@ final class DomainCreateBulkTemplate implements ApiModel
             attributes: isset($data['attributes']) ? (array) $data['attributes'] : null,
             authCode: $data['auth_code'] ?? null,
             createZone: $data['create_zone'] ?? false,
+            customFields: isset($data['custom_fields']) ? array_map(static fn (array $item): CustomFieldInitialValue => CustomFieldInitialValue::fromArray($item), $data['custom_fields']) : null,
             nameservers: isset($data['nameservers']) ? array_map(static fn (array $item): Nameserver => Nameserver::fromArray($item), $data['nameservers']) : null,
         );
     }
@@ -90,6 +96,7 @@ final class DomainCreateBulkTemplate implements ApiModel
             'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
             'auth_code' => $this->authCode,
             'create_zone' => $this->createZone,
+            'custom_fields' => $this->customFields,
             'nameservers' => $this->nameservers,
         ]);
     }

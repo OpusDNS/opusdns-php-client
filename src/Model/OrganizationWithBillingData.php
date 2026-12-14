@@ -29,6 +29,9 @@ final class OrganizationWithBillingData implements ApiModel
      * @param string|null $countryCode ISO 3166-1 alpha-2 country code, plus XK (Kosovo).
      * @param \DateTimeImmutable|null $createdOn The date/time the entry was created on
      * @param Currency|string|null $currency The currency used by the organization.
+     * @param list<CustomFieldResponse>|null $customFields The custom fields that apply to the organization's
+     *     domains, its own and its ancestors', in the same shape and order as the custom fields list (priority, key,
+     *     id)
      * @param string|null $defaultLocale Default locale for the organization.
      * @param \DateTimeImmutable|null $deletedOn The date/time the entry was deleted on
      * @param string|null $keycloakOrganizationId Keycloak organization id
@@ -55,6 +58,7 @@ final class OrganizationWithBillingData implements ApiModel
         public readonly ?string $countryCode = null,
         public readonly ?\DateTimeImmutable $createdOn = null,
         public readonly Currency|string|null $currency = null,
+        public readonly ?array $customFields = null,
         public readonly ?string $defaultLocale = null,
         public readonly ?\DateTimeImmutable $deletedOn = null,
         public readonly ?string $keycloakOrganizationId = null,
@@ -88,6 +92,7 @@ final class OrganizationWithBillingData implements ApiModel
             countryCode: $data['country_code'] ?? null,
             createdOn: isset($data['created_on']) ? new \DateTimeImmutable($data['created_on']) : null,
             currency: isset($data['currency']) ? Currency::tryFrom($data['currency']) ?? $data['currency'] : null,
+            customFields: isset($data['custom_fields']) ? array_map(static fn (array $item): CustomFieldResponse => CustomFieldResponse::fromArray($item), $data['custom_fields']) : null,
             defaultLocale: $data['default_locale'] ?? null,
             deletedOn: isset($data['deleted_on']) ? new \DateTimeImmutable($data['deleted_on']) : null,
             keycloakOrganizationId: $data['keycloak_organization_id'] ?? null,
@@ -121,6 +126,7 @@ final class OrganizationWithBillingData implements ApiModel
             'country_code' => $this->countryCode,
             'created_on' => $this->createdOn,
             'currency' => $this->currency,
+            'custom_fields' => $this->customFields,
             'default_locale' => $this->defaultLocale,
             'deleted_on' => $this->deletedOn,
             'keycloak_organization_id' => $this->keycloakOrganizationId,

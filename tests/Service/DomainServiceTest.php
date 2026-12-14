@@ -6,6 +6,8 @@ namespace OpusDNS\Client\Tests\Service;
 
 use GuzzleHttp\Psr7\Response;
 use OpusDNS\Client\Enum\DomainContactType;
+use OpusDNS\Client\Enum\DomainRenewMethod;
+use OpusDNS\Client\Enum\DomainRenewStatus;
 use OpusDNS\Client\Enum\PeriodUnit;
 use OpusDNS\Client\Enum\RenewalMode;
 use OpusDNS\Client\Exception\ConflictException;
@@ -126,9 +128,11 @@ final class DomainServiceTest extends TestCase
     {
         [$client, $http] = ClientFactory::create();
         $http->queueJson(200, [
+            'method' => 'opusdns',
             'name' => 'example.com',
             'new_expiry_date' => '2028-01-31T10:00:00Z',
             'period_extended' => ['unit' => 'y', 'value' => 1],
+            'status' => 'renewed',
         ]);
 
         $renewal = $client->domain()->renewDomain('example.com', new DomainRenewRequest(
@@ -145,7 +149,9 @@ final class DomainServiceTest extends TestCase
             'period' => ['unit' => 'y', 'value' => 1],
             'expected_price' => '12.50',
         ], json_decode((string) $request->getBody(), true));
-        self::assertSame('2028-01-31T10:00:00+00:00', $renewal->newExpiryDate->format(DATE_ATOM));
+        self::assertSame(DomainRenewMethod::OPUSDNS, $renewal->method);
+        self::assertSame(DomainRenewStatus::RENEWED, $renewal->status);
+        self::assertSame('2028-01-31T10:00:00+00:00', $renewal->newExpiryDate?->format(DATE_ATOM));
         self::assertSame(PeriodUnit::Y, $renewal->periodExtended->unit);
         self::assertSame(1, $renewal->periodExtended->value);
     }

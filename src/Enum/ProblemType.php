@@ -40,6 +40,7 @@ enum ProblemType: string
     case BILLING_CUSTOMER_CURRENCY_REQUIRED = 'billing-customer-currency-required';
     case BILLING_CUSTOMER_NOT_FOUND = 'billing-customer-not-found';
     case BILLING_DAILY_LIMIT_REACHED = 'billing-daily-limit-reached';
+    case BILLING_FIXED_PRICE_REFUSED = 'billing-fixed-price-refused';
     case BILLING_GATEWAY = 'billing-gateway';
     case BILLING_INSUFFICIENT_FUNDS = 'billing-insufficient-funds';
     case BILLING_ORG_REQUIRED = 'billing-org-required';
@@ -165,6 +166,7 @@ enum ProblemType: string
     case DOMAIN_INITIAL_SYNC_NOT_RUN = 'domain-initial-sync-not-run';
     case DOMAIN_INITIAL_SYNC_UPSTREAM = 'domain-initial-sync-upstream';
     case DOMAIN_INVALID = 'domain-invalid';
+    case DOMAIN_LAUNCH_PHASE_NOT_OPEN = 'domain-launch-phase-not-open';
     case DOMAIN_NAMESERVER_CHECK = 'domain-nameserver-check';
     case DOMAIN_NOT_DELETED_AT_REGISTRY = 'domain-not-deleted-at-registry';
     case DOMAIN_NOT_FOUND = 'domain-not-found';
@@ -377,6 +379,7 @@ enum ProblemType: string
     case PERMISSION_DENIED = 'permission-denied';
     case POLICY_VALIDATION_ERROR = 'policy-validation-error';
     case PRE_REGISTRATIONS_FEATURE_DISABLED = 'pre-registrations-feature-disabled';
+    case PREMIUM_FEE_REFUSED = 'premium-fee-refused';
     case PREMIUM_PERIOD_NOT_SUPPORTED = 'premium-period-not-supported';
     case PREMIUM_PRICE_MISMATCH = 'premium-price-mismatch';
     case PREMIUM_PRICE_NOT_APPLICABLE = 'premium-price-not-applicable';
@@ -387,15 +390,20 @@ enum ProblemType: string
     case PROXY_COMMUNICATION = 'proxy-communication';
     case PROXY_REQUEST = 'proxy-request';
     case QUOTE = 'quote';
+    case QUOTE_ACCEPTANCE_FAILED = 'quote-acceptance-failed';
     case QUOTE_ALREADY_ACCEPTED = 'quote-already-accepted';
     case QUOTE_DECLINED = 'quote-declined';
     case QUOTE_EXPIRED = 'quote-expired';
+    case QUOTE_IMPERSONATION_NOT_ALLOWED = 'quote-impersonation-not-allowed';
     case QUOTE_NOT_FOUND = 'quote-not-found';
+    case QUOTE_PDF_UNAVAILABLE = 'quote-pdf-unavailable';
     case QUOTE_PRICING_MODE_CONFIRMATION_REQUIRED = 'quote-pricing-mode-confirmation-required';
     case QUOTE_PROVISIONING_FAILED = 'quote-provisioning-failed';
+    case QUOTE_RATE_LIMITED = 'quote-rate-limited';
     case QUOTE_REVISION_MISMATCH = 'quote-revision-mismatch';
+    case QUOTE_SALES_CONTACT_REQUIRED = 'quote-sales-contact-required';
     case QUOTES_FEATURE_DISABLED = 'quotes-feature-disabled';
-    case QUOTES_NOT_IMPLEMENTED = 'quotes-not-implemented';
+    case QUOTES_UNAVAILABLE = 'quotes-unavailable';
     case REGISTRAR_BLOCKED = 'registrar-blocked';
     case REGISTRAR_CREDENTIAL = 'registrar-credential';
     case REGISTRAR_CREDENTIAL_ALREADY_EXISTS = 'registrar-credential-already-exists';
@@ -529,8 +537,11 @@ enum ProblemType: string
     case USER_ID_NOT_FOUND = 'user-id-not-found';
     case USER_IDENTITY_MANAGED_BY_SSO = 'user-identity-managed-by-sso';
     case USER_INACTIVE = 'user-inactive';
+    case USER_NO_SIGN_IN_ACCOUNT = 'user-no-sign-in-account';
     case USER_NOT_FOUND = 'user-not-found';
     case USER_ROLE_MANAGED_BY_SSO = 'user-role-managed-by-sso';
+    case USER_TWO_FACTOR_ACTOR_REQUIRED = 'user-two-factor-actor-required';
+    case USER_TWO_FACTOR_MANAGED_BY_IDENTITY_PROVIDER = 'user-two-factor-managed-by-identity-provider';
     case USERNAME_NOT_FOUND = 'username-not-found';
     case VANITY_NAMESERVER_FEATURE_DISABLED = 'vanity-nameserver-feature-disabled';
     case VANITY_NAMESERVER_OWNER_REPAIR_UNAVAILABLE = 'vanity-nameserver-owner-repair-unavailable';

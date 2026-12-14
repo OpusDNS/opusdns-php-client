@@ -53,6 +53,9 @@ final class DomainTransferIn implements ApiModel
      * @param array<string, list<ContactHandle>>|null $contacts The contacts of the domain. Optional for transfers
      *     when all supported contact roles have a minimum of 0 in the TLD specification.
      * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure
+     * @param list<CustomFieldInitialValue>|null $customFields Custom-field values, each validated for its field's
+     *     type; a field left out takes its default, and one sent with a null value stays empty. The request is
+     *     refused, naming the keys, when a required field would end up without a value.
      * @param string|null $expectedPrice Expected price for premium domain confirmation
      * @param list<Nameserver>|null $nameservers The name servers for the domain
      * @param DomainPeriod|null $period Additional registration period to add to the domain upon transfer completion.
@@ -65,6 +68,7 @@ final class DomainTransferIn implements ApiModel
         public readonly ?string $authCode = null,
         public readonly ?array $contacts = null,
         public readonly bool $createZone = false,
+        public readonly ?array $customFields = null,
         public readonly ?string $expectedPrice = null,
         public readonly ?array $nameservers = null,
         public readonly ?DomainPeriod $period = null,
@@ -83,6 +87,7 @@ final class DomainTransferIn implements ApiModel
             authCode: $data['auth_code'] ?? null,
             contacts: isset($data['contacts']) ? array_map(static fn (array $value): array => array_map(static fn (array $item): ContactHandle => ContactHandle::fromArray($item), $value), (array) $data['contacts']) : null,
             createZone: $data['create_zone'] ?? false,
+            customFields: isset($data['custom_fields']) ? array_map(static fn (array $item): CustomFieldInitialValue => CustomFieldInitialValue::fromArray($item), $data['custom_fields']) : null,
             expectedPrice: $data['expected_price'] ?? null,
             nameservers: isset($data['nameservers']) ? array_map(static fn (array $item): Nameserver => Nameserver::fromArray($item), $data['nameservers']) : null,
             period: isset($data['period']) ? DomainPeriod::fromArray($data['period']) : null,
@@ -101,6 +106,7 @@ final class DomainTransferIn implements ApiModel
             'auth_code' => $this->authCode,
             'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
             'create_zone' => $this->createZone,
+            'custom_fields' => $this->customFields,
             'expected_price' => $this->expectedPrice,
             'nameservers' => $this->nameservers,
             'period' => $this->period,
