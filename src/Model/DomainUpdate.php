@@ -47,6 +47,8 @@ final class DomainUpdate implements ApiModel
      *     stay settable for a registrant change but cannot be removed with an empty value.
      * @param string|null $authCode The new auth code for the domain
      * @param array<string, list<ContactHandle>>|null $contacts The new contacts of the domain
+     * @param CustomFieldChanges|null $customFields Custom-field values to set or remove; nothing is sent to the
+     *     registry for them
      * @param list<Nameserver>|null $nameservers The new name servers for the domain
      * @param RenewalMode|string|null $renewalMode The new renewal mode of the domain
      * @param StatusChanges|null $statusChanges Statuses to add or remove relative to current state
@@ -56,6 +58,7 @@ final class DomainUpdate implements ApiModel
         public readonly ?array $attributes = null,
         public readonly ?string $authCode = null,
         public readonly ?array $contacts = null,
+        public readonly ?CustomFieldChanges $customFields = null,
         public readonly ?array $nameservers = null,
         public readonly RenewalMode|string|null $renewalMode = null,
         public readonly ?StatusChanges $statusChanges = null,
@@ -72,6 +75,7 @@ final class DomainUpdate implements ApiModel
             attributes: isset($data['attributes']) ? (array) $data['attributes'] : null,
             authCode: $data['auth_code'] ?? null,
             contacts: isset($data['contacts']) ? array_map(static fn (array $value): array => array_map(static fn (array $item): ContactHandle => ContactHandle::fromArray($item), $value), (array) $data['contacts']) : null,
+            customFields: isset($data['custom_fields']) ? CustomFieldChanges::fromArray($data['custom_fields']) : null,
             nameservers: isset($data['nameservers']) ? array_map(static fn (array $item): Nameserver => Nameserver::fromArray($item), $data['nameservers']) : null,
             renewalMode: isset($data['renewal_mode']) ? RenewalMode::tryFrom($data['renewal_mode']) ?? $data['renewal_mode'] : null,
             statusChanges: isset($data['status_changes']) ? StatusChanges::fromArray($data['status_changes']) : null,
@@ -88,6 +92,7 @@ final class DomainUpdate implements ApiModel
             'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
             'auth_code' => $this->authCode,
             'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+            'custom_fields' => $this->customFields,
             'nameservers' => $this->nameservers,
             'renewal_mode' => $this->renewalMode,
             'status_changes' => $this->statusChanges,

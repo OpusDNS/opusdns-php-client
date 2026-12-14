@@ -50,6 +50,8 @@ final class DomainTransferBulkInstance implements ApiModel
      *     domain's transfer lock there and fetches the code.
      * @param array<string, list<ContactHandle>>|null $contacts Override contacts for this domain
      * @param bool|null $createZone Override create_zone for this domain
+     * @param list<CustomFieldInitialValue>|null $customFields Custom-field values for this domain, each replacing
+     *     the template's for its field; a null value leaves the field empty
      * @param string|null $expectedPrice Expected price for premium domain confirmation. Required only for premium
      *     domains; must be set per-instance because each premium domain has its own price.
      * @param list<Nameserver>|null $nameservers Override nameservers for this domain
@@ -62,6 +64,7 @@ final class DomainTransferBulkInstance implements ApiModel
         public readonly ?string $authCode = null,
         public readonly ?array $contacts = null,
         public readonly ?bool $createZone = null,
+        public readonly ?array $customFields = null,
         public readonly ?string $expectedPrice = null,
         public readonly ?array $nameservers = null,
         public readonly ?DomainPeriod $period = null,
@@ -80,6 +83,7 @@ final class DomainTransferBulkInstance implements ApiModel
             authCode: $data['auth_code'] ?? null,
             contacts: isset($data['contacts']) ? array_map(static fn (array $value): array => array_map(static fn (array $item): ContactHandle => ContactHandle::fromArray($item), $value), (array) $data['contacts']) : null,
             createZone: $data['create_zone'] ?? null,
+            customFields: isset($data['custom_fields']) ? array_map(static fn (array $item): CustomFieldInitialValue => CustomFieldInitialValue::fromArray($item), $data['custom_fields']) : null,
             expectedPrice: $data['expected_price'] ?? null,
             nameservers: isset($data['nameservers']) ? array_map(static fn (array $item): Nameserver => Nameserver::fromArray($item), $data['nameservers']) : null,
             period: isset($data['period']) ? DomainPeriod::fromArray($data['period']) : null,
@@ -98,6 +102,7 @@ final class DomainTransferBulkInstance implements ApiModel
             'auth_code' => $this->authCode,
             'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
             'create_zone' => $this->createZone,
+            'custom_fields' => $this->customFields,
             'expected_price' => $this->expectedPrice,
             'nameservers' => $this->nameservers,
             'period' => $this->period,
