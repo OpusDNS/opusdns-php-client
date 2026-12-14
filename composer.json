@@ -20,7 +20,7 @@
         "nette/php-generator": "^4.1",
         "phpstan/phpstan": "^2.0",
         "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0",
-        "symfony/yaml": "^6.4 || ^7.0"
+        "symfony/yaml": "^6.4 || ^7.0 || ^8.0"
     },
     "suggest": {
         "guzzlehttp/guzzle": "Provides the PSR-18 client and PSR-17 factories that Client::create() uses by default"
