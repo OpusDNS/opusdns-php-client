@@ -94,9 +94,6 @@ final class OrdersService
      * Repeating a request with the same `idempotency_key` and body returns the original order with 200.
      * The same key with a different body is refused with 409.
      *
-     * Only organizations billed in EUR can order from a marketplace; others are refused with 403
-     * `ERROR_ORDER_CURRENCY_NOT_SUPPORTED`.
-     *
      * A marketplace order's price is reserved on the organization's account before the order is created;
      * billing's refusal (403 insufficient funds, 429 daily create limit) creates no order. A
      * pre-registration reserves nothing when created: its funds are held shortly before its launch phase

@@ -38,8 +38,8 @@ final class DomainCreatePayloadData implements ApiModel
      *     `DE_CONTACT_TYPE` = `REQUEST`. `.de` only. Boolean keys also accept `1` and `yes`. Written by the platform
      *     and rejected if supplied: `verification_required`, `promotion`, `promotion_eligibility`,
      *     `nor_id_declaration`, `nor_id_declaration_token`, `punktum_dk_tracking_no`, `domain_contact_attributes`,
-     *     `registry_reseller_id`. They are never returned under `attributes`; inline contact attributes surface on
-     *     the matching `contacts` entry instead. Derived from the signed `.no` applicant declaration and ignored if
+     *     `registry_reseller_id`. They are never returned under `attributes`; contact attributes surface on the
+     *     matching `contacts` entry instead. Derived from the signed `.no` applicant declaration and ignored if
      *     supplied on create: `nor_id_applicant_version`, `nor_id_applicant_accept_name`,
      *     `nor_id_applicant_accept_date`. On update, every registry stores the supplied attributes, and the update
      *     is not sent to the registry unless they store; a registry that rejects the change stores nothing. An empty
