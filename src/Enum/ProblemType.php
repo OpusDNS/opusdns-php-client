@@ -51,6 +51,7 @@ enum ProblemType: string
     case BILLING_UNKNOWN_TLD = 'billing-unknown-tld';
     case BUILT_IN_ROLE_IMMUTABLE = 'built-in-role-immutable';
     case CANNOT_DEACTIVATE_OWNER = 'cannot-deactivate-owner';
+    case CANNOT_DELETE_ADMIN = 'cannot-delete-admin';
     case CANNOT_DELETE_OWNER = 'cannot-delete-owner';
     case CANNOT_MODIFY_OWNER_ROLE = 'cannot-modify-owner-role';
     case CANNOT_SUSPEND_ROOT_ORGANIZATION = 'cannot-suspend-root-organization';
@@ -198,6 +199,7 @@ enum ProblemType: string
     case DOMAIN_REGISTRY_TEMPORARY = 'domain-registry-temporary';
     case DOMAIN_RENEWAL_NOT_ALLOWED = 'domain-renewal-not-allowed';
     case DOMAIN_RENEWAL_PRICE_UNAVAILABLE = 'domain-renewal-price-unavailable';
+    case DOMAIN_RESTORE_IN_PROGRESS = 'domain-restore-in-progress';
     case DOMAIN_RESTORE_NOT_ALLOWED = 'domain-restore-not-allowed';
     case DOMAIN_SEARCH = 'domain-search';
     case DOMAIN_SEARCH_PROVIDER = 'domain-search-provider';
@@ -298,12 +300,27 @@ enum ProblemType: string
     case JOB_SERVICE_UNAVAILABLE = 'job-service-unavailable';
     case JOB_STATUS_CONFLICT = 'job-status-conflict';
     case KEYCLOAK_CLIENT_NOT_ALLOWED = 'keycloak-client-not-allowed';
+    case MARKETPLACE = 'marketplace';
+    case MARKETPLACE_ALREADY_LISTED = 'marketplace-already-listed';
+    case MARKETPLACE_DOMAIN_MISMATCH = 'marketplace-domain-mismatch';
+    case MARKETPLACE_DOMAIN_NOT_ELIGIBLE = 'marketplace-domain-not-eligible';
+    case MARKETPLACE_DOMAIN_NOT_FOUND = 'marketplace-domain-not-found';
+    case MARKETPLACE_DUPLICATE_IN_REQUEST = 'marketplace-duplicate-in-request';
+    case MARKETPLACE_ITEMS_REFUSED = 'marketplace-items-refused';
+    case MARKETPLACE_ITEMS_UNAVAILABLE = 'marketplace-items-unavailable';
+    case MARKETPLACE_LISTING_LIMIT_REACHED = 'marketplace-listing-limit-reached';
+    case MARKETPLACE_LISTING_NOT_FOUND = 'marketplace-listing-not-found';
+    case MARKETPLACE_PRICE_TOO_LOW = 'marketplace-price-too-low';
+    case MARKETPLACE_SELLER_CONSOLIDATED = 'marketplace-seller-consolidated';
+    case MARKETPLACE_SELLER_CURRENCY_UNKNOWN = 'marketplace-seller-currency-unknown';
+    case MARKETPLACE_SERVICE_UNAVAILABLE = 'marketplace-service-unavailable';
     case MESSAGE_ID_MISMATCH = 'message-id-mismatch';
     case MIRROR_STILL_PRESENT = 'mirror-still-present';
     case NOR_ID_DECLARATION_EXPIRED = 'nor-id-declaration-expired';
     case NOR_ID_DECLARATION_NAME_MISMATCH = 'nor-id-declaration-name-mismatch';
     case NOR_ID_DECLARATION_NOT_FOUND = 'nor-id-declaration-not-found';
     case NOR_ID_DECLARATION_STATE = 'nor-id-declaration-state';
+    case NOT_A_SUB_ORGANIZATION = 'not-a-sub-organization';
     case OBJECT_CUSTOM_FIELD_PRUNE = 'object-custom-field-prune';
     case OBJECT_LOG_QUERY_REJECTED = 'object-log-query-rejected';
     case OBJECT_LOG_UNAVAILABLE = 'object-log-unavailable';
@@ -312,7 +329,6 @@ enum ProblemType: string
     case ONLY_OWNER_CAN_MANAGE_ADMIN_ROLE = 'only-owner-can-manage-admin-role';
     case ORDER = 'order';
     case ORDER_CONFIRMATIONS_REQUIRED = 'order-confirmations-required';
-    case ORDER_CURRENCY_NOT_SUPPORTED = 'order-currency-not-supported';
     case ORDER_DELIVERY_NOT_AVAILABLE = 'order-delivery-not-available';
     case ORDER_DELIVERY_UNREADABLE = 'order-delivery-unreadable';
     case ORDER_IDEMPOTENCY_KEY_CONFLICT = 'order-idempotency-key-conflict';
@@ -352,6 +368,7 @@ enum ProblemType: string
     case ORGANIZATION_CREDENTIAL_SUSPENDED = 'organization-credential-suspended';
     case ORGANIZATION_CREDENTIAL_SUSPENSION_NOT_ALLOWED = 'organization-credential-suspension-not-allowed';
     case ORGANIZATION_CREDENTIAL_SUSPENSION_TEXT = 'organization-credential-suspension-text';
+    case ORGANIZATION_HIERARCHY_TOO_DEEP = 'organization-hierarchy-too-deep';
     case ORGANIZATION_NOT_ACTIVE = 'organization-not-active';
     case ORGANIZATION_NOT_EMPTY = 'organization-not-empty';
     case ORGANIZATION_NOT_FOUND = 'organization-not-found';
@@ -540,6 +557,7 @@ enum ProblemType: string
     case USER_NO_SIGN_IN_ACCOUNT = 'user-no-sign-in-account';
     case USER_NOT_FOUND = 'user-not-found';
     case USER_ROLE_MANAGED_BY_SSO = 'user-role-managed-by-sso';
+    case USER_SIGN_IN_CHANGE_FORBIDDEN = 'user-sign-in-change-forbidden';
     case USER_TWO_FACTOR_ACTOR_REQUIRED = 'user-two-factor-actor-required';
     case USER_TWO_FACTOR_MANAGED_BY_IDENTITY_PROVIDER = 'user-two-factor-managed-by-identity-provider';
     case USERNAME_NOT_FOUND = 'username-not-found';

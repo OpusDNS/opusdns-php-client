@@ -12066,6 +12066,12 @@ components:
           minLength: 1
           title: Name
           type: string
+        own_organization:
+          default: true
+          description: 'Whether the role''s holders reach the organization itself;
+            false: only its sub-organizations'
+          title: Own Organization
+          type: boolean
         permissions:
           description: Permissions the role grants, as `resource:scope` (e.g. `domains:read`).
             The escalation-bearing admin/owner permissions cannot be granted.
@@ -12073,6 +12079,12 @@ components:
             $ref: '#/components/schemas/PublicPermission'
           title: Permissions
           type: array
+        sub_organizations:
+          anyOf:
+          - $ref: '#/components/schemas/SubOrganizationAccess'
+          - type: 'null'
+          description: 'Which direct sub-organizations the role''s holders reach;
+            omitted: all of them'
       required:
       - name
       - permissions
@@ -12100,6 +12112,13 @@ components:
           - type: 'null'
           description: New display name.
           title: Name
+        own_organization:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          description: 'Whether the role''s holders reach the organization itself;
+            omitted: unchanged'
+          title: Own Organization
         permissions:
           anyOf:
           - items:
@@ -12109,6 +12128,12 @@ components:
           description: Full replacement set of `resource:scope` permissions the role
             grants.
           title: Permissions
+        sub_organizations:
+          anyOf:
+          - $ref: '#/components/schemas/SubOrganizationAccess'
+          - type: 'null'
+          description: 'Which direct sub-organizations the role''s holders reach;
+            omitted: unchanged'
       title: CustomRoleUpdate
       type: object
     DeletePolicyType:
@@ -14168,10 +14193,10 @@ components:
               $ref: '#/components/schemas/RegistryHandleAttributeType'
             type: object
           - type: 'null'
-          description: Registry-specific attributes supplied inline for this contact
-            in this role. Omitted when the contact was submitted without inline attributes;
-            attributes taken from a linked contact attribute set are not reported
-            here.
+          description: 'Registry-specific attributes in use for this contact in this
+            role: the ones sent with the contact, else the ones from its linked contact
+            attribute set, else the registry''s default. For an imported domain, the
+            ones the registry reported. Omitted when the contact has none.'
           title: Attributes
         contact_id:
           description: The contact id of the contact
@@ -14231,11 +14256,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -14379,11 +14404,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -14507,11 +14532,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -14628,11 +14653,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -17858,11 +17883,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -17989,11 +18014,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -18104,11 +18129,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -18223,11 +18248,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -18387,11 +18412,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -18517,11 +18542,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -18643,11 +18668,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -18757,11 +18782,11 @@ components:
             \nWritten by the platform and rejected if supplied: `verification_required`,\
             \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
             \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; inline contact attributes\
-            \ surface on the matching\n`contacts` entry instead.\n\nDerived from the\
-            \ signed `.no` applicant declaration and ignored if supplied on create:\
-            \ `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\
-            \nOn update, every registry stores the supplied attributes, and the update\
+            \ They are never returned under `attributes`; contact attributes surface\
+            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
+            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
+            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
+            \ update, every registry stores the supplied attributes, and the update\
             \ is not sent to the registry unless they\nstore; a registry that rejects\
             \ the change stores nothing. An empty value removes the stored attribute,\
             \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
@@ -20387,6 +20412,7 @@ components:
       - ERROR_DOMAIN_REGISTRY_ACCOUNT_MISMATCH
       - ERROR_DOMAIN_RENEWAL_NOT_ALLOWED
       - ERROR_DOMAIN_RENEWAL_PRICE_UNAVAILABLE
+      - ERROR_DOMAIN_RESTORE_IN_PROGRESS
       - ERROR_DOMAIN_RESTORE_NOT_ALLOWED
       - ERROR_DOMAIN_SEARCH
       - ERROR_DOMAIN_SEARCH_NOT_FOUND
@@ -20475,10 +20501,24 @@ components:
       - ERROR_JOB_SERVICE_UNAVAILABLE
       - ERROR_JOB_STATUS_CONFLICT
       - ERROR_LOGIN_DOMAIN_FORBIDDEN
+      - ERROR_MARKETPLACE_ALREADY_LISTED
+      - ERROR_MARKETPLACE_DOMAIN_MISMATCH
+      - ERROR_MARKETPLACE_DOMAIN_NOT_ELIGIBLE
+      - ERROR_MARKETPLACE_DOMAIN_NOT_FOUND
+      - ERROR_MARKETPLACE_DUPLICATE_IN_REQUEST
+      - ERROR_MARKETPLACE_ITEMS_REFUSED
+      - ERROR_MARKETPLACE_ITEMS_UNAVAILABLE
+      - ERROR_MARKETPLACE_LISTING_LIMIT_REACHED
+      - ERROR_MARKETPLACE_LISTING_NOT_FOUND
+      - ERROR_MARKETPLACE_PRICE_TOO_LOW
+      - ERROR_MARKETPLACE_SELLER_CONSOLIDATED
+      - ERROR_MARKETPLACE_SELLER_CURRENCY_UNKNOWN
+      - ERROR_MARKETPLACE_SERVICE_UNAVAILABLE
       - ERROR_NORID_DECLARATION_EXPIRED
       - ERROR_NORID_DECLARATION_NAME_MISMATCH
       - ERROR_NORID_DECLARATION_NOT_FOUND
       - ERROR_NORID_DECLARATION_STATE
+      - ERROR_NOT_A_SUB_ORGANIZATION
       - ERROR_NOT_FOUND
       - ERROR_OBJECT_LOG
       - ERROR_OBJECT_LOG_QUERY
@@ -20486,7 +20526,6 @@ components:
       - ERROR_ONLY_OWNER_CAN_MANAGE_ADMIN_ROLE
       - ERROR_ORDERS_FEATURE_DISABLED
       - ERROR_ORDER_CONFIRMATIONS_REQUIRED
-      - ERROR_ORDER_CURRENCY_NOT_SUPPORTED
       - ERROR_ORDER_DELIVERY_NOT_AVAILABLE
       - ERROR_ORDER_DELIVERY_UNREADABLE
       - ERROR_ORDER_IDEMPOTENCY_KEY_REUSED
@@ -20523,6 +20562,7 @@ components:
       - ERROR_ORGANIZATION_CREDENTIAL_SUSPENDED
       - ERROR_ORGANIZATION_CREDENTIAL_SUSPENSION_NOT_ALLOWED
       - ERROR_ORGANIZATION_CREDENTIAL_SUSPENSION_TEXT_INVALID
+      - ERROR_ORGANIZATION_HIERARCHY_TOO_DEEP
       - ERROR_ORGANIZATION_NOT_ACTIVE
       - ERROR_ORGANIZATION_NOT_EMPTY
       - ERROR_ORGANIZATION_NOT_FOUND
@@ -20689,6 +20729,7 @@ components:
       - ERROR_USER_NOT_FOUND
       - ERROR_USER_NO_SIGN_IN_ACCOUNT
       - ERROR_USER_ROLE_MANAGED_BY_SSO
+      - ERROR_USER_SIGN_IN_CHANGE_FORBIDDEN
       - ERROR_USER_TWO_FACTOR_ACTOR_REQUIRED
       - ERROR_USER_TWO_FACTOR_MANAGED_BY_IDENTITY_PROVIDER
       - ERROR_VANITY_NS_FEATURE_DISABLED
@@ -23722,7 +23763,6 @@ components:
     OrderErrorCodes:
       enum:
       - ERROR_ORDERS_FEATURE_DISABLED
-      - ERROR_ORDER_CURRENCY_NOT_SUPPORTED
       - ERROR_ORDER_NOT_FOUND
       - ERROR_ORDER_IDEMPOTENCY_KEY_REUSED
       - ERROR_ORDER_SUBJECT_IN_PROGRESS
@@ -24130,13 +24170,6 @@ components:
           - type: 'null'
           description: Type of tax ID for the organization.
           title: Tax Id Type
-        tax_rate:
-          anyOf:
-          - pattern: ^(?!^[-+.]*$)[+-]?0*(?:\d{0,8}|(?=[\d.]{1,11}0*$)\d{0,8}\.\d{0,2}0*$)
-            type: string
-          - type: 'null'
-          description: Tax rate for the organization.
-          title: Tax Rate
         users:
           items:
             $ref: '#/components/schemas/User'
@@ -24145,6 +24178,22 @@ components:
       required:
       - name
       title: Organization
+      type: object
+    OrganizationAccess:
+      description: 'Where the holder of a role reaches: the organization itself, and
+        which of its sub-organizations.'
+      properties:
+        own_organization:
+          default: true
+          description: 'Whether the organization itself is reachable; false: only
+            sub-organizations'
+          title: Own Organization
+          type: boolean
+        sub_organizations:
+          $ref: '#/components/schemas/SubOrganizationAccess'
+          description: Which direct sub-organizations are reachable, with everything
+            below them
+      title: OrganizationAccess
       type: object
     OrganizationAttribute:
       properties:
@@ -24413,14 +24462,6 @@ components:
           - type: 'null'
           description: Type of tax ID for the organization.
           title: Tax Id Type
-        tax_rate:
-          anyOf:
-          - type: number
-          - pattern: ^(?!^[-+.]*$)[+-]?0*(?:\d{0,8}|(?=[\d.]{1,11}0*$)\d{0,8}\.\d{0,2}0*$)
-            type: string
-          - type: 'null'
-          description: Tax rate for the organization.
-          title: Tax Rate
         users:
           description: List of users that needs to be created with the organization.
           items:
@@ -24643,14 +24684,6 @@ components:
           - type: 'null'
           description: Type of tax ID for the organization.
           title: Tax Id Type
-        tax_rate:
-          anyOf:
-          - type: number
-          - pattern: ^(?!^[-+.]*$)[+-]?0*(?:\d{0,6}|(?=[\d.]{1,11}0*$)\d{0,6}\.\d{0,4}0*$)
-            type: string
-          - type: 'null'
-          description: Tax rate for the organization.
-          title: Tax Rate
       title: OrganizationUpdate
       type: object
     OrganizationWithBillingData:
@@ -24815,13 +24848,6 @@ components:
           - type: 'null'
           description: Type of tax ID for the organization.
           title: Tax Id Type
-        tax_rate:
-          anyOf:
-          - pattern: ^(?!^[-+.]*$)[+-]?0*(?:\d{0,8}|(?=[\d.]{1,11}0*$)\d{0,8}\.\d{0,2}0*$)
-            type: string
-          - type: 'null'
-          description: Tax rate for the organization.
-          title: Tax Rate
         users:
           items:
             $ref: '#/components/schemas/User'
@@ -26485,6 +26511,7 @@ components:
       - billing-unknown-tld
       - built-in-role-immutable
       - cannot-deactivate-owner
+      - cannot-delete-admin
       - cannot-delete-owner
       - cannot-modify-owner-role
       - cannot-suspend-root-organization
@@ -26632,6 +26659,7 @@ components:
       - domain-registry-temporary
       - domain-renewal-not-allowed
       - domain-renewal-price-unavailable
+      - domain-restore-in-progress
       - domain-restore-not-allowed
       - domain-search
       - domain-search-provider
@@ -26732,12 +26760,27 @@ components:
       - job-service-unavailable
       - job-status-conflict
       - keycloak-client-not-allowed
+      - marketplace
+      - marketplace-already-listed
+      - marketplace-domain-mismatch
+      - marketplace-domain-not-eligible
+      - marketplace-domain-not-found
+      - marketplace-duplicate-in-request
+      - marketplace-items-refused
+      - marketplace-items-unavailable
+      - marketplace-listing-limit-reached
+      - marketplace-listing-not-found
+      - marketplace-price-too-low
+      - marketplace-seller-consolidated
+      - marketplace-seller-currency-unknown
+      - marketplace-service-unavailable
       - message-id-mismatch
       - mirror-still-present
       - nor-id-declaration-expired
       - nor-id-declaration-name-mismatch
       - nor-id-declaration-not-found
       - nor-id-declaration-state
+      - not-a-sub-organization
       - object-custom-field-prune
       - object-log-query-rejected
       - object-log-unavailable
@@ -26746,7 +26789,6 @@ components:
       - only-owner-can-manage-admin-role
       - order
       - order-confirmations-required
-      - order-currency-not-supported
       - order-delivery-not-available
       - order-delivery-unreadable
       - order-idempotency-key-conflict
@@ -26786,6 +26828,7 @@ components:
       - organization-credential-suspended
       - organization-credential-suspension-not-allowed
       - organization-credential-suspension-text
+      - organization-hierarchy-too-deep
       - organization-not-active
       - organization-not-empty
       - organization-not-found
@@ -26974,6 +27017,7 @@ components:
       - user-no-sign-in-account
       - user-not-found
       - user-role-managed-by-sso
+      - user-sign-in-change-forbidden
       - user-two-factor-actor-required
       - user-two-factor-managed-by-identity-provider
       - username-not-found
@@ -27259,12 +27303,22 @@ components:
           description: Display name of the role (e.g. 'Support Staff').
           title: Name
           type: string
+        own_organization:
+          default: true
+          description: 'Whether the role''s holders reach the organization itself
+            (built-in roles: yes).'
+          title: Own Organization
+          type: boolean
         permissions:
           description: Permissions the role grants, as `resource:scope` strings.
           items:
             $ref: '#/components/schemas/PublicPermission'
           title: Permissions
           type: array
+        sub_organizations:
+          $ref: '#/components/schemas/SubOrganizationAccess'
+          description: 'Which direct sub-organizations of the organization the role''s
+            holders reach (built-in roles: all of them).'
         updated_on:
           anyOf:
           - format: date-time
@@ -28367,14 +28421,6 @@ components:
           - type: 'null'
           description: Type of tax ID for the organization.
           title: Tax Id Type
-        tax_rate:
-          anyOf:
-          - type: number
-          - pattern: ^(?!^[-+.]*$)[+-]?0*(?:\d{0,8}|(?=[\d.]{1,11}0*$)\d{0,8}\.\d{0,2}0*$)
-            type: string
-          - type: 'null'
-          description: Tax rate for the organization.
-          title: Tax Rate
         users:
           description: List of users that needs to be created with the organization.
           items:
@@ -28475,12 +28521,42 @@ components:
       - TRANSFER_ON_RENEW_PENDING
       - REGISTRANT_CHANGE_LOCKED
       - UPDATE_PENDING
+      - RESTORE_PROCESSING
       title: StatusTagType
       type: string
     StrictMoneyDecimal:
       examples:
       - '12.50'
       pattern: ^\d{1,8}\.\d{2}$
+      type: string
+    SubOrganizationAccess:
+      properties:
+        mode:
+          $ref: '#/components/schemas/SubOrganizationAccessMode'
+          description: 'all: every sub-organization, as by default. selected: only
+            organization_ids and what is below them'
+        organization_ids:
+          description: The direct sub-organizations the role's holders may enter,
+            when selected
+          items:
+            examples:
+            - organization_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^organization_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: organization
+          maxItems: 400
+          title: Organization Ids
+          type: array
+      required:
+      - mode
+      title: SubOrganizationAccess
+      type: object
+    SubOrganizationAccessMode:
+      enum:
+      - all
+      - selected
+      title: SubOrganizationAccessMode
       type: string
     Support:
       properties:
@@ -30006,6 +30082,13 @@ components:
           anyOf:
           - $ref: '#/components/schemas/UserOrganizationMeta'
           - type: 'null'
+        organization_access:
+          anyOf:
+          - $ref: '#/components/schemas/OrganizationAccess'
+          - type: 'null'
+          description: 'Where the user''s role reaches in its organization: the organization
+            itself and which sub-organizations. A user with own_organization false
+            should switch into one of the sub-organizations.'
         organization_id:
           default: None
           description: The user's organization id
@@ -32401,7 +32484,7 @@ info:
     \n\n"
   summary: OpusDNS - your gateway to a seamless domain management experience.
   title: OpusDNS API
-  version: 2026-12-10-160524
+  version: 2026-12-16-022429
   x-logo:
     altText: OpusDNS API Reference
     url: https://d24lr4zqs1tgqh.cloudfront.net/c9505a20-5ae1-406c-b060-d392569caebf.jpg
@@ -34788,11 +34871,9 @@ paths:
         until the `done` event is received.
 
 
-        With `marketplaces` (e.g. `["fruits"]`, or `["all"]`), for organizations billed
-        in EUR, a taken domain that can be bought on one of them is reported as `market_available`
-        with `marketplace: {"name": ...}` (best-effort); taken domains may then arrive
-        slightly later. For other organizations `marketplaces` is ignored and taken
-        domains are reported as `unavailable`.'
+        With `marketplaces` (e.g. `["fruits"]`, or `["all"]`), a taken domain that
+        can be bought on one of them is reported as `market_available` with `marketplace:
+        {"name": ...}` (best-effort); taken domains may then arrive slightly later.'
       operationId: stream_availability_post_v1_availability_stream_post
       parameters:
       - $ref: '#/components/parameters/DatetimeFormatHeader'
@@ -42720,8 +42801,7 @@ paths:
         \ organization's TLD restriction\nand `premium` do not apply to them. `meta.total`\
         \ counts all items in `results`, both entries of a\ndomain included. Marketplace\
         \ domains are best-effort and left out when the marketplace does not\nanswer\
-        \ in time. They are only added for organizations billed in EUR; for others\
-        \ `marketplaces` is ignored."
+        \ in time."
       operationId: suggest_v1_domain_search_suggest_get
       parameters:
       - description: The primary keyword or phrase for the domain search. A full domain
@@ -48229,12 +48309,38 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Not Found
+        '409':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_JOB_STATUS_CONFLICT
+                detail: Additional error context.
+                status: 409
+                title: Batch Operation Error
+                type: job-status-conflict
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
         '422':
           content:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
           description: Validation Error
+        '503':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_BATCH_STATUS_FETCH_FAILED
+                correlation_id: Additional error context.
+                detail: Failed to fetch batch status for correlation_id 'Additional
+                  error context.'
+                status: 503
+                title: Batch Operation Error
+                type: batch-status-fetch
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Service Unavailable
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -48340,12 +48446,38 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Not Found
+        '409':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_JOB_STATUS_CONFLICT
+                detail: Additional error context.
+                status: 409
+                title: Batch Operation Error
+                type: job-status-conflict
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
         '422':
           content:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
           description: Validation Error
+        '503':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_BATCH_STATUS_FETCH_FAILED
+                correlation_id: Additional error context.
+                detail: Failed to fetch batch status for correlation_id 'Additional
+                  error context.'
+                status: 503
+                title: Batch Operation Error
+                type: batch-status-fetch
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Service Unavailable
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -48391,12 +48523,38 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Not Found
+        '409':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_JOB_STATUS_CONFLICT
+                detail: Additional error context.
+                status: 409
+                title: Batch Operation Error
+                type: job-status-conflict
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
         '422':
           content:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
           description: Validation Error
+        '503':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_BATCH_STATUS_FETCH_FAILED
+                correlation_id: Additional error context.
+                detail: Failed to fetch batch status for correlation_id 'Additional
+                  error context.'
+                status: 503
+                title: Batch Operation Error
+                type: batch-status-fetch
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Service Unavailable
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -48460,6 +48618,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
           description: Validation Error
+        '503':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_BATCH_STATUS_FETCH_FAILED
+                correlation_id: Additional error context.
+                detail: Failed to fetch batch status for correlation_id 'Additional
+                  error context.'
+                status: 503
+                title: Batch Operation Error
+                type: batch-status-fetch
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Service Unavailable
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -49858,10 +50030,6 @@ paths:
         order with 200. The same key with a different body is refused with 409.
 
 
-        Only organizations billed in EUR can order from a marketplace; others are
-        refused with 403 `ERROR_ORDER_CURRENCY_NOT_SUPPORTED`.
-
-
         A marketplace order''s price is reserved on the organization''s account before
         the order is created; billing''s refusal (403 insufficient funds, 429 daily
         create limit) creates no order. A pre-registration reserves nothing when created:
@@ -49907,14 +50075,6 @@ paths:
                     status: 403
                     title: Billing Error
                     type: billing-insufficient-funds
-                Order Currency Not Supported:
-                  value:
-                    code: ERROR_ORDER_CURRENCY_NOT_SUPPORTED
-                    detail: Marketplace orders are available to organizations billed
-                      in EUR
-                    status: 403
-                    title: Order Currency Not Supported
-                    type: order-currency-not-supported
                 Orders Feature Disabled:
                   value:
                     code: ERROR_ORDERS_FEATURE_DISABLED
@@ -51599,6 +51759,14 @@ paths:
           content:
             application/problem+json:
               examples:
+                Organization Hierarchy Too Deep:
+                  value:
+                    code: ERROR_ORGANIZATION_HIERARCHY_TOO_DEEP
+                    detail: Sub-organizations cannot have sub-organizations of their
+                      own.
+                    status: 422
+                    title: Organization Hierarchy Too Deep
+                    type: organization-hierarchy-too-deep
                 Organization Management Error:
                   value:
                     code: ERROR_INDEPENDENT_BILLING_PLAN_NOT_INHERITABLE
@@ -55117,11 +55285,11 @@ paths:
               examples:
                 User Management Error:
                   value:
-                    code: ERROR_CANNOT_DELETE_OWNER
+                    code: ERROR_ONLY_OWNER_CAN_MANAGE_ADMIN_ROLE
                     detail: Additional error context.
                     status: 403
                     title: User Management Error
-                    type: cannot-delete-owner
+                    type: cannot-delete-admin
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Forbidden
@@ -55228,6 +55396,21 @@ paths:
               schema:
                 $ref: '#/components/schemas/UserPublicWithAttributes'
           description: Successful Response
+        '403':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_USER_SIGN_IN_CHANGE_FORBIDDEN
+                detail: Changing another user's username or email requires the authority
+                  to set that user's role
+                fields:
+                - email
+                status: 403
+                title: User Management Error
+                type: user-sign-in-change-forbidden
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Forbidden
         '409':
           content:
             application/problem+json:
@@ -56969,17 +57152,13 @@ tags:
     `; `\"12.1\"`, `\"12\"` and JSON numbers are refused with `422`). If the current\
     \ price differs, the order is refused with `ERROR_ORDER_PRICE_CHANGED`, which\
     \ carries both prices.\n- `type` defaults to `marketplace_domain_purchase` today.\
-    \ It will become required once more item types exist, so send it now.\n\nMarketplace\
-    \ orders are available to organizations billed in EUR. Any other organization\
-    \ is refused with `403` `ERROR_ORDER_CURRENCY_NOT_SUPPORTED` before anything is\
-    \ created, so the same request can be sent again once the organization is billed\
-    \ in EUR.\n\nCreating an order reserves its price on your organization's account:\
-    \ it is charged once the authorization code is delivered and released if the order\
-    \ is canceled or fails. If the account cannot cover it, the order is refused with\
-    \ `403` (`ERROR_BILLING_INSUFFICIENT_FUNDS`).\n\nA new order answers `202 Accepted`:\n\
-    \n```json\n{\n  \"order_id\": \"order_01h2xcejqtf2nbrexx3vqjhp41\",\n  \"status\"\
-    : \"in_progress\",\n  \"total_price\": \"12.10\",\n  \"currency\": \"EUR\",\n\
-    \  \"items\": [\n    {\n      \"item_id\": \"order_item_01h2xcejqtf2nbrexx3vqjhp42\"\
+    \ It will become required once more item types exist, so send it now.\n\nCreating\
+    \ an order reserves its price on your organization's account: it is charged once\
+    \ the authorization code is delivered and released if the order is canceled or\
+    \ fails. If the account cannot cover it, the order is refused with `403` (`ERROR_BILLING_INSUFFICIENT_FUNDS`).\n\
+    \nA new order answers `202 Accepted`:\n\n```json\n{\n  \"order_id\": \"order_01h2xcejqtf2nbrexx3vqjhp41\"\
+    ,\n  \"status\": \"in_progress\",\n  \"total_price\": \"12.10\",\n  \"currency\"\
+    : \"EUR\",\n  \"items\": [\n    {\n      \"item_id\": \"order_item_01h2xcejqtf2nbrexx3vqjhp42\"\
     ,\n      \"type\": \"marketplace_domain_purchase\",\n      \"status\": \"in_progress\"\
     ,\n      \"price\": \"12.10\",\n      \"currency\": \"EUR\",\n      \"delivery_available\"\
     : false,\n      \"marketplace_domain_purchase\": {\n        \"domain\": \"example.com\"\
@@ -57359,11 +57538,9 @@ tags:
     \nErrors follow RFC 9457 problem details; `code` identifies the error. The `ERROR_ORDER_*`\
     \ codes are published in the API spec as the `OrderErrorCodes` enum.\n\n| Status\
     \ | Code | Meaning |\n| --- | --- | --- |\n| 403 | `ERROR_ORDERS_FEATURE_DISABLED`\
-    \ | Orders are not enabled in this environment |\n| 403 | `ERROR_ORDER_CURRENCY_NOT_SUPPORTED`\
-    \ | Marketplace orders are available to organizations billed in EUR |\n| 403 |\
-    \ `ERROR_PRE_REGISTRATIONS_FEATURE_DISABLED` | Domain pre-registrations are not\
-    \ enabled in this environment |\n| 403 | `ERROR_BILLING_INSUFFICIENT_FUNDS` |\
-    \ Your organization's account cannot cover the order |\n| 404 | `ERROR_ORDER_NOT_FOUND`\
+    \ | Orders are not enabled in this environment |\n| 403 | `ERROR_PRE_REGISTRATIONS_FEATURE_DISABLED`\
+    \ | Domain pre-registrations are not enabled in this environment |\n| 403 | `ERROR_BILLING_INSUFFICIENT_FUNDS`\
+    \ | Your organization's account cannot cover the order |\n| 404 | `ERROR_ORDER_NOT_FOUND`\
     \ | No such order for your organization |\n| 404 | `ERROR_ORDER_ITEM_NOT_FOUND`\
     \ | The order has no such item |\n| 409 | `ERROR_ORDER_IDEMPOTENCY_KEY_REUSED`\
     \ | The key was already used with a different body |\n| 409 | `ERROR_ORDER_SUBJECT_IN_PROGRESS`\
