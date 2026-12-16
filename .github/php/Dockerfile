@@ -9,3 +9,11 @@ RUN apk add --no-cache unzip \
     && curl -fsSL -o /usr/local/bin/composer "https://getcomposer.org/download/${COMPOSER_VERSION}/composer.phar" \
     && echo "${COMPOSER_SHA256}  /usr/local/bin/composer" | sha256sum -c - \
     && chmod +x /usr/local/bin/composer
+
+# Builds mbstring, which PHPUnit needs, on images that do not include it.
+RUN if ! php -m | grep -qi '^mbstring$'; then \
+        apk add --no-cache oniguruma \
+        && apk add --no-cache --virtual .mbstring-build-deps $PHPIZE_DEPS oniguruma-dev \
+        && docker-php-ext-install mbstring \
+        && apk del .mbstring-build-deps; \
+    fi
