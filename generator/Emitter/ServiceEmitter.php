@@ -20,7 +20,7 @@ use OpusDNS\Generator\TypeResolver;
  */
 final class ServiceEmitter
 {
-    public const NAMESPACE = TypeResolver::NAMESPACE . '\\Service';
+    public const SERVICE_NAMESPACE = TypeResolver::ROOT_NAMESPACE . '\\Service';
 
     private const BODY_CONTENT_TYPES = ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data'];
     private const STREAM_INTERFACE = '\\Psr\\Http\\Message\\StreamInterface';
@@ -57,9 +57,9 @@ final class ServiceEmitter
     /** @param list<Operation> $operations */
     private function emitClass(string $className, string $tag, array $operations): PhpFile
     {
-        [$file, $namespace] = FileFactory::create(self::NAMESPACE);
-        $namespace->addUse(TypeResolver::NAMESPACE . '\\Client');
-        $namespace->addUse(TypeResolver::NAMESPACE . '\\Endpoint');
+        [$file, $namespace] = FileFactory::create(self::SERVICE_NAMESPACE);
+        $namespace->addUse(TypeResolver::ROOT_NAMESPACE . '\\Client');
+        $namespace->addUse(TypeResolver::ROOT_NAMESPACE . '\\Endpoint');
 
         $class = $namespace->addClass($className)->setFinal();
         $class->addComment("Operations tagged \"{$tag}\".");
@@ -67,7 +67,7 @@ final class ServiceEmitter
         $constructor->addPromotedParameter('client')
             ->setVisibility('private')
             ->setReadOnly()
-            ->setType(TypeResolver::NAMESPACE . '\\Client');
+            ->setType(TypeResolver::ROOT_NAMESPACE . '\\Client');
 
         foreach ($this->methodNames($operations) as $index => $name) {
             $this->emitMethod($class, $namespace, $name, $operations[$index]);
@@ -388,12 +388,12 @@ final class ServiceEmitter
     /** @param array<string, string> $accessors accessor name => class name */
     private function emitAccessors(array $accessors): PhpFile
     {
-        [$file, $namespace] = FileFactory::create(self::NAMESPACE);
+        [$file, $namespace] = FileFactory::create(self::SERVICE_NAMESPACE);
         $trait = $namespace->addTrait('ServiceAccessors');
         $trait->addComment('Gives Client one accessor per API tag. Used by OpusDNS\\Client\\Client.');
         foreach ($accessors as $name => $class) {
             $trait->addMethod($name)
-                ->setReturnType(self::NAMESPACE . '\\' . $class)
+                ->setReturnType(self::SERVICE_NAMESPACE . '\\' . $class)
                 ->setBody("return new {$class}(\$this);");
         }
 

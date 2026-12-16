@@ -36,7 +36,7 @@ final class EndpointEmitter
 
     public function emit(): PhpFile
     {
-        [$file, $namespace] = FileFactory::create(TypeResolver::NAMESPACE);
+        [$file, $namespace] = FileFactory::create(TypeResolver::ROOT_NAMESPACE);
         $class = $namespace->addClass('Endpoint')->setFinal();
         $class->addComment('Path templates of every API endpoint. Placeholders are filled by Client::request().');
 

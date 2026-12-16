@@ -44,11 +44,11 @@ final class ModelEmitter
     private function emitModel(string $schemaName, string $className, array $schema): PhpFile
     {
         [$file, $namespace] = FileFactory::create(TypeResolver::MODEL_NAMESPACE);
-        $namespace->addUse(TypeResolver::NAMESPACE . '\\ApiModel');
-        $namespace->addUse(TypeResolver::NAMESPACE . '\\Serializer');
+        $namespace->addUse(TypeResolver::ROOT_NAMESPACE . '\\ApiModel');
+        $namespace->addUse(TypeResolver::ROOT_NAMESPACE . '\\Serializer');
 
         $class = $namespace->addClass($className)->setFinal();
-        $class->addImplement(TypeResolver::NAMESPACE . '\\ApiModel');
+        $class->addImplement(TypeResolver::ROOT_NAMESPACE . '\\ApiModel');
         $comment = Doc::forSchema($schemaName, $className, $schema);
         if ($comment !== '') {
             $class->addComment($comment);
@@ -56,8 +56,8 @@ final class ModelEmitter
 
         $pageItem = $this->pageItem($schema);
         if ($pageItem !== null) {
-            $namespace->addUse(TypeResolver::NAMESPACE . '\\Page');
-            $class->addImplement(TypeResolver::NAMESPACE . '\\Page');
+            $namespace->addUse(TypeResolver::ROOT_NAMESPACE . '\\Page');
+            $class->addImplement(TypeResolver::ROOT_NAMESPACE . '\\Page');
             $class->addComment(($comment !== '' ? "\n" : '') . "@implements Page<{$pageItem}>");
         }
 

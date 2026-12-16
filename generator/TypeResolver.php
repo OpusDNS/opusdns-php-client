@@ -12,11 +12,11 @@ namespace OpusDNS\Generator;
  */
 final class TypeResolver
 {
-    public const NAMESPACE = 'OpusDNS\\Client';
-    public const MODEL_NAMESPACE = self::NAMESPACE . '\\Model';
-    public const ENUM_NAMESPACE = self::NAMESPACE . '\\Enum';
-    public const UNION_CLASS = self::NAMESPACE . '\\Union';
-    public const SERIALIZER_CLASS = self::NAMESPACE . '\\Serializer';
+    public const ROOT_NAMESPACE = 'OpusDNS\\Client';
+    public const MODEL_NAMESPACE = self::ROOT_NAMESPACE . '\\Model';
+    public const ENUM_NAMESPACE = self::ROOT_NAMESPACE . '\\Enum';
+    public const UNION_CLASS = self::ROOT_NAMESPACE . '\\Union';
+    public const SERIALIZER_CLASS = self::ROOT_NAMESPACE . '\\Serializer';
 
     /** @var array<string, string> */
     private array $classNames = [];
