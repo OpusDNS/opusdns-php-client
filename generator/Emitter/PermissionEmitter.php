@@ -29,7 +29,7 @@ final class PermissionEmitter
         }
         ksort($required);
 
-        [$file, $namespace] = FileFactory::create(TypeResolver::NAMESPACE);
+        [$file, $namespace] = FileFactory::create(TypeResolver::ROOT_NAMESPACE);
         $class = $namespace->addClass('Permission')->setFinal();
         $class->addComment('Permissions the API requires per endpoint and HTTP method, from the x-required-permissions extension.');
         $class->addConstant('REQUIRED', $required)

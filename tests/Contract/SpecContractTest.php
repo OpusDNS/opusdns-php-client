@@ -43,7 +43,7 @@ final class SpecContractTest extends TestCase
         $failures = [];
         $checked = 0;
         foreach ($groups as $tag => $operations) {
-            $class = TypeResolver::NAMESPACE . '\\Service\\' . Naming::serviceClassName($tag);
+            $class = TypeResolver::ROOT_NAMESPACE . '\\Service\\' . Naming::serviceClassName($tag);
             if (!class_exists($class)) {
                 $failures[] = "Service {$class} for tag '{$tag}' is missing";
                 continue;
@@ -74,7 +74,7 @@ final class SpecContractTest extends TestCase
         $methods = 0;
         $services = 0;
         foreach (glob(__DIR__ . '/../../src/Service/*Service.php') ?: [] as $file) {
-            $class = TypeResolver::NAMESPACE . '\\Service\\' . basename($file, '.php');
+            $class = TypeResolver::ROOT_NAMESPACE . '\\Service\\' . basename($file, '.php');
             $services++;
             foreach ((new \ReflectionClass($class))->getMethods(\ReflectionMethod::IS_PUBLIC) as $method) {
                 if (!$method->isConstructor()) {
