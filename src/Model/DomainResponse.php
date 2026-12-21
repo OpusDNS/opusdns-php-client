@@ -47,7 +47,7 @@ final class DomainResponse implements ApiModel
      * @param bool $isPremium Whether the registry labelled this domain premium when we registered or transferred it
      *     in. Set then and not changed afterwards; a premium domain renews at the price the registry quotes at
      *     renewal time.
-     * @param list<Nameserver>|null $nameservers The nameservers of the domain
+     * @param list<Nameserver>|null $nameservers The nameservers of the domain in the order they were set.
      * @param \DateTimeImmutable|null $nextActionOn When the action in `next_action_type` is due. Null when
      *     `next_action_type` is null. Can lie in the past while the action is still being retried.
      * @param NextActionType|string|null $nextActionType What OpusDNS does to the domain next on its own: `renew`

@@ -13,6 +13,7 @@ use OpusDNS\Client\Client;
 use OpusDNS\Client\Endpoint;
 use OpusDNS\Client\Enum\AccountTypeFilterMode;
 use OpusDNS\Client\Enum\ConnectedAccountType;
+use OpusDNS\Client\Enum\DomainContactType;
 use OpusDNS\Client\Enum\DomainIncludeField;
 use OpusDNS\Client\Enum\DomainListIncludeField;
 use OpusDNS\Client\Enum\DomainSortField;
@@ -107,6 +108,12 @@ final class DomainService
      *     so `ns1.` matches `ns1.example.com` but not `ns10.example.com`. Unlike the other filters this one reads
      *     the nameservers of every domain in scope, so expect a slower response, the more so the larger the
      *     portfolio.
+     * @param list<string>|null $contactId Filter domains that use this contact in any role. Can be specified
+     *     multiple times (union of all provided values); combined with `contact_type`, the contact must hold one of
+     *     those roles.
+     * @param list<DomainContactType|string>|null $contactType Narrow `contact_id` to the domains where the contact
+     *     holds one of these roles. Can be specified multiple times (union of all provided values). Requires
+     *     `contact_id`.
      * @param bool|null $transferLock Filter by transfer lock status
      * @param bool|null $readOnly Filter by read-only status
      * @param bool|null $isPremium Filter by premium domain status
@@ -174,6 +181,8 @@ final class DomainService
         ?array $tld = null,
         ?string $sld = null,
         ?string $nameserver = null,
+        ?array $contactId = null,
+        ?array $contactType = null,
         ?bool $transferLock = null,
         ?bool $readOnly = null,
         ?bool $isPremium = null,
@@ -202,7 +211,7 @@ final class DomainService
         $response = $this->client->request(
             'GET',
             Endpoint::DOMAINS,
-            query: ['page' => $page, 'page_size' => $pageSize, 'sort_by' => $sortBy, 'sort_order' => $sortOrder, 'status_tags' => $statusTags, 'status_tag_mode' => $statusTagMode, 'tag_ids' => $tagIds, 'tag_mode' => $tagMode, 'has_tags' => $hasTags, 'name' => $name, 'search' => $search, 'tld' => $tld, 'sld' => $sld, 'nameserver' => $nameserver, 'transfer_lock' => $transferLock, 'read_only' => $readOnly, 'is_premium' => $isPremium, 'created_after' => $createdAfter, 'created_before' => $createdBefore, 'updated_after' => $updatedAfter, 'updated_before' => $updatedBefore, 'expires_after' => $expiresAfter, 'expires_before' => $expiresBefore, 'expires_in_30_days' => $expiresIn30Days, 'expires_in_60_days' => $expiresIn60Days, 'expires_in_90_days' => $expiresIn90Days, 'registered_after' => $registeredAfter, 'registered_before' => $registeredBefore, 'transferred_after' => $transferredAfter, 'transferred_before' => $transferredBefore, 'registry_statuses' => $registryStatuses, 'registrar_credential_id' => $registrarCredentialId, 'registrar' => $registrar, 'account_type' => $accountType, 'account_type_mode' => $accountTypeMode, 'include' => $include, 'custom_field' => $customField],
+            query: ['page' => $page, 'page_size' => $pageSize, 'sort_by' => $sortBy, 'sort_order' => $sortOrder, 'status_tags' => $statusTags, 'status_tag_mode' => $statusTagMode, 'tag_ids' => $tagIds, 'tag_mode' => $tagMode, 'has_tags' => $hasTags, 'name' => $name, 'search' => $search, 'tld' => $tld, 'sld' => $sld, 'nameserver' => $nameserver, 'contact_id' => $contactId, 'contact_type' => $contactType, 'transfer_lock' => $transferLock, 'read_only' => $readOnly, 'is_premium' => $isPremium, 'created_after' => $createdAfter, 'created_before' => $createdBefore, 'updated_after' => $updatedAfter, 'updated_before' => $updatedBefore, 'expires_after' => $expiresAfter, 'expires_before' => $expiresBefore, 'expires_in_30_days' => $expiresIn30Days, 'expires_in_60_days' => $expiresIn60Days, 'expires_in_90_days' => $expiresIn90Days, 'registered_after' => $registeredAfter, 'registered_before' => $registeredBefore, 'transferred_after' => $transferredAfter, 'transferred_before' => $transferredBefore, 'registry_statuses' => $registryStatuses, 'registrar_credential_id' => $registrarCredentialId, 'registrar' => $registrar, 'account_type' => $accountType, 'account_type_mode' => $accountTypeMode, 'include' => $include, 'custom_field' => $customField],
             headers: ['X-Datetime-Format' => $xDatetimeFormat],
         );
 
@@ -220,7 +229,9 @@ final class DomainService
      * registered. - **Trademark claims (TMCH)** - when the TLD is in its claims phase and the domain
      * matches a trademark in the Trademark Clearinghouse, a `claims_notice_acceptance_hash` must be
      * supplied to acknowledge the corresponding claims notice. See the [Trademarked
-     * domains](/products/domains/trademarked-domains) guide for the full workflow.
+     * domains](/products/domains/trademarked-domains) guide for the full workflow. - **DNS zone** - with
+     * `create_zone` set to `true` the caller needs `dns:manage` as well as `domains:manage`. Without it
+     * the request is refused with 403 and nothing is registered.
      *
      * Required permissions: domains:manage
      *
@@ -830,7 +841,9 @@ final class DomainService
      * Transfer a domain
      *
      * Start the transfer process for a domain <br> The domain will be in state `pending_transfer` until
-     * the transfer is completed. This process can take up to 5 days, until the transfer is approved
+     * the transfer is completed. This process can take up to 5 days, until the transfer is approved <br>
+     * With `create_zone` set to `true` the caller needs `dns:manage` as well as `domains:manage`. Without
+     * it the request is refused with 403 and no transfer is started.
      *
      * Required permissions: domains:manage
      *
@@ -892,11 +905,15 @@ final class DomainService
      * status will set the `transfer_lock` property. <br> `transfer_lock` is read-only and cannot be set
      * here: send it in the request body and it is ignored, leaving the lock unchanged. Use
      * `status_changes` to release a lock before a transfer out, for example `{"status_changes": {"remove":
-     * ["clientTransferProhibited"]}}`. <br> A `read_only` domain held at another registrar is refused with
-     * 403. Otherwise only its transfer lock or its nameservers can be changed, one of the two per request;
-     * any other field, glue records (`ip_addresses`), or both in one request are refused with 422 before
-     * anything is sent to that registrar. If the registrar has not finished the change when it answers,
-     * the response is 202 and the outcome is reported as a domain event.
+     * ["clientTransferProhibited"]}}`. <br> A domain that has been deleted and not yet purged is refused
+     * with 409 until it is restored. <br> A `read_only` domain held at another registrar is refused with
+     * 403. Otherwise only its transfer lock, its nameservers or, where OpusDNS keeps its contacts, its
+     * admin, tech or billing contact can be changed, one of the three per request. `contacts` is the
+     * domain's complete set, and a role can only be re-pointed to a contact synced from the same registrar
+     * account. Any other field, glue records (`ip_addresses`), a registrant change, a removed role, or two
+     * of the three in one request are refused with 422 before anything is sent to that registrar. If the
+     * registrar has not finished the change when it answers, the response is 202 with no body and a
+     * `Location` to follow.
      *
      * Required permissions: domains:manage
      *
@@ -909,7 +926,7 @@ final class DomainService
         string $domainReference,
         DomainUpdate|array $body,
         ?string $xDatetimeFormat = null,
-    ): DomainResponse {
+    ): ?DomainResponse {
         $response = $this->client->request(
             'PATCH',
             Endpoint::DOMAINS_BY_DOMAIN_REFERENCE,
@@ -918,7 +935,7 @@ final class DomainService
             headers: ['X-Datetime-Format' => $xDatetimeFormat],
         );
 
-        return $this->client->hydrate($response, static fn (array $data): DomainResponse => DomainResponse::fromArray($data));
+        return $this->client->hydrate($response, static fn (array $data): DomainResponse => DomainResponse::fromArray($data), optional: true);
     }
 
     /**

@@ -52,7 +52,8 @@ final class DomainTransferIn implements ApiModel
      *     and fetches the code.
      * @param array<string, list<ContactHandle>>|null $contacts The contacts of the domain. Optional for transfers
      *     when all supported contact roles have a minimum of 0 in the TLD specification.
-     * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure
+     * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure. `true` needs
+     *     `dns:manage`.
      * @param list<CustomFieldInitialValue>|null $customFields Custom-field values, each validated for its field's
      *     type; a field left out takes its default, and one sent with a null value stays empty. The request is
      *     refused, naming the keys, when a required field would end up without a value.

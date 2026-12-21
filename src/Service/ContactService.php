@@ -341,7 +341,7 @@ final class ContactService
      *
      * Required permissions: contacts:read
      *
-     * @param list<ContactIncludeField|string>|null $include
+     * @param list<string>|null $include
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
      *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
      *     serialized as RFC 3339 with a `Z` suffix.
