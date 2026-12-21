@@ -52,7 +52,8 @@ final class DomainCreatePayloadData implements ApiModel
      * @param string|null $authCode The auth code used for the domain
      * @param string|null $claimsNoticeAcceptanceHash During the claims phase domain names that match a trademark
      *     registered in the Trademark Clearinghouse require an acceptance by the registrant.
-     * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure
+     * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure. `true` needs
+     *     `dns:manage`.
      * @param list<CustomFieldInitialValue>|null $customFields Custom-field values, each validated for its field's
      *     type; a field left out takes its default, and one sent with a null value stays empty. The request is
      *     refused, naming the keys, when a required field would end up without a value.

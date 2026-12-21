@@ -71,7 +71,7 @@ final class Endpoint
     /** GET, POST */
     public const CONNECT_REGISTRARS = '/v1/connect/registrars';
 
-    /** GET, PUT, DELETE */
+    /** GET, PUT, PATCH, DELETE */
     public const CONNECT_REGISTRARS_BY_REGISTRAR_CREDENTIAL_ID = '/v1/connect/registrars/{registrar_credential_id}';
 
     /** GET, POST, DELETE */
