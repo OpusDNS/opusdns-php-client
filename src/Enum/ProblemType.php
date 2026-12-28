@@ -129,6 +129,7 @@ enum ProblemType: string
     case DOMAIN_ATTRIBUTE_NOT_FOUND = 'domain-attribute-not-found';
     case DOMAIN_AUTH_CODE_NOT_SUPPORTED = 'domain-auth-code-not-supported';
     case DOMAIN_AUTH_CODE_UNAVAILABLE = 'domain-auth-code-unavailable';
+    case DOMAIN_AUTH_INFO2_NOT_APPLICABLE = 'domain-auth-info2-not-applicable';
     case DOMAIN_CLEANUP_NOT_ALLOWED = 'domain-cleanup-not-allowed';
     case DOMAIN_CONNECTED_RELEASE_REFUSED = 'domain-connected-release-refused';
     case DOMAIN_CONTACT_NOT_FOUND = 'domain-contact-not-found';
@@ -139,6 +140,7 @@ enum ProblemType: string
     case DOMAIN_DELETE = 'domain-delete';
     case DOMAIN_DELETE_PROHIBITED = 'domain-delete-prohibited';
     case DOMAIN_DELETE_RECOVERY_NOT_SUPPORTED = 'domain-delete-recovery-not-supported';
+    case DOMAIN_DELETED = 'domain-deleted';
     case DOMAIN_DISPUTE_LOCK_CONFLICT = 'domain-dispute-lock-conflict';
     case DOMAIN_DISPUTE_LOCK_UNSUPPORTED = 'domain-dispute-lock-unsupported';
     case DOMAIN_DNSSEC_CONFIGURATION = 'domain-dnssec-configuration';
@@ -320,6 +322,7 @@ enum ProblemType: string
     case MARKETPLACE_LISTING_SOLD = 'marketplace-listing-sold';
     case MARKETPLACE_LISTINGS_FEATURE_DISABLED = 'marketplace-listings-feature-disabled';
     case MARKETPLACE_PRICE_TOO_LOW = 'marketplace-price-too-low';
+    case MARKETPLACE_SALE_NOT_FOUND = 'marketplace-sale-not-found';
     case MARKETPLACE_SELLER_CONSOLIDATED = 'marketplace-seller-consolidated';
     case MARKETPLACE_SELLER_CURRENCY_UNKNOWN = 'marketplace-seller-currency-unknown';
     case MARKETPLACE_SERVICE_UNAVAILABLE = 'marketplace-service-unavailable';
@@ -330,6 +333,7 @@ enum ProblemType: string
     case NOR_ID_DECLARATION_NOT_FOUND = 'nor-id-declaration-not-found';
     case NOR_ID_DECLARATION_STATE = 'nor-id-declaration-state';
     case NOT_A_SUB_ORGANIZATION = 'not-a-sub-organization';
+    case NOTIFICATION_DISPATCHER_UNAVAILABLE = 'notification-dispatcher-unavailable';
     case OBJECT_CUSTOM_FIELD_PRUNE = 'object-custom-field-prune';
     case OBJECT_LOG_QUERY_REJECTED = 'object-log-query-rejected';
     case OBJECT_LOG_UNAVAILABLE = 'object-log-unavailable';
@@ -416,6 +420,8 @@ enum ProblemType: string
     case PROXY_COMMUNICATION = 'proxy-communication';
     case PROXY_FAILURE = 'proxy-failure';
     case PROXY_REQUEST = 'proxy-request';
+    case PUSH_SUBSCRIPTION_IMPERSONATED = 'push-subscription-impersonated';
+    case PUSH_SUBSCRIPTION_INVALID = 'push-subscription-invalid';
     case QUOTE = 'quote';
     case QUOTE_ACCEPTANCE_FAILED = 'quote-acceptance-failed';
     case QUOTE_ALREADY_ACCEPTED = 'quote-already-accepted';
