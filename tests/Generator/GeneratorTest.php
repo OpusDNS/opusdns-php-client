@@ -55,7 +55,7 @@ final class GeneratorTest extends TestCase
     {
         self::assertSame('2026-01-01-000000', self::$report['spec_version']);
         self::assertSame(2, self::$report['enums']);
-        self::assertSame(8, self::$report['models']);
+        self::assertSame(9, self::$report['models']);
         self::assertSame(1, self::$report['services']);
         self::assertSame(5, self::$report['operations']);
     }
@@ -171,6 +171,33 @@ final class GeneratorTest extends TestCase
         ], $pet->toArray());
         self::assertInstanceOf(\JsonSerializable::class, $pet);
         self::assertSame(json_encode($pet->toArray()), json_encode($pet));
+    }
+
+    public function testRequiredPropertiesAreSentWhenNullAndOptionalOnesAreOmitted(): void
+    {
+        $class = 'OpusDNS\\Client\\Model\\FixturePetNote';
+        self::assertStringContainsString(
+            "return Serializer::object(\n"
+            . "            required: [\n"
+            . "                'value' => \$this->value,\n"
+            . "                'author' => \$this->author,\n"
+            . "            ],\n"
+            . "            optional: [\n"
+            . "                'key' => \$this->key,\n"
+            . "            ],\n"
+            . "        );",
+            self::source('Model/FixturePetNote.php'),
+        );
+
+        $cleared = new $class(value: null, key: 'colour');
+        self::assertSame('{"value":null,"author":null,"key":"colour"}', json_encode($cleared, JSON_THROW_ON_ERROR));
+        self::assertSame($cleared->toArray(), $class::fromArray($cleared->toArray())->toArray());
+
+        $filled = new $class(value: 'brown', author: 'Ada');
+        self::assertSame(['value' => 'brown', 'author' => 'Ada'], $filled->toArray());
+
+        $owner = 'OpusDNS\\Client\\Model\\FixtureOwner';
+        self::assertSame(['name' => 'Ada'], (new $owner(name: 'Ada', email: null))->toArray());
     }
 
     public function testPageModelsImplementPage(): void

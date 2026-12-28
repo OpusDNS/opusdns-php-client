@@ -53,13 +53,17 @@ final class DomainRegistrantChangeRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'registrant' => $this->registrant,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'fields' => $this->fields === null ? null : ($this->fields === [] ? new \stdClass() : $this->fields),
-            'transfer_lock_opt_out' => $this->transferLockOptOut,
-        ]);
+        return Serializer::object(
+            required: [
+                'registrant' => $this->registrant,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'fields' => $this->fields === null ? null : ($this->fields === [] ? new \stdClass() : $this->fields),
+                'transfer_lock_opt_out' => $this->transferLockOptOut,
+            ],
+        );
     }
 
     /**

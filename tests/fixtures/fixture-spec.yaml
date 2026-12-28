@@ -163,6 +163,16 @@ components:
       properties:
         name: {type: string}
         status: {$ref: '#/components/schemas/FixturePetStatus', default: available}
+    FixturePetNote:
+      type: object
+      required: [value, author]
+      properties:
+        value: {$ref: '#/components/schemas/FixtureJsonValue'}
+        author:
+          anyOf: [{type: string}, {type: 'null'}]
+        key:
+          anyOf: [{type: string}, {type: 'null'}]
+    FixtureJsonValue: {}
     PaginationMetadata:
       type: object
       required: [current_page, has_next_page, has_previous_page, page_size, total_items, total_pages]

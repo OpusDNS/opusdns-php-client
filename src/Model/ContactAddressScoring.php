@@ -51,12 +51,16 @@ final class ContactAddressScoring implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'status' => $this->status,
-            'advice' => $this->advice,
-            'completed_at' => $this->completedAt,
-            'score' => $this->score,
-        ]);
+        return Serializer::object(
+            required: [
+                'status' => $this->status,
+            ],
+            optional: [
+                'advice' => $this->advice,
+                'completed_at' => $this->completedAt,
+                'score' => $this->score,
+            ],
+        );
     }
 
     /**

@@ -96,18 +96,22 @@ final class DomainTransferBulkInstance implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'auth_code' => $this->authCode,
-            'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'create_zone' => $this->createZone,
-            'custom_fields' => $this->customFields,
-            'expected_price' => $this->expectedPrice,
-            'nameservers' => $this->nameservers,
-            'period' => $this->period,
-            'renewal_mode' => $this->renewalMode,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'auth_code' => $this->authCode,
+                'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'create_zone' => $this->createZone,
+                'custom_fields' => $this->customFields,
+                'expected_price' => $this->expectedPrice,
+                'nameservers' => $this->nameservers,
+                'period' => $this->period,
+                'renewal_mode' => $this->renewalMode,
+            ],
+        );
     }
 
     /**

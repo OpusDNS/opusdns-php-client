@@ -57,15 +57,19 @@ final class DnsZoneDTO implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'created_on' => $this->createdOn,
-            'dns_zone_id' => $this->dnsZoneId,
-            'dnssec_status' => $this->dnssecStatus,
-            'rrsets' => $this->rrsets,
-            'updated_on' => $this->updatedOn,
-            'vanity_nameserver_set_id' => $this->vanityNameserverSetId,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+            ],
+            optional: [
+                'created_on' => $this->createdOn,
+                'dns_zone_id' => $this->dnsZoneId,
+                'dnssec_status' => $this->dnssecStatus,
+                'rrsets' => $this->rrsets,
+                'updated_on' => $this->updatedOn,
+                'vanity_nameserver_set_id' => $this->vanityNameserverSetId,
+            ],
+        );
     }
 
     /**

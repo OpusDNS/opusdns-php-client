@@ -91,17 +91,21 @@ final class DomainUpdatePayloadData implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain_id' => $this->domainId,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'auth_code' => $this->authCode,
-            'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'custom_fields' => $this->customFields,
-            'nameservers' => $this->nameservers,
-            'renewal_mode' => $this->renewalMode,
-            'status_changes' => $this->statusChanges,
-            'statuses' => $this->statuses,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain_id' => $this->domainId,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'auth_code' => $this->authCode,
+                'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'custom_fields' => $this->customFields,
+                'nameservers' => $this->nameservers,
+                'renewal_mode' => $this->renewalMode,
+                'status_changes' => $this->statusChanges,
+                'statuses' => $this->statuses,
+            ],
+        );
     }
 
     /**

@@ -89,16 +89,20 @@ final class DomainCreateBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contacts' => ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'period' => $this->period,
-            'renewal_mode' => $this->renewalMode,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'auth_code' => $this->authCode,
-            'create_zone' => $this->createZone,
-            'custom_fields' => $this->customFields,
-            'nameservers' => $this->nameservers,
-        ]);
+        return Serializer::object(
+            required: [
+                'contacts' => ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'period' => $this->period,
+                'renewal_mode' => $this->renewalMode,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'auth_code' => $this->authCode,
+                'create_zone' => $this->createZone,
+                'custom_fields' => $this->customFields,
+                'nameservers' => $this->nameservers,
+            ],
+        );
     }
 
     /**

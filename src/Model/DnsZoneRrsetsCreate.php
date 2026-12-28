@@ -41,9 +41,12 @@ final class DnsZoneRrsetsCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'rrsets' => $this->rrsets,
-        ]);
+        return Serializer::object(
+            required: [
+                'rrsets' => $this->rrsets,
+            ],
+            optional: [],
+        );
     }
 
     /**

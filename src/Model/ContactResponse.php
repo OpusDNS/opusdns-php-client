@@ -109,30 +109,34 @@ final class ContactResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'completeness' => $this->completeness,
-            'disclose' => $this->disclose,
-            'incomplete_fields' => $this->incompleteFields,
-            'address_scoring' => $this->addressScoring,
-            'attribute_sets' => $this->attributeSets,
-            'city' => $this->city,
-            'contact_id' => $this->contactId,
-            'country' => $this->country,
-            'created_on' => $this->createdOn,
-            'email' => $this->email,
-            'fax' => $this->fax,
-            'first_name' => $this->firstName,
-            'last_name' => $this->lastName,
-            'org' => $this->org,
-            'organization_id' => $this->organizationId,
-            'phone' => $this->phone,
-            'postal_code' => $this->postalCode,
-            'state' => $this->state,
-            'status_tags' => $this->statusTags,
-            'street' => $this->street,
-            'tags' => $this->tags,
-            'title' => $this->title,
-        ]);
+        return Serializer::object(
+            required: [
+                'completeness' => $this->completeness,
+                'disclose' => $this->disclose,
+                'incomplete_fields' => $this->incompleteFields,
+                'city' => $this->city,
+                'country' => $this->country,
+                'email' => $this->email,
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'phone' => $this->phone,
+                'postal_code' => $this->postalCode,
+                'street' => $this->street,
+            ],
+            optional: [
+                'address_scoring' => $this->addressScoring,
+                'attribute_sets' => $this->attributeSets,
+                'contact_id' => $this->contactId,
+                'created_on' => $this->createdOn,
+                'fax' => $this->fax,
+                'org' => $this->org,
+                'organization_id' => $this->organizationId,
+                'state' => $this->state,
+                'status_tags' => $this->statusTags,
+                'tags' => $this->tags,
+                'title' => $this->title,
+            ],
+        );
     }
 
     /**

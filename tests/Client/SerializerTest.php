@@ -33,6 +33,26 @@ final class SerializerTest extends TestCase
         ]));
     }
 
+    public function testObjectKeepsRequiredPropertiesAndOmitsOptionalOnesThatAreNull(): void
+    {
+        self::assertSame(
+            ['value' => null, 'status' => 'enabled', 'key' => 'colour'],
+            Serializer::object(
+                required: ['value' => null, 'status' => DnssecStatus::ENABLED],
+                optional: ['custom_field_id' => null, 'key' => 'colour'],
+            ),
+        );
+        self::assertSame([], Serializer::object(required: [], optional: ['key' => null]));
+    }
+
+    public function testMultipartOmitsNullFields(): void
+    {
+        [$body] = Serializer::multipart(['note' => null, 'name' => 'x']);
+
+        self::assertStringNotContainsString('name="note"', $body);
+        self::assertStringContainsString('name="name"', $body);
+    }
+
     public function testNormalizeRejectsUnknownObjects(): void
     {
         $this->expectException(\InvalidArgumentException::class);

@@ -93,24 +93,27 @@ final class ContactVerificationCaseResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'claims' => $this->claims,
-            'contact_id' => $this->contactId,
-            'deadlines' => $this->deadlines,
-            'domain_id' => $this->domainId,
-            'domain_name' => $this->domainName,
-            'opened_on' => $this->openedOn,
-            'reminders_sent' => $this->remindersSent,
-            'source' => $this->source,
-            'status' => $this->status,
-            'trigger' => $this->trigger,
-            'verification_id' => $this->verificationId,
-            'close_reason' => $this->closeReason,
-            'closed_on' => $this->closedOn,
-            'last_reminder_sent_on' => $this->lastReminderSentOn,
-            'resolution' => $this->resolution,
-            'verification_url' => $this->verificationUrl,
-        ]);
+        return Serializer::object(
+            required: [
+                'claims' => $this->claims,
+                'contact_id' => $this->contactId,
+                'deadlines' => $this->deadlines,
+                'domain_id' => $this->domainId,
+                'domain_name' => $this->domainName,
+                'opened_on' => $this->openedOn,
+                'reminders_sent' => $this->remindersSent,
+                'source' => $this->source,
+                'status' => $this->status,
+                'trigger' => $this->trigger,
+                'verification_id' => $this->verificationId,
+                'close_reason' => $this->closeReason,
+                'closed_on' => $this->closedOn,
+                'last_reminder_sent_on' => $this->lastReminderSentOn,
+                'resolution' => $this->resolution,
+                'verification_url' => $this->verificationUrl,
+            ],
+            optional: [],
+        );
     }
 
     /**

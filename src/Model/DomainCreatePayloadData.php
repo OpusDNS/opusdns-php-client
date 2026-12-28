@@ -100,19 +100,23 @@ final class DomainCreatePayloadData implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contacts' => ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'name' => $this->name,
-            'period' => $this->period,
-            'renewal_mode' => $this->renewalMode,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'auth_code' => $this->authCode,
-            'claims_notice_acceptance_hash' => $this->claimsNoticeAcceptanceHash,
-            'create_zone' => $this->createZone,
-            'custom_fields' => $this->customFields,
-            'expected_price' => $this->expectedPrice,
-            'nameservers' => $this->nameservers,
-        ]);
+        return Serializer::object(
+            required: [
+                'contacts' => ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'name' => $this->name,
+                'period' => $this->period,
+                'renewal_mode' => $this->renewalMode,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'auth_code' => $this->authCode,
+                'claims_notice_acceptance_hash' => $this->claimsNoticeAcceptanceHash,
+                'create_zone' => $this->createZone,
+                'custom_fields' => $this->customFields,
+                'expected_price' => $this->expectedPrice,
+                'nameservers' => $this->nameservers,
+            ],
+        );
     }
 
     /**
