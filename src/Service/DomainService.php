@@ -16,6 +16,7 @@ use OpusDNS\Client\Enum\ConnectedAccountType;
 use OpusDNS\Client\Enum\DomainContactType;
 use OpusDNS\Client\Enum\DomainIncludeField;
 use OpusDNS\Client\Enum\DomainListIncludeField;
+use OpusDNS\Client\Enum\DomainMarketplaceListingStatus;
 use OpusDNS\Client\Enum\DomainSortField;
 use OpusDNS\Client\Enum\DomainStatisticsBreakdown;
 use OpusDNS\Client\Enum\Registrar;
@@ -40,6 +41,9 @@ use OpusDNS\Client\Model\DomainCheckResponse;
 use OpusDNS\Client\Model\DomainCreate;
 use OpusDNS\Client\Model\DomainDnssecDataCreate;
 use OpusDNS\Client\Model\DomainDnssecDataResponse;
+use OpusDNS\Client\Model\DomainRegistrantChangeConfirmation;
+use OpusDNS\Client\Model\DomainRegistrantChangeRequest;
+use OpusDNS\Client\Model\DomainRegistrantChangeResponse;
 use OpusDNS\Client\Model\DomainRenewRequest;
 use OpusDNS\Client\Model\DomainRenewResponse;
 use OpusDNS\Client\Model\DomainResponse;
@@ -59,6 +63,7 @@ use OpusDNS\Client\Model\NorIdDeclarationResponse;
 use OpusDNS\Client\Model\NorIdResellerDeclarationRequest;
 use OpusDNS\Client\Model\OutboundTransferRequest;
 use OpusDNS\Client\Model\OutboundTransferResponse;
+use OpusDNS\Client\Model\PaginationDomainRegistrantChangeResponse;
 use OpusDNS\Client\Model\PaginationDomainResponse;
 use OpusDNS\Client\Model\PaginationDomainVerificationResponse;
 
@@ -132,6 +137,10 @@ final class DomainService
      * @param \DateTimeImmutable|null $transferredBefore Filter domains transferred in before this date
      * @param list<string>|null $registryStatuses Filter domains by registry status. Can be specified multiple times
      *     (union of all provided values).
+     * @param list<DomainMarketplaceListingStatus|string>|null $marketplaceListingStatus Filter domains by the status of their
+     *     marketplace listing. Can be specified multiple times (union of all provided values). `sold` matches while
+     *     the sale is in progress. Matches exactly the domains whose `marketplace_listings` field
+     *     (`include=marketplace_listings`) holds a listing with one of these statuses.
      * @param list<string>|null $registrarCredentialId Filter domains held at an external registrar by the connected
      *     registrar credential they were synced from. Can be specified multiple times (union of all provided
      *     values); combined with `registrar`, both must match. Matches exactly the domains whose `connected_account`
@@ -155,7 +164,8 @@ final class DomainService
      *     `connected_account` field for domains held at an external registrar or on the organization's own registry
      *     accreditation (AMS). `custom_fields` populates the `custom_fields` field with every custom field the
      *     domain's owner sees and the domain's value for each; filtering by `custom_field` alone does not populate
-     *     it.
+     *     it. `marketplace_listings` populates the `marketplace_listings` field with the domain's marketplace
+     *     listings; filtering by `marketplace_listing_status` alone does not populate it.
      * @param list<string>|null $customField Filter by custom field value, as `<custom_field_id or key>:<text>`,
      *     split at the first `:` so the text may contain more. A `string` or `text` field's value must contain the
      *     text, a `select` field's value must equal it; surrounding spaces, case and accents are ignored and `%` and
@@ -200,6 +210,7 @@ final class DomainService
         ?\DateTimeImmutable $transferredAfter = null,
         ?\DateTimeImmutable $transferredBefore = null,
         ?array $registryStatuses = null,
+        ?array $marketplaceListingStatus = null,
         ?array $registrarCredentialId = null,
         ?array $registrar = null,
         ?array $accountType = null,
@@ -211,7 +222,7 @@ final class DomainService
         $response = $this->client->request(
             'GET',
             Endpoint::DOMAINS,
-            query: ['page' => $page, 'page_size' => $pageSize, 'sort_by' => $sortBy, 'sort_order' => $sortOrder, 'status_tags' => $statusTags, 'status_tag_mode' => $statusTagMode, 'tag_ids' => $tagIds, 'tag_mode' => $tagMode, 'has_tags' => $hasTags, 'name' => $name, 'search' => $search, 'tld' => $tld, 'sld' => $sld, 'nameserver' => $nameserver, 'contact_id' => $contactId, 'contact_type' => $contactType, 'transfer_lock' => $transferLock, 'read_only' => $readOnly, 'is_premium' => $isPremium, 'created_after' => $createdAfter, 'created_before' => $createdBefore, 'updated_after' => $updatedAfter, 'updated_before' => $updatedBefore, 'expires_after' => $expiresAfter, 'expires_before' => $expiresBefore, 'expires_in_30_days' => $expiresIn30Days, 'expires_in_60_days' => $expiresIn60Days, 'expires_in_90_days' => $expiresIn90Days, 'registered_after' => $registeredAfter, 'registered_before' => $registeredBefore, 'transferred_after' => $transferredAfter, 'transferred_before' => $transferredBefore, 'registry_statuses' => $registryStatuses, 'registrar_credential_id' => $registrarCredentialId, 'registrar' => $registrar, 'account_type' => $accountType, 'account_type_mode' => $accountTypeMode, 'include' => $include, 'custom_field' => $customField],
+            query: ['page' => $page, 'page_size' => $pageSize, 'sort_by' => $sortBy, 'sort_order' => $sortOrder, 'status_tags' => $statusTags, 'status_tag_mode' => $statusTagMode, 'tag_ids' => $tagIds, 'tag_mode' => $tagMode, 'has_tags' => $hasTags, 'name' => $name, 'search' => $search, 'tld' => $tld, 'sld' => $sld, 'nameserver' => $nameserver, 'contact_id' => $contactId, 'contact_type' => $contactType, 'transfer_lock' => $transferLock, 'read_only' => $readOnly, 'is_premium' => $isPremium, 'created_after' => $createdAfter, 'created_before' => $createdBefore, 'updated_after' => $updatedAfter, 'updated_before' => $updatedBefore, 'expires_after' => $expiresAfter, 'expires_before' => $expiresBefore, 'expires_in_30_days' => $expiresIn30Days, 'expires_in_60_days' => $expiresIn60Days, 'expires_in_90_days' => $expiresIn90Days, 'registered_after' => $registeredAfter, 'registered_before' => $registeredBefore, 'transferred_after' => $transferredAfter, 'transferred_before' => $transferredBefore, 'registry_statuses' => $registryStatuses, 'marketplace_listing_status' => $marketplaceListingStatus, 'registrar_credential_id' => $registrarCredentialId, 'registrar' => $registrar, 'account_type' => $accountType, 'account_type_mode' => $accountTypeMode, 'include' => $include, 'custom_field' => $customField],
             headers: ['X-Datetime-Format' => $xDatetimeFormat],
         );
 
@@ -532,7 +543,12 @@ final class DomainService
     }
 
     /**
-     * Create an AuthInfo2 for a DENIC domain
+     * Request an AuthInfo2 for a .de domain held at another provider
+     *
+     * DENIC generates a transfer code (AuthInfo2) and sends it by letter to the domain holder. The holder
+     * passes it on so the domain can be transferred in with `POST /v1/domains/transfer`. Use it when the
+     * current provider does not issue an auth code. The code is valid for 30 days, and a domain holds at
+     * most one.
      *
      * Required permissions: domains:manage
      *
@@ -540,12 +556,12 @@ final class DomainService
      *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
      *     serialized as RFC 3339 with a `Z` suffix.
      */
-    public function createAuthinfo2(string $domainReference, ?string $xDatetimeFormat = null): DomainAuthinfo2Response
+    public function createAuthinfo2(string $domainName, ?string $xDatetimeFormat = null): DomainAuthinfo2Response
     {
         $response = $this->client->request(
             'POST',
-            Endpoint::DOMAINS_TLD_SPECIFIC_DE_BY_DOMAIN_REFERENCE_AUTHINFO2,
-            path: ['domain_reference' => $domainReference],
+            Endpoint::DOMAINS_TLD_SPECIFIC_DE_BY_DOMAIN_NAME_AUTHINFO2,
+            path: ['domain_name' => $domainName],
             headers: ['X-Datetime-Format' => $xDatetimeFormat],
         );
 
@@ -877,6 +893,7 @@ final class DomainService
      *     registrar or on the organization's own registry accreditation (AMS). `registrant_change` populates the
      *     `registrant_change` field with the change of registrant in progress. `custom_fields` populates the
      *     `custom_fields` field with every custom field the domain's owner sees and the domain's value for each.
+     *     `marketplace_listings` populates the `marketplace_listings` field with the domain's marketplace listings.
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
      *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
      *     serialized as RFC 3339 with a `Z` suffix.
@@ -1101,6 +1118,128 @@ final class DomainService
         );
 
         return $this->client->hydrate($response, static fn (array $data): array => array_map(static fn (array $item): DomainDnssecDataResponse => DomainDnssecDataResponse::fromArray($item), $data));
+    }
+
+    /**
+     * Retrieve the latest change of registrant
+     *
+     * Required permissions: domains:manage
+     *
+     * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
+     *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
+     *     serialized as RFC 3339 with a `Z` suffix.
+     */
+    public function getRegistrantChange(
+        string $domainReference,
+        ?string $xDatetimeFormat = null,
+    ): DomainRegistrantChangeResponse {
+        $response = $this->client->request(
+            'GET',
+            Endpoint::DOMAINS_BY_DOMAIN_REFERENCE_REGISTRANT_CHANGE,
+            path: ['domain_reference' => $domainReference],
+            headers: ['X-Datetime-Format' => $xDatetimeFormat],
+        );
+
+        return $this->client->hydrate($response, static fn (array $data): DomainRegistrantChangeResponse => DomainRegistrantChangeResponse::fromArray($data));
+    }
+
+    /**
+     * Request a change of registrant
+     *
+     * Required permissions: domains:manage
+     *
+     * @param DomainRegistrantChangeRequest|array<string, mixed> $body
+     * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
+     *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
+     *     serialized as RFC 3339 with a `Z` suffix.
+     */
+    public function createRegistrantChange(
+        string $domainReference,
+        DomainRegistrantChangeRequest|array $body,
+        ?string $xDatetimeFormat = null,
+    ): DomainRegistrantChangeResponse {
+        $response = $this->client->request(
+            'POST',
+            Endpoint::DOMAINS_BY_DOMAIN_REFERENCE_REGISTRANT_CHANGE,
+            path: ['domain_reference' => $domainReference],
+            body: $body,
+            headers: ['X-Datetime-Format' => $xDatetimeFormat],
+        );
+
+        return $this->client->hydrate($response, static fn (array $data): DomainRegistrantChangeResponse => DomainRegistrantChangeResponse::fromArray($data));
+    }
+
+    /**
+     * Cancel the change of registrant waiting for confirmation
+     *
+     * Required permissions: domains:manage
+     *
+     * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
+     *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
+     *     serialized as RFC 3339 with a `Z` suffix.
+     */
+    public function cancelRegistrantChange(string $domainReference, ?string $xDatetimeFormat = null): void
+    {
+        $this->client->request(
+            'DELETE',
+            Endpoint::DOMAINS_BY_DOMAIN_REFERENCE_REGISTRANT_CHANGE,
+            path: ['domain_reference' => $domainReference],
+            headers: ['X-Datetime-Format' => $xDatetimeFormat],
+        );
+    }
+
+    /**
+     * Confirm a change of registrant with the confirmation fields of the TLD
+     *
+     * Required permissions: domains:manage
+     *
+     * @param DomainRegistrantChangeConfirmation|array<string, mixed> $body
+     * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
+     *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
+     *     serialized as RFC 3339 with a `Z` suffix.
+     */
+    public function confirmRegistrantChange(
+        string $domainReference,
+        DomainRegistrantChangeConfirmation|array $body,
+        ?string $xDatetimeFormat = null,
+    ): DomainRegistrantChangeResponse {
+        $response = $this->client->request(
+            'POST',
+            Endpoint::DOMAINS_BY_DOMAIN_REFERENCE_REGISTRANT_CHANGE_CONFIRM,
+            path: ['domain_reference' => $domainReference],
+            body: $body,
+            headers: ['X-Datetime-Format' => $xDatetimeFormat],
+        );
+
+        return $this->client->hydrate($response, static fn (array $data): DomainRegistrantChangeResponse => DomainRegistrantChangeResponse::fromArray($data));
+    }
+
+    /**
+     * List the changes of registrant
+     *
+     * Required permissions: domains:manage
+     *
+     * @param int|null $page Server default: 1.
+     * @param int|null $pageSize Server default: 10.
+     * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
+     *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
+     *     serialized as RFC 3339 with a `Z` suffix.
+     */
+    public function listRegistrantChanges(
+        string $domainReference,
+        ?int $page = null,
+        ?int $pageSize = null,
+        ?string $xDatetimeFormat = null,
+    ): PaginationDomainRegistrantChangeResponse {
+        $response = $this->client->request(
+            'GET',
+            Endpoint::DOMAINS_BY_DOMAIN_REFERENCE_REGISTRANT_CHANGES,
+            path: ['domain_reference' => $domainReference],
+            query: ['page' => $page, 'page_size' => $pageSize],
+            headers: ['X-Datetime-Format' => $xDatetimeFormat],
+        );
+
+        return $this->client->hydrate($response, static fn (array $data): PaginationDomainRegistrantChangeResponse => PaginationDomainRegistrantChangeResponse::fromArray($data));
     }
 
     /**

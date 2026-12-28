@@ -50,6 +50,15 @@ components:
           format: date-time
           title: Opened On
           type: string
+        resolution:
+          anyOf:
+          - $ref: '#/components/schemas/DomainVerificationResolution'
+          - type: 'null'
+          description: 'How the registry case gets resolved: ATTEST the claims, the
+            registrant verifies on the REGISTRY_PAGE at verification_url, the registry
+            contacts the registrant directly (REGISTRY_DIRECT), a REGISTRANT_CHANGE
+            with correct data, or the registrant''s data goes to our support (CONTACT_SUPPORT);
+            null for ICANN cases'
         source:
           $ref: '#/components/schemas/DomainVerificationKind'
           description: 'Who asks for the verification: ICANN or the registry'
@@ -85,6 +94,7 @@ components:
       - contact_id
       - opened_on
       - verification_url
+      - resolution
       title: ActiveDomainVerificationResponse
       type: object
     AggregationResult:
@@ -1746,6 +1756,36 @@ components:
             description: HTTP status returned by the underlying API
             title: Httpstatus
           operationId:
+            const: cancel_registrant_change_v1_domains__domain_reference__registrant_change_delete
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: cancel_registrant_change_v1_domains__domain_reference__registrant_change_delete
+        type: object
+      - properties:
+          data:
+            anyOf:
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
             const: cancel_sync_v1_connect_registrars__registrar_credential_id__sync_delete
           status:
             const: ok
@@ -1919,6 +1959,37 @@ components:
       - properties:
           data:
             anyOf:
+            - $ref: '#/components/schemas/DomainRegistrantChangeResponse'
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
+            const: confirm_registrant_change_v1_domains__domain_reference__registrant_change_confirm_post
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: confirm_registrant_change_v1_domains__domain_reference__registrant_change_confirm_post
+        type: object
+      - properties:
+          data:
+            anyOf:
             - $ref: '#/components/schemas/ContactAttributeLinkResponse'
             - type: string
           headers:
@@ -1996,7 +2067,7 @@ components:
             description: HTTP status returned by the underlying API
             title: Httpstatus
           operationId:
-            const: create_authinfo2_v1_domains_tld_specific_de__domain_reference__authinfo2_post
+            const: create_authinfo2_v1_domains_tld_specific_de__domain_name__authinfo2_post
           status:
             const: ok
           truncated:
@@ -2007,7 +2078,7 @@ components:
         required:
         - status
         - operationId
-        title: create_authinfo2_v1_domains_tld_specific_de__domain_reference__authinfo2_post
+        title: create_authinfo2_v1_domains_tld_specific_de__domain_name__authinfo2_post
         type: object
       - properties:
           data:
@@ -2597,6 +2668,37 @@ components:
         - status
         - operationId
         title: create_organization_v1_organizations_post
+        type: object
+      - properties:
+          data:
+            anyOf:
+            - $ref: '#/components/schemas/DomainRegistrantChangeResponse'
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
+            const: create_registrant_change_v1_domains__domain_reference__registrant_change_post
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: create_registrant_change_v1_domains__domain_reference__registrant_change_post
         type: object
       - properties:
           data:
@@ -5196,6 +5298,37 @@ components:
       - properties:
           data:
             anyOf:
+            - $ref: '#/components/schemas/DomainRegistrantChangeResponse'
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
+            const: get_registrant_change_v1_domains__domain_reference__registrant_change_get
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: get_registrant_change_v1_domains__domain_reference__registrant_change_get
+        type: object
+      - properties:
+          data:
+            anyOf:
             - $ref: '#/components/schemas/PublicReportRes'
             - type: string
           headers:
@@ -6823,6 +6956,37 @@ components:
         - status
         - operationId
         title: list_receipts_v1_organizations__organization_id__billing_receipts_get
+        type: object
+      - properties:
+          data:
+            anyOf:
+            - $ref: '#/components/schemas/Pagination_DomainRegistrantChangeResponse_'
+            - type: string
+          headers:
+            additionalProperties:
+              type: string
+            description: Selected response headers
+            title: Headers
+            type: object
+          httpStatus:
+            anyOf:
+            - type: integer
+            - type: 'null'
+            description: HTTP status returned by the underlying API
+            title: Httpstatus
+          operationId:
+            const: list_registrant_changes_v1_domains__domain_reference__registrant_changes_get
+          status:
+            const: ok
+          truncated:
+            default: false
+            description: True when the gateway capped an oversized payload
+            title: Truncated
+            type: boolean
+        required:
+        - status
+        - operationId
+        title: list_registrant_changes_v1_domains__domain_reference__registrant_changes_get
         type: object
       - properties:
           data:
@@ -11070,6 +11234,15 @@ components:
           description: How many reminders the registrant got about this case
           title: Reminders Sent
           type: integer
+        resolution:
+          anyOf:
+          - $ref: '#/components/schemas/DomainVerificationResolution'
+          - type: 'null'
+          description: 'How the registry case gets resolved: ATTEST the claims, the
+            registrant verifies on the REGISTRY_PAGE at verification_url, the registry
+            contacts the registrant directly (REGISTRY_DIRECT), a REGISTRANT_CHANGE
+            with correct data, or the registrant''s data goes to our support (CONTACT_SUPPORT);
+            null for ICANN cases'
         source:
           $ref: '#/components/schemas/DomainVerificationKind'
           description: 'Who asks for the verification: ICANN or the registry'
@@ -11105,6 +11278,7 @@ components:
       - contact_id
       - opened_on
       - verification_url
+      - resolution
       - closed_on
       - close_reason
       - reminders_sent
@@ -13126,6 +13300,17 @@ components:
           - type: 'null'
           description: Zone creation timestamp
           title: Created On
+        dns_zone_id:
+          anyOf:
+          - examples:
+            - zone_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^zone_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: zone
+          - type: 'null'
+          description: The zone's identifier
+          title: Dns Zone Id
         dnssec_status:
           $ref: '#/components/schemas/DnssecStatus'
           default: disabled
@@ -13956,7 +14141,6 @@ components:
       - music_registrant_attestation
       - nic_it_compliance_confirmation
       - travel_industry_acknowledgement
-      - verification_required
       - de_general_request_contact
       - de_abuse_contact
       - nor_id_applicant_version
@@ -14364,24 +14548,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -14513,24 +14697,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           title: Attributes
         auth_code:
           anyOf:
@@ -14641,24 +14825,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           title: Attributes
         auth_code:
           anyOf:
@@ -14762,24 +14946,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -16062,6 +16246,7 @@ components:
       - connected_account
       - registrant_change
       - custom_fields
+      - marketplace_listings
       title: DomainIncludeField
       type: string
     DomainLifecycleBase:
@@ -16225,7 +16410,51 @@ components:
       - tags
       - connected_account
       - custom_fields
+      - marketplace_listings
       title: DomainListIncludeField
+      type: string
+    DomainMarketplaceListingResponse:
+      description: One marketplace listing of a domain, as the domain reads show it.
+      properties:
+        currency:
+          $ref: '#/components/schemas/Currency'
+          description: Currency of `price`
+        listing_id:
+          examples:
+          - marketplace_listing_01h45ytscbebyvny4gc8cr8ma2
+          format: typeid
+          pattern: ^marketplace_listing_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+          title: Listing Id
+          type: string
+          x-typeid-prefix: marketplace_listing
+        marketplace:
+          $ref: '#/components/schemas/MarketplaceName'
+          description: Marketplace the domain is listed on. More can be added.
+        price:
+          $ref: '#/components/schemas/StrictMoneyDecimal'
+          description: The asking price, a decimal string with two decimals
+        status:
+          $ref: '#/components/schemas/MarketplaceListingStatus'
+          description: '`pending`, `active` or `withdrawing` while the listing is
+            open, `sold` while its sale is in progress. `withdrawn` and `failed` listings
+            are not shown on a domain.'
+      required:
+      - listing_id
+      - marketplace
+      - status
+      - price
+      - currency
+      title: DomainMarketplaceListingResponse
+      type: object
+    DomainMarketplaceListingStatus:
+      description: 'The listing statuses the domain list can be filtered by: those
+        `marketplace_listings` shows.'
+      enum:
+      - pending
+      - active
+      - withdrawing
+      - sold
+      title: DomainMarketplaceListingStatus
       type: string
     DomainModificationDetails:
       description: 'The outcome of one part of an update that completed after the
@@ -16780,6 +17009,218 @@ components:
       - payload
       title: DomainRecommendationsContextCreate
       type: object
+    DomainRegistrantChangeBulkCommand:
+      properties:
+        command:
+          const: domain_registrant_change_bulk
+          default: domain_registrant_change_bulk
+          title: Command
+          type: string
+        idempotency_key:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: Idempotency key for this bulk command
+          title: Idempotency Key
+        payload:
+          $ref: '#/components/schemas/DomainRegistrantChangeBulkPayload'
+          description: Bulk registrant change payload
+        version:
+          default: v1
+          description: Command version
+          title: Version
+          type: string
+      required:
+      - payload
+      title: DomainRegistrantChangeBulkCommand
+      type: object
+    DomainRegistrantChangeBulkInstance:
+      properties:
+        attributes:
+          anyOf:
+          - additionalProperties:
+              type: string
+            propertyNames:
+              $ref: '#/components/schemas/DomainAttributeKey'
+            type: object
+          - type: 'null'
+          description: Override attributes for this domain
+          title: Attributes
+        contacts:
+          anyOf:
+          - $ref: '#/components/schemas/DomainContactHandles'
+          - $ref: '#/components/schemas/ContactIdList'
+          - type: 'null'
+          description: Override contacts for this domain
+          title: Contacts
+        domain_id:
+          anyOf:
+          - examples:
+            - domain_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^domain_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: domain
+          - type: 'null'
+          description: The ID of the domain whose registrant changes
+          title: Domain Id
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: The name of the domain whose registrant changes
+          title: Name
+        registrant:
+          anyOf:
+          - $ref: '#/components/schemas/ContactHandle'
+          - examples:
+            - contact_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^contact_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: contact
+          - type: 'null'
+          description: Override the new registrant for this domain
+          title: Registrant
+        transfer_lock_opt_out:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          description: Override the transfer lock opt-out for this domain
+          title: Transfer Lock Opt Out
+      title: DomainRegistrantChangeBulkInstance
+      type: object
+    DomainRegistrantChangeBulkPayload:
+      properties:
+        instances:
+          description: List of domains whose registrant changes (1-1000)
+          items:
+            $ref: '#/components/schemas/DomainRegistrantChangeBulkInstance'
+          maxItems: 1000
+          minItems: 1
+          title: Instances
+          type: array
+        template:
+          $ref: '#/components/schemas/DomainRegistrantChangeBulkTemplate'
+          description: Shared settings for all registrant changes
+      required:
+      - template
+      - instances
+      title: DomainRegistrantChangeBulkPayload
+      type: object
+    DomainRegistrantChangeBulkTemplate:
+      properties:
+        attributes:
+          anyOf:
+          - additionalProperties:
+              type: string
+            propertyNames:
+              $ref: '#/components/schemas/DomainAttributeKey'
+            type: object
+          - type: 'null'
+          description: TLD-specific attributes the registry requires for the registrant
+            change
+          title: Attributes
+        contacts:
+          anyOf:
+          - $ref: '#/components/schemas/DomainContactHandles'
+          - $ref: '#/components/schemas/ContactIdList'
+          - type: 'null'
+          description: Other contact changes the registry requires together with the
+            registrant change
+          title: Contacts
+        registrant:
+          anyOf:
+          - $ref: '#/components/schemas/ContactHandle'
+          - examples:
+            - contact_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^contact_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: contact
+          - type: 'null'
+          description: The contact that becomes the registrant of every domain, with
+            the attributes the registry requires for it when given as a handle. Required
+            here unless every instance sets its own
+          title: Registrant
+        transfer_lock_opt_out:
+          default: false
+          description: Opt out of the transfer lock applied after the registrant change
+          title: Transfer Lock Opt Out
+          type: boolean
+      title: DomainRegistrantChangeBulkTemplate
+      type: object
+    DomainRegistrantChangeConfirmation:
+      properties:
+        fields:
+          additionalProperties:
+            maxLength: 255
+            type: string
+          description: The values the `confirmation_fields` of the TLD declare, such
+            as the auth code the registry sent to the current registrant; passed to
+            the registry and never stored
+          propertyNames:
+            $ref: '#/components/schemas/RegistrantChangeFieldKey'
+          title: Fields
+          type: object
+      required:
+      - fields
+      title: DomainRegistrantChangeConfirmation
+      type: object
+    DomainRegistrantChangeRequest:
+      properties:
+        attributes:
+          anyOf:
+          - additionalProperties:
+              type: string
+            propertyNames:
+              $ref: '#/components/schemas/DomainAttributeKey'
+            type: object
+          - type: 'null'
+          description: TLD-specific attributes the registry requires for the registrant
+            change
+          title: Attributes
+        contacts:
+          anyOf:
+          - $ref: '#/components/schemas/DomainContactHandles'
+          - $ref: '#/components/schemas/ContactIdList'
+          - type: 'null'
+          description: Other contact changes the registry requires together with the
+            registrant change
+          title: Contacts
+        fields:
+          anyOf:
+          - additionalProperties:
+              maxLength: 255
+              type: string
+            propertyNames:
+              $ref: '#/components/schemas/RegistrantChangeFieldKey'
+            type: object
+          - type: 'null'
+          description: The values the `request_fields` of the TLD declare, passed
+            to the registry and never stored
+          title: Fields
+        registrant:
+          anyOf:
+          - $ref: '#/components/schemas/ContactHandle'
+          - examples:
+            - contact_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^contact_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: contact
+          description: The contact that becomes the registrant of the domain, with
+            the attributes the registry requires for it when given as a handle
+          title: Registrant
+        transfer_lock_opt_out:
+          default: false
+          description: Opt out of the transfer lock applied after the registrant change
+          title: Transfer Lock Opt Out
+          type: boolean
+      required:
+      - registrant
+      title: DomainRegistrantChangeRequest
+      type: object
     DomainRegistrantChangeResponse:
       properties:
         confirmation_deadline:
@@ -17142,6 +17583,17 @@ components:
             renews at the price the registry quotes at renewal time.
           title: Is Premium
           type: boolean
+        marketplace_listings:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/DomainMarketplaceListingResponse'
+            type: array
+          - type: 'null'
+          description: The domain's marketplace listings that are `pending`, `active`
+            or `withdrawing`, or `sold` with the sale still in progress, newest first;
+            empty when there is none. Null unless `include=marketplace_listings` is
+            requested.
+          title: Marketplace Listings
         name:
           description: The domain name
           examples:
@@ -17995,24 +18447,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           title: Attributes
         auth_code:
           anyOf:
@@ -18126,24 +18578,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           title: Attributes
         contacts:
           $ref: '#/components/schemas/DomainContactHandles'
@@ -18241,24 +18693,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -18361,24 +18813,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -18526,24 +18978,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -18656,24 +19108,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           title: Attributes
         auth_code:
           anyOf:
@@ -18782,24 +19234,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           title: Attributes
         contacts:
           anyOf:
@@ -18896,24 +19348,24 @@ components:
             \ `true`. `.dk` registration and registrant change.\n- `de_general_request_contact`,\
             \ `de_abuse_contact`: id of a contact whose `.de` attribute set has `DE_CONTACT_TYPE`\
             \ =\n  `REQUEST`. `.de` only.\n\nBoolean keys also accept `1` and `yes`.\n\
-            \nWritten by the platform and rejected if supplied: `verification_required`,\
-            \ `promotion`, `promotion_eligibility`,\n`nor_id_declaration`, `nor_id_declaration_token`,\
-            \ `punktum_dk_tracking_no`, `domain_contact_attributes`,\n`registry_reseller_id`.\
-            \ They are never returned under `attributes`; contact attributes surface\
-            \ on the matching\n`contacts` entry instead.\n\nDerived from the signed\
-            \ `.no` applicant declaration and ignored if supplied on create: `nor_id_applicant_version`,\n\
-            `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`.\n\nOn\
-            \ update, every registry stores the supplied attributes, and the update\
-            \ is not sent to the registry unless they\nstore; a registry that rejects\
-            \ the change stores nothing. An empty value removes the stored attribute,\
-            \ except for\n`auto_renew_period`, whose only accepted values are `monthly`\
-            \ and `yearly`. `.dk` also reads\n`punktum_dk_terms_acceptance` to confirm\
-            \ a registrant change. An update cannot change what the registrant accepted\
-            \ at\nregistration, so these are rejected on update: `music_registrant_attestation`,\
-            \ `nic_it_compliance_confirmation`,\n`travel_industry_acknowledgement`\
-            \ and the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance`\
-            \ and\n`internet_ee_registrant_agreement` stay settable for a registrant\
-            \ change but cannot be removed with an empty value.\n"
+            \nWritten by the platform and rejected if supplied: `promotion`, `promotion_eligibility`,\
+            \ `nor_id_declaration`,\n`nor_id_declaration_token`, `punktum_dk_tracking_no`,\
+            \ `domain_contact_attributes`, `registry_reseller_id`. They are never\
+            \ returned under `attributes`; contact attributes surface on the matching\n\
+            `contacts` entry instead.\n\nDerived from the signed `.no` applicant declaration\
+            \ and ignored if supplied on create: `nor_id_applicant_version`,\n`nor_id_applicant_accept_name`,\
+            \ `nor_id_applicant_accept_date`.\n\nOn update, every registry stores\
+            \ the supplied attributes, and the update is not sent to the registry\
+            \ unless they\nstore; a registry that rejects the change stores nothing.\
+            \ An empty value removes the stored attribute, except for\n`auto_renew_period`,\
+            \ whose only accepted values are `monthly` and `yearly`. `.dk` also reads\n\
+            `punktum_dk_terms_acceptance` to confirm a registrant change. An update\
+            \ cannot change what the registrant accepted at\nregistration, so these\
+            \ are rejected on update: `music_registrant_attestation`, `nic_it_compliance_confirmation`,\n\
+            `travel_industry_acknowledgement` and the three `nor_id_applicant_*` keys.\
+            \ `punktum_dk_terms_acceptance` and\n`internet_ee_registrant_agreement`\
+            \ stay settable for a registrant change but cannot be removed with an\
+            \ empty value.\n"
           examples:
           - auto_renew_period: monthly
           title: Attributes
@@ -19104,6 +19556,17 @@ components:
       - REGISTRY
       title: DomainVerificationKind
       type: string
+    DomainVerificationResolution:
+      description: How a registry case gets resolved, which decides what the registrant
+        or reseller has to do.
+      enum:
+      - ATTEST
+      - REGISTRY_PAGE
+      - REGISTRY_DIRECT
+      - REGISTRANT_CHANGE
+      - CONTACT_SUPPORT
+      title: DomainVerificationResolution
+      type: string
     DomainVerificationResponse:
       properties:
         claims:
@@ -19155,6 +19618,15 @@ components:
           description: How many reminders the registrant got about this case
           title: Reminders Sent
           type: integer
+        resolution:
+          anyOf:
+          - $ref: '#/components/schemas/DomainVerificationResolution'
+          - type: 'null'
+          description: 'How the registry case gets resolved: ATTEST the claims, the
+            registrant verifies on the REGISTRY_PAGE at verification_url, the registry
+            contacts the registrant directly (REGISTRY_DIRECT), a REGISTRANT_CHANGE
+            with correct data, or the registrant''s data goes to our support (CONTACT_SUPPORT);
+            null for ICANN cases'
         source:
           $ref: '#/components/schemas/DomainVerificationKind'
           description: 'Who asks for the verification: ICANN or the registry'
@@ -19190,6 +19662,7 @@ components:
       - contact_id
       - opened_on
       - verification_url
+      - resolution
       - closed_on
       - close_reason
       - reminders_sent
@@ -20441,6 +20914,7 @@ components:
       - ERROR_DNS_ZONE
       - ERROR_DOMAIN
       - ERROR_DOMAIN_ATTRIBUTE_NOT_FOUND
+      - ERROR_DOMAIN_AUTHINFO2_NOT_APPLICABLE
       - ERROR_DOMAIN_AUTH_CODE_NOT_SUPPORTED
       - ERROR_DOMAIN_CLEANUP_NOT_ALLOWED
       - ERROR_DOMAIN_CONTACT_NOT_FOUND
@@ -20449,6 +20923,7 @@ components:
       - ERROR_DOMAIN_CREATE_HOLD_PRICE_CHANGED
       - ERROR_DOMAIN_CREATE_HOLD_UNUSABLE
       - ERROR_DOMAIN_DELETE
+      - ERROR_DOMAIN_DELETED
       - ERROR_DOMAIN_DELETE_PROHIBITED
       - ERROR_DOMAIN_DELETE_RECOVERY_NOT_SUPPORTED
       - ERROR_DOMAIN_DISPUTE_LOCK
@@ -20610,6 +21085,7 @@ components:
       - ERROR_MARKETPLACE_LISTING_NOT_FOUND
       - ERROR_MARKETPLACE_LISTING_SOLD
       - ERROR_MARKETPLACE_PRICE_TOO_LOW
+      - ERROR_MARKETPLACE_SALE_NOT_FOUND
       - ERROR_MARKETPLACE_SELLER_CONSOLIDATED
       - ERROR_MARKETPLACE_SELLER_CURRENCY_UNKNOWN
       - ERROR_MARKETPLACE_SERVICE_UNAVAILABLE
@@ -20617,6 +21093,7 @@ components:
       - ERROR_NORID_DECLARATION_NAME_MISMATCH
       - ERROR_NORID_DECLARATION_NOT_FOUND
       - ERROR_NORID_DECLARATION_STATE
+      - ERROR_NOTIFICATION_DISPATCHER_UNAVAILABLE
       - ERROR_NOT_A_SUB_ORGANIZATION
       - ERROR_NOT_FOUND
       - ERROR_OBJECT_LOG
@@ -20697,6 +21174,8 @@ components:
       - ERROR_PRE_REGISTRATIONS_FEATURE_DISABLED
       - ERROR_PROCESSING_CREDENTIALS
       - ERROR_PRODUCT_NOT_FOUND
+      - ERROR_PUSH_SUBSCRIPTION_IMPERSONATED
+      - ERROR_PUSH_SUBSCRIPTION_INVALID
       - ERROR_QUOTES_DISABLED
       - ERROR_QUOTES_UNAVAILABLE
       - ERROR_QUOTE_ACCEPTANCE_FAILED
@@ -21976,6 +22455,7 @@ components:
                 domain_forward_disable_bulk: '#/components/schemas/DomainForwardDisableBulkCommand'
                 domain_forward_enable_bulk: '#/components/schemas/DomainForwardEnableBulkCommand'
                 domain_forward_update_bulk: '#/components/schemas/DomainForwardUpdateBulkCommand'
+                domain_registrant_change_bulk: '#/components/schemas/DomainRegistrantChangeBulkCommand'
                 domain_transfer: '#/components/schemas/DomainTransferCommand'
                 domain_transfer_bulk: '#/components/schemas/DomainTransferBulkCommand'
                 domain_update: '#/components/schemas/DomainUpdateCommand'
@@ -21999,6 +22479,7 @@ components:
             - $ref: '#/components/schemas/DomainCreateBulkCommand'
             - $ref: '#/components/schemas/DomainTransferBulkCommand'
             - $ref: '#/components/schemas/DomainUpdateBulkCommand'
+            - $ref: '#/components/schemas/DomainRegistrantChangeBulkCommand'
             - $ref: '#/components/schemas/DnsZoneCreateBulkCommand'
             - $ref: '#/components/schemas/DnsZoneUpdateBulkCommand'
             - $ref: '#/components/schemas/DnsZonePatchRrsetsBulkCommand'
@@ -22841,6 +23322,16 @@ components:
       - failed
       - canceled
       title: MarketplaceDomainPurchasePublicStage
+      type: string
+    MarketplaceListingStatus:
+      enum:
+      - pending
+      - active
+      - withdrawing
+      - sold
+      - withdrawn
+      - failed
+      title: MarketplaceListingStatus
       type: string
     MarketplaceName:
       description: Marketplaces OpusDNS lists domains from.
@@ -25266,6 +25757,20 @@ components:
       - pagination
       title: Pagination[DomainForward]
       type: object
+    Pagination_DomainRegistrantChangeResponse_:
+      properties:
+        pagination:
+          $ref: '#/components/schemas/PaginationMetadata'
+        results:
+          items:
+            $ref: '#/components/schemas/DomainRegistrantChangeResponse'
+          title: Results
+          type: array
+      required:
+      - results
+      - pagination
+      title: Pagination[DomainRegistrantChangeResponse]
+      type: object
     Pagination_DomainResponse_:
       properties:
         pagination:
@@ -26698,6 +27203,7 @@ components:
       - domain-attribute-not-found
       - domain-auth-code-not-supported
       - domain-auth-code-unavailable
+      - domain-auth-info2-not-applicable
       - domain-cleanup-not-allowed
       - domain-connected-release-refused
       - domain-contact-not-found
@@ -26708,6 +27214,7 @@ components:
       - domain-delete
       - domain-delete-prohibited
       - domain-delete-recovery-not-supported
+      - domain-deleted
       - domain-dispute-lock-conflict
       - domain-dispute-lock-unsupported
       - domain-dnssec-configuration
@@ -26889,6 +27396,7 @@ components:
       - marketplace-listing-sold
       - marketplace-listings-feature-disabled
       - marketplace-price-too-low
+      - marketplace-sale-not-found
       - marketplace-seller-consolidated
       - marketplace-seller-currency-unknown
       - marketplace-service-unavailable
@@ -26899,6 +27407,7 @@ components:
       - nor-id-declaration-not-found
       - nor-id-declaration-state
       - not-a-sub-organization
+      - notification-dispatcher-unavailable
       - object-custom-field-prune
       - object-log-query-rejected
       - object-log-unavailable
@@ -26985,6 +27494,8 @@ components:
       - proxy-communication
       - proxy-failure
       - proxy-request
+      - push-subscription-impersonated
+      - push-subscription-invalid
       - quote
       - quote-acceptance-failed
       - quote-already-accepted
@@ -32623,7 +33134,7 @@ info:
     \n\n"
   summary: OpusDNS - your gateway to a seamless domain management experience.
   title: OpusDNS API
-  version: 2026-12-18-181551
+  version: 2026-12-23-154948
   x-logo:
     altText: OpusDNS API Reference
     url: https://d24lr4zqs1tgqh.cloudfront.net/c9505a20-5ae1-406c-b060-d392569caebf.jpg
@@ -36669,7 +37180,8 @@ paths:
   /v1/contacts/verify:
     get:
       deprecated: true
-      description: Serves the link in the verification mail; not meant for integrations.
+      description: Serves the link of verification mails sent before they linked to
+        the confirmation page directly; not meant for integrations.
       operationId: email_verify_contact_v1_contacts_verify_get
       parameters:
       - in: query
@@ -36768,16 +37280,19 @@ paths:
           title: Contact Id
           type: string
           x-typeid-prefix: contact
-      - in: query
+      - description: Include additional data in the response. Can be specified multiple
+          times.
+        in: query
         name: include
         required: false
         schema:
           anyOf:
           - items:
-              const: tags
-              type: string
+              $ref: '#/components/schemas/ContactIncludeField'
             type: array
           - type: 'null'
+          description: Include additional data in the response. Can be specified multiple
+            times.
           title: Include
       - $ref: '#/components/parameters/DatetimeFormatHeader'
       responses:
@@ -38546,6 +39061,42 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Bad Request
+        '403':
+          content:
+            application/problem+json:
+              examples:
+                DNS Error:
+                  value:
+                    code: ERROR_ZONE_PARENT_NOT_OWNED
+                    detail: 'Cannot create www.example.com.: its parent zone example.com.
+                      belongs to another organization'
+                    status: 403
+                    title: DNS Error
+                    type: dns-zone-parent-not-owned
+                    zone_name: www.example.com.
+                Permission Denied:
+                  value:
+                    code: ERROR_PERMISSION_DENIED
+                    detail: Insufficient permissions to perform this action
+                    status: 403
+                    title: Permission Denied
+                    type: permission-denied
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Forbidden
+        '409':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_ZONE_ALREADY_EXISTS
+                detail: Zone already exists
+                status: 409
+                title: DNS Error
+                type: dns-zone-already-exists
+                zone_name: example.com.
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
         '422':
           content:
             application/problem+json:
@@ -38594,6 +39145,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
           description: Invalid request parameters
+        '502':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_DNS_PROVIDER_CONNECTION
+                detail: DNS provider connection error
+                status: 502
+                title: DNS Error
+                type: dns-provider-connection
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: The DNS backend failed or did not answer in time. The change
+            may still have been applied.
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -39618,6 +40182,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
           description: Validation Error
+        '502':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_DNS_PROVIDER_CONNECTION
+                detail: DNS provider connection error
+                status: 502
+                title: DNS Error
+                type: dns-provider-connection
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: The DNS backend failed or did not answer in time. The change
+            may still have been applied.
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -39750,6 +40327,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
           description: Validation Error
+        '502':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_DNS_PROVIDER_CONNECTION
+                detail: DNS provider connection error
+                status: 502
+                title: DNS Error
+                type: dns-provider-connection
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: The DNS backend failed or did not answer in time. The change
+            may still have been applied.
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -39926,6 +40516,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Unprocessable Content
+        '502':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_DNS_PROVIDER_CONNECTION
+                detail: DNS provider connection error
+                status: 502
+                title: DNS Error
+                type: dns-provider-connection
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: The DNS backend failed or did not answer in time. The change
+            may still have been applied.
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -40209,6 +40812,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Too Many Requests
+        '502':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_DNS_PROVIDER_CONNECTION
+                detail: DNS provider connection error
+                status: 502
+                title: DNS Error
+                type: dns-provider-connection
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: The DNS backend failed or did not answer in time. The change
+            may still have been applied.
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -40409,6 +41025,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Too Many Requests
+        '502':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_DNS_PROVIDER_CONNECTION
+                detail: DNS provider connection error
+                status: 502
+                title: DNS Error
+                type: dns-provider-connection
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: The DNS backend failed or did not answer in time. The change
+            may still have been applied.
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -40596,6 +41225,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
           description: Too Many Requests
+        '502':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_DNS_PROVIDER_CONNECTION
+                detail: DNS provider connection error
+                status: 502
+                title: DNS Error
+                type: dns-provider-connection
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: The DNS backend failed or did not answer in time. The change
+            may still have been applied.
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -41118,6 +41760,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
           description: Validation Error
+        '502':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_DNS_PROVIDER_CONNECTION
+                detail: DNS provider connection error
+                status: 502
+                title: DNS Error
+                type: dns-provider-connection
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: The DNS backend failed or did not answer in time. The change
+            may still have been applied.
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
@@ -43598,6 +44253,26 @@ paths:
           description: Filter domains by registry status. Can be specified multiple
             times (union of all provided values).
           title: Registry Statuses
+      - description: Filter domains by the status of their marketplace listing. Can
+          be specified multiple times (union of all provided values). `sold` matches
+          while the sale is in progress. Matches exactly the domains whose `marketplace_listings`
+          field (`include=marketplace_listings`) holds a listing with one of these
+          statuses.
+        in: query
+        name: marketplace_listing_status
+        required: false
+        schema:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/DomainMarketplaceListingStatus'
+            type: array
+          - type: 'null'
+          description: Filter domains by the status of their marketplace listing.
+            Can be specified multiple times (union of all provided values). `sold`
+            matches while the sale is in progress. Matches exactly the domains whose
+            `marketplace_listings` field (`include=marketplace_listings`) holds a
+            listing with one of these statuses.
+          title: Marketplace Listing Status
       - description: Filter domains held at an external registrar by the connected
           registrar credential they were synced from. Can be specified multiple times
           (union of all provided values); combined with `registrar`, both must match.
@@ -43689,6 +44364,8 @@ paths:
           registrar or on the organization's own registry accreditation (AMS). `custom_fields`
           populates the `custom_fields` field with every custom field the domain's
           owner sees and the domain's value for each; filtering by `custom_field`
+          alone does not populate it. `marketplace_listings` populates the `marketplace_listings`
+          field with the domain's marketplace listings; filtering by `marketplace_listing_status`
           alone does not populate it.
         in: query
         name: include
@@ -43706,7 +44383,10 @@ paths:
             held at an external registrar or on the organization's own registry accreditation
             (AMS). `custom_fields` populates the `custom_fields` field with every
             custom field the domain's owner sees and the domain's value for each;
-            filtering by `custom_field` alone does not populate it.
+            filtering by `custom_field` alone does not populate it. `marketplace_listings`
+            populates the `marketplace_listings` field with the domain's marketplace
+            listings; filtering by `marketplace_listing_status` alone does not populate
+            it.
           title: Include
       - description: Filter by custom field value, as `<custom_field_id or key>:<text>`,
           split at the first `:` so the text may contain more. A `string` or `text`
@@ -44736,23 +45416,21 @@ paths:
       - domain_tld_specific
       x-required-permissions:
       - domains:manage
-  /v1/domains/tld-specific/de/{domain_reference}/authinfo2:
+  /v1/domains/tld-specific/de/{domain_name}/authinfo2:
     post:
-      operationId: create_authinfo2_v1_domains_tld_specific_de__domain_reference__authinfo2_post
+      description: DENIC generates a transfer code (AuthInfo2) and sends it by letter
+        to the domain holder. The holder passes it on so the domain can be transferred
+        in with `POST /v1/domains/transfer`. Use it when the current provider does
+        not issue an auth code. The code is valid for 30 days, and a domain holds
+        at most one.
+      operationId: create_authinfo2_v1_domains_tld_specific_de__domain_name__authinfo2_post
       parameters:
       - in: path
-        name: domain_reference
+        name: domain_name
         required: true
         schema:
-          anyOf:
-          - examples:
-            - domain_01h45ytscbebyvny4gc8cr8ma2
-            format: typeid
-            pattern: ^domain_[0-7][0-9a-hjkmnpq-tv-z]{25}$
-            type: string
-            x-typeid-prefix: domain
-          - type: string
-          title: Domain Reference
+          title: Domain Name
+          type: string
       - $ref: '#/components/parameters/DatetimeFormatHeader'
       responses:
         '200':
@@ -44761,19 +45439,43 @@ paths:
               schema:
                 $ref: '#/components/schemas/DomainAuthinfo2Response'
           description: Successful Response
-        '404':
+        '400':
+          content:
+            application/problem+json:
+              examples:
+                Domain Management Error:
+                  value:
+                    code: ERROR_DOMAIN
+                    detail: Domain is not in a valid format
+                    domain_name: Additional error context.
+                    status: 400
+                    title: Domain Management Error
+                    type: domain-invalid
+                Domain Management Error (2):
+                  value:
+                    code: ERROR_TLD_NOT_AVAILABLE
+                    detail: This TLD is not available
+                    status: 400
+                    title: Domain Management Error
+                    tld: Additional error context.
+                    type: domain-tld-not-available
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Bad Request
+        '409':
           content:
             application/problem+json:
               example:
-                code: ERROR_DOMAIN_NOT_FOUND
-                detail: Domain not found
+                code: ERROR_DOMAIN_AUTHINFO2_NOT_APPLICABLE
+                detail: Domain is already managed by OpusDNS; AuthInfo2 is only for
+                  domains held at another provider
                 domain_name: Additional error context.
-                status: 404
-                title: Domain Management Error
-                type: domain-not-found
+                status: 409
+                title: AuthInfo2 Not Applicable
+                type: domain-auth-info2-not-applicable
               schema:
                 $ref: '#/components/schemas/Problem'
-          description: Not Found
+          description: Conflict
         '422':
           content:
             application/problem+json:
@@ -44783,7 +45485,7 @@ paths:
       security:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
-      summary: Create an AuthInfo2 for a DENIC domain
+      summary: Request an AuthInfo2 for a .de domain held at another provider
       tags:
       - domain
       - domain_tld_specific
@@ -45849,7 +46551,8 @@ paths:
           own registry accreditation (AMS). `registrant_change` populates the `registrant_change`
           field with the change of registrant in progress. `custom_fields` populates
           the `custom_fields` field with every custom field the domain's owner sees
-          and the domain's value for each.
+          and the domain's value for each. `marketplace_listings` populates the `marketplace_listings`
+          field with the domain's marketplace listings.
         in: query
         name: include
         required: false
@@ -45867,7 +46570,8 @@ paths:
             populates the `registrant_change` field with the change of registrant
             in progress. `custom_fields` populates the `custom_fields` field with
             every custom field the domain's owner sees and the domain's value for
-            each.
+            each. `marketplace_listings` populates the `marketplace_listings` field
+            with the domain's marketplace listings.
           title: Include
       - $ref: '#/components/parameters/DatetimeFormatHeader'
       responses:
@@ -46622,6 +47326,465 @@ paths:
       - OAuth2PasswordBearer: []
       - APIKeyHeader: []
       summary: Enable DNSSEC for domains using our nameservers
+      tags:
+      - domain
+      x-required-permissions:
+      - domains:manage
+  /v1/domains/{domain_reference}/registrant-change:
+    delete:
+      operationId: cancel_registrant_change_v1_domains__domain_reference__registrant_change_delete
+      parameters:
+      - in: path
+        name: domain_reference
+        required: true
+        schema:
+          anyOf:
+          - examples:
+            - domain_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^domain_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: domain
+          - type: string
+          title: Domain Reference
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      responses:
+        '204':
+          description: Successful Response
+        '404':
+          content:
+            application/problem+json:
+              examples:
+                Domain Management Error:
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_UNAVAILABLE
+                    detail: Registrant change is not available
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-registrant-change-unavailable
+                Domain Management Error (2):
+                  value:
+                    code: ERROR_DOMAIN_NOT_FOUND
+                    detail: Domain not found
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-not-found
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Not Found
+        '409':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_DOMAIN_REGISTRANT_CHANGE_STATE
+                detail: The registrant change is not in a valid state
+                domain_name: Additional error context.
+                status: 409
+                title: Domain Management Error
+                type: domain-registrant-change-state
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
+        '422':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: Cancel the change of registrant waiting for confirmation
+      tags:
+      - domain
+      x-required-permissions:
+      - domains:manage
+    get:
+      operationId: get_registrant_change_v1_domains__domain_reference__registrant_change_get
+      parameters:
+      - in: path
+        name: domain_reference
+        required: true
+        schema:
+          anyOf:
+          - examples:
+            - domain_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^domain_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: domain
+          - type: string
+          title: Domain Reference
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DomainRegistrantChangeResponse'
+          description: Successful Response
+        '404':
+          content:
+            application/problem+json:
+              examples:
+                Domain Management Error:
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_UNAVAILABLE
+                    detail: Registrant change is not available
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-registrant-change-unavailable
+                Domain Management Error (2):
+                  value:
+                    code: ERROR_DOMAIN_NOT_FOUND
+                    detail: Domain not found
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-not-found
+                Domain Management Error (3):
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_NOT_FOUND
+                    detail: The domain has no registrant change
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-registrant-change-not-found
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Not Found
+        '422':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: Retrieve the latest change of registrant
+      tags:
+      - domain
+      x-required-permissions:
+      - domains:manage
+    post:
+      operationId: create_registrant_change_v1_domains__domain_reference__registrant_change_post
+      parameters:
+      - in: path
+        name: domain_reference
+        required: true
+        schema:
+          anyOf:
+          - examples:
+            - domain_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^domain_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: domain
+          - type: string
+          title: Domain Reference
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DomainRegistrantChangeRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DomainRegistrantChangeResponse'
+          description: Successful Response
+        '404':
+          content:
+            application/problem+json:
+              examples:
+                Domain Management Error:
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_UNAVAILABLE
+                    detail: Registrant change is not available
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-registrant-change-unavailable
+                Domain Management Error (2):
+                  value:
+                    code: ERROR_DOMAIN_NOT_FOUND
+                    detail: Domain not found
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-not-found
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Not Found
+        '409':
+          content:
+            application/problem+json:
+              examples:
+                Domain Management Error:
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_PENDING
+                    detail: A registrant change is already pending for this domain
+                    domain_name: example.com
+                    registrant_change_id: registrant_change_01h45ytscbebyvny4gc8cr8ma2
+                    status: 409
+                    title: Domain Management Error
+                    type: domain-registrant-change-pending
+                Domain Management Error (2):
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_STATE
+                    detail: The registrant change is not in a valid state
+                    domain_name: Additional error context.
+                    status: 409
+                    title: Domain Management Error
+                    type: domain-registrant-change-state
+                Domain Management Error (3):
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_NOT_INITIATED
+                    detail: The current registrant has not started this change at
+                      the registry, or it has expired
+                    domain_name: Additional error context.
+                    status: 409
+                    title: Domain Management Error
+                    type: domain-registrant-change-not-initiated
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
+        '422':
+          content:
+            application/problem+json:
+              examples:
+                Domain Management Error:
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_NOT_SUPPORTED
+                    detail: Registrant change is not supported for .com domains
+                    domain_name: example.com
+                    status: 422
+                    title: Domain Management Error
+                    tld: com
+                    type: domain-registrant-change-not-supported
+                Domain Management Error (2):
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_DETAILS_MISMATCH
+                    detail: The email of the new registrant does not match the one
+                      the current registrant gave the registry when starting the change
+                    domain_name: example.lt
+                    field: email
+                    status: 422
+                    title: Domain Management Error
+                    type: domain-registrant-change-details-mismatch
+                Domain Management Error (3):
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_FIELD_INVALID
+                    detail: fields.auth_code is required for .be registrant changes
+                    domain_name: example.be
+                    field: auth_code
+                    pointer: fields.auth_code
+                    status: 422
+                    title: Domain Management Error
+                    type: domain-registrant-change-field
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Unprocessable Content
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: Request a change of registrant
+      tags:
+      - domain
+      x-required-permissions:
+      - domains:manage
+  /v1/domains/{domain_reference}/registrant-change/confirm:
+    post:
+      operationId: confirm_registrant_change_v1_domains__domain_reference__registrant_change_confirm_post
+      parameters:
+      - in: path
+        name: domain_reference
+        required: true
+        schema:
+          anyOf:
+          - examples:
+            - domain_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^domain_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: domain
+          - type: string
+          title: Domain Reference
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DomainRegistrantChangeConfirmation'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DomainRegistrantChangeResponse'
+          description: Successful Response
+        '404':
+          content:
+            application/problem+json:
+              examples:
+                Domain Management Error:
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_UNAVAILABLE
+                    detail: Registrant change is not available
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-registrant-change-unavailable
+                Domain Management Error (2):
+                  value:
+                    code: ERROR_DOMAIN_NOT_FOUND
+                    detail: Domain not found
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-not-found
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Not Found
+        '409':
+          content:
+            application/problem+json:
+              example:
+                code: ERROR_DOMAIN_REGISTRANT_CHANGE_STATE
+                detail: The registrant change is not in a valid state
+                domain_name: Additional error context.
+                status: 409
+                title: Domain Management Error
+                type: domain-registrant-change-state
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Conflict
+        '422':
+          content:
+            application/problem+json:
+              examples:
+                Domain Management Error:
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_AUTH_CODE
+                    detail: The auth code is invalid or has expired
+                    domain_name: Additional error context.
+                    status: 422
+                    title: Domain Management Error
+                    type: domain-registrant-change-auth-code
+                Domain Management Error (2):
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_FIELD_INVALID
+                    detail: fields.auth_code is required for .be registrant changes
+                    domain_name: example.be
+                    field: auth_code
+                    pointer: fields.auth_code
+                    status: 422
+                    title: Domain Management Error
+                    type: domain-registrant-change-field
+                Domain Management Error (3):
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_NOT_SUPPORTED
+                    detail: Registrant change is not supported for .com domains
+                    domain_name: example.com
+                    status: 422
+                    title: Domain Management Error
+                    tld: com
+                    type: domain-registrant-change-not-supported
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Unprocessable Content
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: Confirm a change of registrant with the confirmation fields of the
+        TLD
+      tags:
+      - domain
+      x-required-permissions:
+      - domains:manage
+  /v1/domains/{domain_reference}/registrant-changes:
+    get:
+      operationId: list_registrant_changes_v1_domains__domain_reference__registrant_changes_get
+      parameters:
+      - in: path
+        name: domain_reference
+        required: true
+        schema:
+          anyOf:
+          - examples:
+            - domain_01h45ytscbebyvny4gc8cr8ma2
+            format: typeid
+            pattern: ^domain_[0-7][0-9a-hjkmnpq-tv-z]{25}$
+            type: string
+            x-typeid-prefix: domain
+          - type: string
+          title: Domain Reference
+      - in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          title: Page
+          type: integer
+      - in: query
+        name: page_size
+        required: false
+        schema:
+          default: 10
+          maximum: 1000
+          minimum: 1
+          title: Page Size
+          type: integer
+      - $ref: '#/components/parameters/DatetimeFormatHeader'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pagination_DomainRegistrantChangeResponse_'
+          description: Successful Response
+        '404':
+          content:
+            application/problem+json:
+              examples:
+                Domain Management Error:
+                  value:
+                    code: ERROR_DOMAIN_REGISTRANT_CHANGE_UNAVAILABLE
+                    detail: Registrant change is not available
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-registrant-change-unavailable
+                Domain Management Error (2):
+                  value:
+                    code: ERROR_DOMAIN_NOT_FOUND
+                    detail: Domain not found
+                    domain_name: Additional error context.
+                    status: 404
+                    title: Domain Management Error
+                    type: domain-not-found
+              schema:
+                $ref: '#/components/schemas/Problem'
+          description: Not Found
+        '422':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      security:
+      - OAuth2PasswordBearer: []
+      - APIKeyHeader: []
+      summary: List the changes of registrant
       tags:
       - domain
       x-required-permissions:
@@ -49757,6 +50920,9 @@ paths:
         domain_forward_update_bulk:
           always:
           - domain_forwards:manage
+        domain_registrant_change_bulk:
+          always:
+          - domains:manage
         domain_transfer:
           always:
           - domains:manage
