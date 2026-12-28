@@ -44,11 +44,15 @@ final class DomainModificationDetails implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'part' => $this->part,
-            'request_id' => $this->requestId,
-            'detail_type' => $this->detailType,
-        ]);
+        return Serializer::object(
+            required: [
+                'part' => $this->part,
+                'request_id' => $this->requestId,
+            ],
+            optional: [
+                'detail_type' => $this->detailType,
+            ],
+        );
     }
 
     /**

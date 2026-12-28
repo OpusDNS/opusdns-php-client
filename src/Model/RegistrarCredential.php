@@ -57,15 +57,18 @@ final class RegistrarCredential implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_on' => $this->createdOn,
-            'name' => $this->name,
-            'organization_id' => $this->organizationId,
-            'registrar' => $this->registrar,
-            'registrar_credential_id' => $this->registrarCredentialId,
-            'transfer_on_renewal' => $this->transferOnRenewal,
-            'updated_on' => $this->updatedOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'created_on' => $this->createdOn,
+                'name' => $this->name,
+                'organization_id' => $this->organizationId,
+                'registrar' => $this->registrar,
+                'registrar_credential_id' => $this->registrarCredentialId,
+                'transfer_on_renewal' => $this->transferOnRenewal,
+                'updated_on' => $this->updatedOn,
+            ],
+            optional: [],
+        );
     }
 
     /**

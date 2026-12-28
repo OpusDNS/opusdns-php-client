@@ -38,9 +38,12 @@ final class DomainRegistrantChangeConfirmation implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'fields' => ($this->fields === [] ? new \stdClass() : $this->fields),
-        ]);
+        return Serializer::object(
+            required: [
+                'fields' => ($this->fields === [] ? new \stdClass() : $this->fields),
+            ],
+            optional: [],
+        );
     }
 
     /**

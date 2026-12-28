@@ -73,18 +73,21 @@ final class ActiveDomainVerificationResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'claims' => $this->claims,
-            'contact_id' => $this->contactId,
-            'deadlines' => $this->deadlines,
-            'opened_on' => $this->openedOn,
-            'source' => $this->source,
-            'status' => $this->status,
-            'trigger' => $this->trigger,
-            'verification_id' => $this->verificationId,
-            'resolution' => $this->resolution,
-            'verification_url' => $this->verificationUrl,
-        ]);
+        return Serializer::object(
+            required: [
+                'claims' => $this->claims,
+                'contact_id' => $this->contactId,
+                'deadlines' => $this->deadlines,
+                'opened_on' => $this->openedOn,
+                'source' => $this->source,
+                'status' => $this->status,
+                'trigger' => $this->trigger,
+                'verification_id' => $this->verificationId,
+                'resolution' => $this->resolution,
+                'verification_url' => $this->verificationUrl,
+            ],
+            optional: [],
+        );
     }
 
     /**

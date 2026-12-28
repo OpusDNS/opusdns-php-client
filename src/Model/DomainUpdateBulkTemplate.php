@@ -86,15 +86,18 @@ final class DomainUpdateBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'custom_fields' => $this->customFields,
-            'nameservers' => $this->nameservers,
-            'renewal_mode' => $this->renewalMode,
-            'status_changes' => $this->statusChanges,
-            'statuses' => $this->statuses,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'custom_fields' => $this->customFields,
+                'nameservers' => $this->nameservers,
+                'renewal_mode' => $this->renewalMode,
+                'status_changes' => $this->statusChanges,
+                'statuses' => $this->statuses,
+            ],
+        );
     }
 
     /**

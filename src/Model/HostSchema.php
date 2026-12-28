@@ -59,16 +59,20 @@ final class HostSchema implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'hostname' => $this->hostname,
-            'created_on' => $this->createdOn,
-            'domain_id' => $this->domainId,
-            'host_id' => $this->hostId,
-            'position' => $this->position,
-            'registry_account_id' => $this->registryAccountId,
-            'status' => $this->status,
-            'updated_on' => $this->updatedOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'hostname' => $this->hostname,
+            ],
+            optional: [
+                'created_on' => $this->createdOn,
+                'domain_id' => $this->domainId,
+                'host_id' => $this->hostId,
+                'position' => $this->position,
+                'registry_account_id' => $this->registryAccountId,
+                'status' => $this->status,
+                'updated_on' => $this->updatedOn,
+            ],
+        );
     }
 
     /**

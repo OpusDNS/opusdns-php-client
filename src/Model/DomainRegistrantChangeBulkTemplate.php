@@ -50,12 +50,15 @@ final class DomainRegistrantChangeBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'registrant' => $this->registrant,
-            'transfer_lock_opt_out' => $this->transferLockOptOut,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'registrant' => $this->registrant,
+                'transfer_lock_opt_out' => $this->transferLockOptOut,
+            ],
+        );
     }
 
     /**

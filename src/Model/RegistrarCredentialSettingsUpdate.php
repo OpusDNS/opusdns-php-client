@@ -38,9 +38,12 @@ final class RegistrarCredentialSettingsUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'transfer_on_renewal' => $this->transferOnRenewal,
-        ]);
+        return Serializer::object(
+            required: [
+                'transfer_on_renewal' => $this->transferOnRenewal,
+            ],
+            optional: [],
+        );
     }
 
     /**

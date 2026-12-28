@@ -62,14 +62,18 @@ final class DomainPreRegistrationRegistration implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'period' => $this->period,
-            'renewal_mode' => $this->renewalMode,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'create_zone' => $this->createZone,
-            'nameservers' => $this->nameservers,
-        ]);
+        return Serializer::object(
+            required: [
+                'period' => $this->period,
+                'renewal_mode' => $this->renewalMode,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'create_zone' => $this->createZone,
+                'nameservers' => $this->nameservers,
+            ],
+        );
     }
 
     /**

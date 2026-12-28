@@ -207,11 +207,17 @@ final class ModelEmitter
     /** @param list<ModelProperty> $properties */
     private function toArrayBody(array $properties): string
     {
-        $lines = [];
+        $entries = ['required' => [], 'optional' => []];
         foreach ($properties as $property) {
-            $lines[] = "\t'{$property->key}' => " . $property->type->dehydrateExpr("\$this->{$property->name}") . ',';
+            $value = $property->type->dehydrateExpr("\$this->{$property->name}");
+            $entries[$property->required ? 'required' : 'optional'][] = "\t\t'{$property->key}' => {$value},";
         }
 
-        return "return Serializer::normalize([\n" . implode("\n", $lines) . "\n]);";
+        $arguments = [];
+        foreach ($entries as $argument => $lines) {
+            $arguments[] = "\t{$argument}: " . ($lines === [] ? '[]' : "[\n" . implode("\n", $lines) . "\n\t]") . ',';
+        }
+
+        return "return Serializer::object(\n" . implode("\n", $arguments) . "\n);";
     }
 }

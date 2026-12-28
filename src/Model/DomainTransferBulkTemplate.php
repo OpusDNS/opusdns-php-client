@@ -87,15 +87,19 @@ final class DomainTransferBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'renewal_mode' => $this->renewalMode,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'create_zone' => $this->createZone,
-            'custom_fields' => $this->customFields,
-            'nameservers' => $this->nameservers,
-            'period' => $this->period,
-        ]);
+        return Serializer::object(
+            required: [
+                'renewal_mode' => $this->renewalMode,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'create_zone' => $this->createZone,
+                'custom_fields' => $this->customFields,
+                'nameservers' => $this->nameservers,
+                'period' => $this->period,
+            ],
+        );
     }
 
     /**

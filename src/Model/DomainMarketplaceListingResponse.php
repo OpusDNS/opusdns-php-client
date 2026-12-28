@@ -56,13 +56,16 @@ final class DomainMarketplaceListingResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'currency' => $this->currency,
-            'listing_id' => $this->listingId,
-            'marketplace' => $this->marketplace,
-            'price' => $this->price,
-            'status' => $this->status,
-        ]);
+        return Serializer::object(
+            required: [
+                'currency' => $this->currency,
+                'listing_id' => $this->listingId,
+                'marketplace' => $this->marketplace,
+                'price' => $this->price,
+                'status' => $this->status,
+            ],
+            optional: [],
+        );
     }
 
     /**

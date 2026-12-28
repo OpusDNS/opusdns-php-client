@@ -79,12 +79,16 @@ final class JobBatchRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'commands' => $this->commands,
-            'label' => $this->label,
-            'not_before' => $this->notBefore,
-            'paused' => $this->paused,
-        ]);
+        return Serializer::object(
+            required: [
+                'commands' => $this->commands,
+            ],
+            optional: [
+                'label' => $this->label,
+                'not_before' => $this->notBefore,
+                'paused' => $this->paused,
+            ],
+        );
     }
 
     /**
